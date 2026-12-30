@@ -162,6 +162,7 @@ describe('App', () => {
     expect(entry()).toHaveTextContent(/^3$/);
 
     const before = screen.getByRole('alert').firstChild;
+    expect(before).not.toHaveClass('reminder');
     await userEvent.keyboard('4');
     expect(entry()).toHaveTextContent(/^3$/);
     expect(screen.getByRole('alert')).toHaveTextContent("Connection problem.");
