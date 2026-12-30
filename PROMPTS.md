@@ -559,3 +559,24 @@ The human then sent the file to the implementing agent directly, with these word
 ````text
 ese es el PNG del logo
 ````
+
+## 21. The logo in black on the light theme
+
+Sent the same way. The human's words:
+
+````text
+en el modo blanco se ve el fondo morado, es posible que en este modo el logo pase a full negro?
+````
+
+Note from the coordinating Claude:
+
+````text
+Ajuste de Miguel sobre el logo (rama feat/ui): en el tema claro no quiere el fondo morado detrás; pide que el logo completo, símbolo y nombre, se vea negro. Esto reemplaza lo de la placa y lo de no recolorearlo, solo para el tema claro.
+
+- Quita la placa en el tema claro. El logo queda directo sobre el panel, alineado y del mismo tamaño que en el tema oscuro.
+- Usa el mismo archivo, sin crear otro ni redibujarlo: por ejemplo, con filter: brightness(0) en CSS solo en el tema claro. Lo probé con el PNG sobre un fondo lavanda y se lee bien; quedan unas líneas muy finas entre las partes del símbolo, que vienen del propio archivo.
+- El tema oscuro queda igual, a color. Si alguien agrega después el archivo oficial para tema claro, se muestra tal cual, sin filtro.
+- Con contraste alto forzado del sistema, comprueba que el logo siga visible.
+
+Commit propio con sus checks. Actualiza el README de brand, DESIGN.md y PROMPTS.md si mencionan la placa. Capturas nuevas del tema claro en teléfono (320 y 390) y escritorio. Inclúyelo en tu revisión en curso. Sin merge ni push.
+````

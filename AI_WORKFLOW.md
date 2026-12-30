@@ -138,7 +138,7 @@ Result: no blockers, one "should fix" and three minor findings. Of its 14 mutati
 | # | Finding | Severity | Outcome |
 |---|---|---|---|
 | 1 | No test noticed if the logo or the heading disappeared from the app, or if an operation got another's colour | Should fix | Fixed with tests. Two of the surviving mutations, hiding the logo behind a message and the notch itself, need a real browser and were checked in Chrome |
-| 2 | On a 320 px light screen with text at 200%, the plate's padding made the logo smaller than at normal size | Minor | Fixed: the padding is limited by the screen width |
+| 2 | On a 320 px light screen with text at 200%, the plate's padding made the logo smaller than at normal size | Minor | Fixed. The human then asked to remove the plate, which solves it too |
 | 3 | With text at 200%, a long message still moves the keypad down | Minor | Not fixed: avoiding it means smaller text for someone who enlarged it. Recorded in `DESIGN.md` for the human to accept |
 | 4 | This file still listed finding 1 of review 9 as open | Minor | Fixed |
 
