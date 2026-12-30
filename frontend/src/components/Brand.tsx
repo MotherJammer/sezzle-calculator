@@ -12,10 +12,14 @@ export function Brand({ logo, state: { error, request } }: Props) {
   return (
     <h1 className={`brand${away}`}>
       {logo && (
-        <picture>
-          <source srcSet={logo.dark} media="(prefers-color-scheme: dark)" />
-          <img src={logo.light} alt="Sezzle" className={logo.onlyLightLettering ? 'black-in-light' : undefined} />
-        </picture>
+        <span className={logo.onlyLightLettering ? 'logo black-name' : 'logo'}>
+          <picture>
+            <source srcSet={logo.dark} media="(prefers-color-scheme: dark)" />
+            <img src={logo.light} alt="Sezzle" />
+          </picture>
+          {/* The same file again: in the light theme each copy shows one part, and this one is black. */}
+          {logo.onlyLightLettering && <img src={logo.light} alt="" className="name" />}
+        </span>
       )}{' '}
       <span className={logo && 'visually-hidden'}>Calculator</span>
     </h1>

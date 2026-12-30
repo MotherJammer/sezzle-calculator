@@ -31,9 +31,12 @@ describe('Brand', () => {
     expect(screen.getByRole('heading')).toHaveAccessibleName('Sezzle Calculator');
     expect(screen.getByText('Calculator')).toHaveClass('visually-hidden');
 
-    expect(screen.getByRole('img')).not.toHaveClass('black-in-light');
+    expect(container.querySelectorAll('img')).toHaveLength(1);
+    expect(container.querySelector('.black-name')).toBeNull();
     rerender(<Brand logo={{ ...logo, onlyLightLettering: true }} state={initialState} />);
-    expect(screen.getByRole('img')).toHaveClass('black-in-light');
+    // Still one image for screen readers: the second copy is decorative.
+    expect(screen.getByRole('img')).toHaveAccessibleName('Sezzle');
+    expect(container.querySelector('.black-name > img.name')).toHaveAttribute('src', '/l.svg');
   });
 
   it('makes way for messages, and comes back', () => {

@@ -235,7 +235,18 @@ body::before {
   color: var(--muted);
 }
 
-.brand img {
+.logo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.logo picture {
+  display: contents;
+}
+
+/* Both copies of the logo, when there are two, lie on each other. */
+.logo img {
+  grid-area: 1 / 1;
   display: block;
   width: min(100%, 9.5rem);
   max-height: 3rem;
@@ -243,8 +254,22 @@ body::before {
   object-position: left;
 }
 
+.logo .name {
+  display: none;
+}
+
+/*
+ * White lettering is unreadable on a light page, so there the name turns black and the symbol keeps its colours.
+ * In logo-dark.png, the space between them is at 20-26% of the width.
+ */
 @media (prefers-color-scheme: light) {
-  .brand .black-in-light {
+  .black-name picture img {
+    clip-path: inset(0 76.7% 0 0);
+  }
+
+  .black-name .name {
+    display: block;
+    clip-path: inset(0 0 0 23.3%);
     filter: brightness(0);
   }
 }

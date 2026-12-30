@@ -1,7 +1,7 @@
 export interface Logo {
   light: string;
   dark: string;
-  /** The only file has light lettering, so the light theme shows it in black. */
+  /** The only file has light lettering, so the light theme shows the name in black. */
   onlyLightLettering: boolean;
 }
 

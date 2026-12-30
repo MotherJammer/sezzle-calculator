@@ -36,9 +36,12 @@ it.each([
   }
 });
 
-it('blackens a logo with light lettering, but only in the light theme', () => {
-  expect(css.match(/filter: brightness\(0\)/g)).toHaveLength(1);
-  expect(css).toMatch(
-    /@media \(prefers-color-scheme: light\) \{\s+\.brand \.black-in-light \{\s+filter: brightness\(0\);/,
+it('blackens only the name of a logo with light lettering, and only in the light theme', () => {
+  const light = /@media \(prefers-color-scheme: light\) \{\s+\.black-name[\s\S]*?\n\}/.exec(css)?.[0] ?? '';
+  expect(light).toMatch(/\.black-name picture img \{\s+clip-path: inset\(0 76\.7% 0 0\);\s+\}/);
+  expect(light).toMatch(
+    /\.black-name \.name \{\s+display: block;\s+clip-path: inset\(0 0 0 23\.3%\);\s+filter: brightness\(0\);/,
   );
+  expect(css.match(/brightness\(0\)/g)).toHaveLength(1);
+  expect(css).toMatch(/\.logo \.name \{\s+display: none;/);
 });
