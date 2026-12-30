@@ -29,17 +29,17 @@ export const keys: KeyInfo[] = [
   { key: '4', label: '4', name: '4', shortcuts: ['4'], kind: 'number' },
   { key: '5', label: '5', name: '5', shortcuts: ['5'], kind: 'number' },
   { key: '6', label: '6', name: '6', shortcuts: ['6'], kind: 'number' },
-  { key: 'add', label: '+', name: 'Add', shortcuts: ['+'], kind: 'operator', size: 'tall' },
   { key: 'subtract', label: '−', name: 'Subtract', shortcuts: ['-'], kind: 'operator' },
+  { key: 'negate', label: '±', name: 'Change sign', shortcuts: ['n'], kind: 'function' },
 
   { key: '1', label: '1', name: '1', shortcuts: ['1'], kind: 'number' },
   { key: '2', label: '2', name: '2', shortcuts: ['2'], kind: 'number' },
   { key: '3', label: '3', name: '3', shortcuts: ['3'], kind: 'number' },
+  { key: 'add', label: '+', name: 'Add', shortcuts: ['+'], kind: 'operator', size: 'tall' },
   { key: 'equals', label: '=', name: 'Equals', shortcuts: ['=', 'Enter'], kind: 'equals', size: 'tall' },
 
   { key: '0', label: '0', name: '0', shortcuts: ['0'], kind: 'number', size: 'wide' },
   { key: 'point', label: '.', name: 'Decimal point', shortcuts: ['.', ','], kind: 'number' },
-  { key: 'negate', label: '±', name: 'Change sign', shortcuts: ['n'], kind: 'function' },
 ];
 
 /** How the pending operation is written, and how it is spoken. */
