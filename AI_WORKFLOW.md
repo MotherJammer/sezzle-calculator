@@ -123,8 +123,25 @@ Result: no blockers, one "should fix" and two minor findings. Of its 13 mutation
 
 | # | Finding | Severity | Outcome |
 |---|---|---|---|
-| 1 | The known limit in `DESIGN.md` was described too narrowly: other keys, not only numbers, can also act on the wrong value | Should fix | Text corrected. The limit itself is **open**: removing it narrows the approved retry, so the human decides |
+| 1 | The known limit in `DESIGN.md` was described too narrowly: other keys, not only numbers, can also act on the wrong value | Should fix | Fixed after asking the human, because it narrowed the approved retry: equals is not offered as a retry there |
 | 2 | This file still listed the findings of review 7 as open | Minor | Fixed |
 | 3 | No test protected the operation colours, their contrast or the focus outline | Minor | Colours and contrast: fixed with a test that reads the CSS. Focus outline: not fixed, it needs a real browser and was checked in Chrome |
+
+The fixes were checked by the implementing agent, not by a second review.
+
+## Review 10: ambiguous equals, square of operations, notch and logo (`feat/ui`), 2026-12-30
+
+How it ran: as in the earlier reviews, with its own screenshots in headless Chrome, in both themes, with and without the logo file. It confirmed that the file is identical to the one the human sent.
+
+Result: no blockers, one "should fix" and three minor findings. Of its 14 mutations, 7 were caught.
+
+| # | Finding | Severity | Outcome |
+|---|---|---|---|
+| 1 | No test noticed if the logo or the heading disappeared from the app, or if an operation got another's colour | Should fix | Fixed with tests. Two of the surviving mutations, hiding the logo behind a message and the notch itself, need a real browser and were checked in Chrome |
+| 2 | On a 320 px light screen with text at 200%, the plate's padding made the logo smaller than at normal size | Minor | Fixed: the padding is limited by the screen width |
+| 3 | With text at 200%, a long message still moves the keypad down | Minor | Not fixed: avoiding it means smaller text for someone who enlarged it. Recorded in `DESIGN.md` for the human to accept |
+| 4 | This file still listed finding 1 of review 9 as open | Minor | Fixed |
+
+Before the review, the implementing agent's own browser script found that the new panel covered the AC key and blocked its clicks. The unit tests did not notice, because they have no layout.
 
 The fixes were checked by the implementing agent, not by a second review.
