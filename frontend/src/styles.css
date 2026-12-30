@@ -23,6 +23,7 @@
   --number-edge: rgb(240 231 252 / 14%);
   --function: transparent;
   --function-edge: rgb(240 231 252 / 26%);
+  --key-hover: rgb(240 231 252 / 18%);
   --operator: #352854;
   --operator-text: #b2f2da;
   --active-edge: #b2f2da;
@@ -52,6 +53,7 @@
     --number-edge: #d8cbea;
     --function: transparent;
     --function-edge: #b9a6d4;
+    --key-hover: #ebe0f9;
     --operator: #e6daf6;
     --operator-text: #382757;
     --active-edge: #5c2d9f;
@@ -225,7 +227,13 @@ h1 {
 }
 
 @media (hover: hover) {
-  .key:hover {
+  .number:hover,
+  .function:hover {
+    background: var(--key-hover);
+  }
+
+  .operator:hover,
+  .equals:hover {
     filter: brightness(1.08);
   }
 }

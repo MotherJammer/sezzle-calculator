@@ -40,3 +40,13 @@ Result: no blockers, two "should fix" and two minor findings.
 | 4 | Sign change, backspace and "Calculating…" are not announced to screen readers | Minor | Not fixed: results, operators and errors are announced, as required |
 
 The fixes were checked by the implementing agent, not by a second review.
+
+## Review 3: Sezzle-like style (`feat/ui`), 2026-12-30
+
+How it ran: as in reviews 1 and 2. It covered the tests added after review 2 and the restyle.
+
+Result: no blockers and one minor finding. The reviewer's 10 mutations were all caught by the tests.
+
+| # | Finding | Severity | Outcome |
+|---|---|---|---|
+| 1 | Hovering over number and function keys barely changed them | Minor | Fixed: they have their own hover colour in each theme, measured in Chrome by the implementing agent |
