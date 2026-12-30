@@ -5,10 +5,10 @@ export function Message({ state: { request, error } }: { state: State }) {
   return (
     <div className="message">
       <p role="alert">
-        {/* A new key replaces the text, so it flashes and is announced again when a number is ignored. */}
+        {/* A new key replaces the text, so it flashes and is announced again when a key is ignored. */}
         {error && (
           <span key={error.ignored} className={error.ignored > 0 ? 'reminder' : undefined}>
-            {error.message}
+            {error.message} {error.retryKey ? 'Press = to retry or AC to clear.' : 'Press AC to clear.'}
           </span>
         )}
       </p>

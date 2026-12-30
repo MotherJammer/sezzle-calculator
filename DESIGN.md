@@ -35,8 +35,8 @@
 - Operations run in the order entered: `2 + 3 x 4 =` gives `20`. The display always shows the pending operation, so the order is visible.
 - Pressing a second operator before a number replaces the first one.
 - All arithmetic happens in the API. Only one request runs at a time, so results cannot arrive out of order. Keys pressed meanwhile are kept and applied in order when the answer arrives. If the request fails, they are dropped. (Changed with the human's approval on 2026-12-30. Before, those keys were ignored, and fast typing with a slow API could give a wrong number.)
-- After a math error, the message stays visible until the next number or clear. If the error dropped waiting keys, only clear goes on.
-- After any connection failure, the entered values are kept and numbers are ignored until a retry with equals works or clear is pressed. The message says there is a connection problem. (Approved by the human on 2026-12-30. Before, a number typed quickly could hide the message and give a wrong result.)
+- Every error stays on the display until clear is pressed. The message always says what works at that moment.
+- The only exception is equals after a connection failure: it repeats the request, if no key was lost or ignored. Any other key removes that option, and the message changes to say so. (Approved by the human on 2026-12-30. Before, fast typing could hide a message and show a wrong number: `2 + 3 = + 4 =` could end in `5`, and `5 / 0 + 45 =` in `45`.)
 
 ## Keypad layout
 Requested by the human on 2026-12-30, in several steps: erase keys in the top right corner and easy to tell apart, a layout people know, and one-key sizes for `+` and `0`. For the final grid they sent a photo of a physical calculator as the reference.
@@ -81,13 +81,8 @@ Pending human approval:
 - Bodies over 1024 bytes get `400`. Methods other than POST get `405`, with the same JSON error format.
 - JSON follows Go's defaults: field names ignore case, the last duplicate wins, and `"b": null` counts as omitted. Unknown fields are rejected.
 
-## Open decision
-Two ways to get a wrong number with no message remain, both only when typing fast:
-
-- **An equals typed right after a connection failure retries at once.** The keys lost before it are not mentioned: `2 + 3 = + 4 =` can end in `5` instead of `9`.
-- **A math error with no key waiting is hidden by the next number.** `5 / 0 + 45 =` can end in `45`. This needs no connection failure.
-
-Proposed change, waiting for the human: every error stays until clear. Equals retries a connection failure only if no key was lost or ignored after it.
+## Known limit
+Equals cannot mean both "retry" and "calculate". If the connection fails exactly between a square root or percentage and the equals that closes the operation, equals only retries: `1 + 9 sqrt =` shows `3` with `1 +` still pending. The display is correct, but a number typed quickly after that replaces the `3` with no message.
 
 ## Assumptions made while building the interface
 > Added by the implementing agent. Pending human approval.
@@ -95,9 +90,8 @@ Proposed change, waiting for the human: every error stays until clear. Equals re
 - `%` takes a percentage of the first number only after `+` or `-`. After `x`, `/` or `x^y`, `10 %` is `0.1`.
 - Clear does not wait for a running request: it cancels it at once, along with the keys waiting for it.
 - Waiting keys are not shown until they are applied. After 0.4 seconds, the display says "Calculating…".
-- When a math error drops waiting keys, the message adds "Press AC to continue."
-- After a math error, the next number starts a new calculation. Other keys do nothing until then, except clear.
-- If the API is unreachable, equals repeats the exact request that failed. The message hides while the retry runs. Clear is the only other key that works. Pressing a number makes the message flash softly and be announced again.
+- Any key ignored after an error makes the message flash softly and be announced again.
+- The message hides while a retry runs. Equals pressed twice before the failure arrives counts as a lost key, so only clear works.
 - A request is given up after 8 seconds and treated as an unreachable API.
 - Up to 12 digits can be typed. Results of `1e12` or more, or below `0.000001`, use an exponent.
 - Equals does nothing while the second number is missing. Backspace edits typed numbers only, not results.

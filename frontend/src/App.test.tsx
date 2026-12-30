@@ -23,6 +23,10 @@ const mathError = (message: string) =>
 const button = (name: string) => screen.getByRole('button', { name });
 const entry = () => screen.getByTestId('entry');
 const pending = () => screen.getByTestId('pending');
+const alert = () => screen.getByRole('alert');
+
+const canRetry = /^Connection problem. Press = to retry or AC to clear.$/;
+const onlyClear = /^Connection problem. Press AC to clear.$/;
 
 async function click(...names: string[]) {
   for (const name of names) await userEvent.click(button(name));
@@ -142,17 +146,22 @@ describe('App', () => {
     await userEvent.keyboard('r');
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
     answer(mathError('Nope.'));
-    expect(await screen.findByText('Nope.')).toBeInTheDocument();
+    expect(await screen.findByText('Nope. Press AC to clear.')).toBeInTheDocument();
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
-  it('announces a math error and starts over with the next number', async () => {
-    stubApi(mathError('Cannot divide by zero.'));
+  it('announces a math error and keeps it until clear: 5 / 0 + 45 = is never 45', async () => {
+    const asked = stubApi(mathError('Cannot divide by zero.'));
     render(<App />);
     await userEvent.keyboard('5/0=');
-    expect(screen.getByRole('alert')).toHaveTextContent('Cannot divide by zero.');
-    await userEvent.keyboard('7');
-    expect(screen.getByRole('alert')).toBeEmptyDOMElement();
+    expect(alert()).toHaveTextContent(/^Cannot divide by zero. Press AC to clear.$/);
+    await userEvent.keyboard('+45=');
+    expect(alert()).toHaveTextContent(/^Cannot divide by zero. Press AC to clear.$/);
+    expect(entry()).toHaveTextContent(/^0$/);
+    expect(asked).toHaveLength(1);
+
+    await userEvent.keyboard('{Escape}7');
+    expect(alert()).toBeEmptyDOMElement();
     expect(pending()).toBeEmptyDOMElement();
     expect(entry()).toHaveTextContent(/^7$/);
   });
@@ -161,23 +170,33 @@ describe('App', () => {
     const asked = stubApi(new TypeError('Failed to fetch'), result(5));
     render(<App />);
     await userEvent.keyboard('2+3=');
-    expect(screen.getByRole('alert')).toHaveTextContent("Connection problem.");
+    expect(alert()).toHaveTextContent(canRetry);
     expect(pending()).toHaveTextContent('2 +');
     expect(entry()).toHaveTextContent(/^3$/);
 
-    const before = screen.getByRole('alert').firstChild;
-    expect(before).not.toHaveClass('reminder');
-    await userEvent.keyboard('4');
-    expect(entry()).toHaveTextContent(/^3$/);
-    expect(screen.getByRole('alert')).toHaveTextContent("Connection problem.");
-    // The text is a new element, so screen readers announce it again.
-    expect(screen.getByRole('alert').firstChild).not.toBe(before);
-    expect(screen.getByRole('alert').firstChild).toHaveClass('reminder');
-
     await userEvent.keyboard('=');
     expect(entry()).toHaveTextContent(/^5$/);
-    expect(screen.getByRole('alert')).toBeEmptyDOMElement();
+    expect(alert()).toBeEmptyDOMElement();
     expect(asked[1]).toEqual(asked[0]);
+  });
+
+  it('announces that only clear works once a key is ignored: 2 + 3 = + 4 = is never 5', async () => {
+    const asked = stubApi(new TypeError('Failed to fetch'));
+    render(<App />);
+    await userEvent.keyboard('2+3=');
+    const before = alert().firstChild;
+    expect(before).not.toHaveClass('reminder');
+
+    await userEvent.keyboard('+');
+    expect(alert()).toHaveTextContent(onlyClear);
+    // The text is a new element, so it flashes and screen readers announce it.
+    expect(alert().firstChild).not.toBe(before);
+    expect(alert().firstChild).toHaveClass('reminder');
+
+    await userEvent.keyboard('4=');
+    expect(alert()).toHaveTextContent(onlyClear);
+    expect(entry()).toHaveTextContent(/^3$/);
+    expect(asked).toHaveLength(1);
   });
 
   describe('with a slow API', () => {
@@ -206,26 +225,24 @@ describe('App', () => {
       ]);
     });
 
-    it.each<[string, Response, string]>([
-      ['a math error', mathError('Cannot divide by zero.'), 'Cannot divide by zero. Press AC to continue.'],
-      ['an unreachable API', new Response('', { status: 502 }), "Connection problem. Press = to retry or AC to clear."],
-    ])('drops the waiting keys after %s', async (_, answer, message) => {
+    it.each<[string, string, Response, string, string]>([
+      ['a math error', '5/0=+45=', mathError('Cannot divide by zero.'), 'Cannot divide by zero. Press AC to clear.', '0'],
+      ['an unreachable API', '2+3=+4=', new Response('', { status: 502 }), 'Connection problem. Press AC to clear.', '3'],
+    ])('drops the waiting keys after %s, and says so until clear', async (_, keys, answer, message, shown) => {
       const first = delayed();
       const asked = stubApi(first.response);
       render(<App />);
-      await userEvent.keyboard('5/0=+7=');
+      await userEvent.keyboard(keys);
       first.send(answer);
       expect(await screen.findByText(message)).toBeInTheDocument();
-      expect(entry()).toHaveTextContent(/^0$/);
-      expect(pending()).toHaveTextContent('5 ÷');
 
-      await userEvent.keyboard('45');
-      expect(screen.getByRole('alert')).toHaveTextContent(message);
-      expect(entry()).toHaveTextContent(/^0$/);
+      await userEvent.keyboard('45=');
+      expect(alert()).toHaveTextContent(message);
+      expect(entry()).toHaveTextContent(new RegExp(`^${shown}$`));
       expect(asked).toHaveLength(1);
 
       await click('Clear');
-      expect(screen.getByRole('alert')).toBeEmptyDOMElement();
+      expect(alert()).toBeEmptyDOMElement();
       expect(pending()).toBeEmptyDOMElement();
     });
 

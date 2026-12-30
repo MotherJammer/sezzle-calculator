@@ -38,11 +38,11 @@ export interface State {
   /** Keys pressed while a request runs, applied in order when the answer arrives. */
   held: Key[];
   /**
-   * `retryKey` is set only when the same request could work later.
-   * `keysLost` means that held keys were dropped.
-   * `ignored` counts the numbers pressed while they are blocked, so the display can point at the message.
+   * An error stays until clear. Equals can repeat the request only while `retryKey` is set:
+   * after a connection failure, and only if no key was lost or ignored.
+   * `ignored` counts the keys pressed since, so the display can point at the message again.
    */
-  error: { message: string; retryKey: RequestKey | null; keysLost: boolean; ignored: number } | null;
+  error: { message: string; retryKey: RequestKey | null; ignored: number } | null;
 }
 
 export type Action =
@@ -75,20 +75,16 @@ export function reducer(state: State, action: Action): State {
       );
     case 'failed': {
       if (!state.request) return state;
-      const keysLost = state.held.length > 0;
       // The held keys counted on a result that never came, so they are dropped.
-      // The entered values stay, so the same key can be tried again.
+      // The entered values stay on the display.
+      const canRetry = action.retryable && state.held.length === 0;
       return {
         ...state,
         request: null,
         held: [],
         error: {
-          message:
-            keysLost && !action.retryable
-              ? `${action.message} Press AC to continue.`
-              : action.message,
-          retryKey: action.retryable ? state.request.key : null,
-          keysLost,
+          message: action.message,
+          retryKey: canRetry ? state.request.key : null,
           ignored: 0,
         },
       };
@@ -131,20 +127,12 @@ function press(state: State, key: Key): State {
 }
 
 /**
- * After a math error, the next number starts over.
- * If the API was unreachable, or keys were lost, numbers are ignored: they belong to a calculation
- * that is now incomplete. Only equals, which repeats a request that can be retried, or clear go on.
+ * Any key ignored here may belong to a longer calculation typed quickly, so a retry
+ * would leave it incomplete. From then on, only clear goes on.
  */
 function pressAfterError(state: State, error: NonNullable<State['error']>, key: Key): State {
-  const { retryKey, keysLost } = error;
-  if (key === 'equals' && retryKey) return press({ ...state, error: null }, retryKey);
-  if (key !== 'point' && !isDigit(key)) return state;
-  if (retryKey || keysLost) return { ...state, error: { ...error, ignored: error.ignored + 1 } };
-  return press(initialState, key);
-}
-
-function isDigit(key: Key): key is Digit {
-  return key.length === 1;
+  if (key === 'equals' && error.retryKey) return press({ ...state, error: null }, error.retryKey);
+  return { ...state, error: { ...error, retryKey: null, ignored: error.ignored + 1 } };
 }
 
 /** The number being typed, or a fresh zero if the entry is a result or follows an operator. */

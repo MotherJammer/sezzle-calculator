@@ -6,7 +6,7 @@ export type Outcome =
 
 const unreachable: Outcome = {
   ok: false,
-  message: 'Connection problem. Press = to retry or AC to clear.',
+  message: 'Connection problem.',
   retryable: true,
 };
 

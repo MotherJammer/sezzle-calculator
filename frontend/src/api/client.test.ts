@@ -5,7 +5,7 @@ const sum = { operation: 'add', a: 2, b: 3 } as const;
 
 const connectionProblem = {
   ok: false,
-  message: 'Connection problem. Press = to retry or AC to clear.',
+  message: 'Connection problem.',
   retryable: true,
 };
 

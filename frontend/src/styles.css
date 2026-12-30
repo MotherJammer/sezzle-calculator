@@ -201,7 +201,7 @@ h1 {
   font-weight: 500;
 }
 
-/* One soft fade, with no movement, when a number is ignored. */
+/* One soft fade, with no movement, when a key is ignored. */
 .reminder {
   border-radius: 0.375rem;
   animation: flash 0.6s ease-out;

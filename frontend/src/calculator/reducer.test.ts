@@ -173,8 +173,7 @@ describe('while a request is running', () => {
 
   it.each([true, false])('drops the held keys if the request fails (retryable: %s)', (retryable) => {
     const failed = fail(press('5/0=+7='), retryable);
-    expect(failed).toMatchObject({ entry: '0', held: [], request: null, error: { keysLost: true } });
-    expect(fail(press('5/0='), retryable).error?.keysLost).toBe(false);
+    expect(failed).toMatchObject({ entry: '0', held: [], request: null, error: { retryKey: null } });
   });
 
   it('clears at once, cancelling the request and the held keys', () => {
@@ -188,66 +187,101 @@ describe('while a request is running', () => {
   });
 });
 
-describe('when a math error drops held keys', () => {
-  const failed = fail(press('5/0=4'), false);
+describe('after an error', () => {
+  const connection = (keys: string) => fail(press(keys), true);
+  const math = (keys: string) => fail(press(keys), false);
 
-  it('says how to continue, and keeps the message until clear', () => {
-    expect(failed.error?.message).toBe('Oops Press AC to continue.');
-    expect(press('+√%±<=', failed)).toBe(failed);
-    expect(press('4.', failed)).toEqual({ ...failed, error: { ...failed.error, ignored: 2 } });
-    expect(press('4C', failed)).toEqual(initialState);
-  });
-});
-
-describe('after a math error', () => {
-  const failed = fail(press('5/0='), false);
-
-  it('keeps the message until a number or clear', () => {
-    expect(failed.error?.message).toBe('Oops');
-    expect(press('+=√%±<', failed)).toBe(failed);
-  });
-
-  it('starts over with the next number', () => {
-    expect(press('7', failed)).toEqual(press('7'));
-    expect(press('.', failed)).toEqual(press('.'));
-  });
-
-  it('clears', () => {
+  it.each([
+    ['a math error', math('5/0=')],
+    ['a math error that dropped keys', math('5/0=+4')],
+    ['a connection failure that dropped keys', connection('2+3x4')],
+    ['a connection failure followed by an ignored key', press('4', connection('2+3x'))],
+  ])('only clear goes on after %s', (_, failed) => {
+    expect(failed.error?.retryKey).toBeNull();
+    const ignored = (failed.error?.ignored ?? 0) + 9;
+    expect(press('45.+√%±<=', failed)).toEqual({ ...failed, error: { ...failed.error, ignored } });
     expect(press('C', failed)).toEqual(initialState);
   });
-});
 
-describe.each([
-  ['with keys waiting', '2+3x4'],
-  ['with no key waiting', '2+3x'],
-])('when the API is unreachable, %s', (_, keys) => {
-  const failed = fail(press(keys), true);
+  it('keeps the entered values after a connection failure, and equals repeats the request', () => {
+    const failed = connection('2+3x');
+    expect(failed).toMatchObject({ entry: '3', request: null, pending: { left: '2', operator: 'add' } });
 
-  it('keeps the entered values', () => {
-    expect(failed).toMatchObject({ entry: '3', request: null, held: [], pending: { left: '2', operator: 'add' } });
-  });
-
-  it('ignores numbers, so 2 + 3 x 45 = cannot become 2 + 35 or 2 + 345', () => {
-    expect(press('45.', failed)).toEqual({ ...failed, error: { ...failed.error, ignored: 3 } });
-  });
-
-  it('ignores other keys', () => {
-    expect(press('+√%±<', failed)).toBe(failed);
-  });
-
-  it('repeats the same request with equals, and then accepts numbers again', () => {
-    const retried = press('45=', failed);
-    expect(retried.error).toBeNull();
-    expect(retried.request).toEqual(press('2+3x').request);
+    const failedAgain = fail(press('=', failed), true);
+    expect(failedAgain).toEqual(failed);
+    const retried = press('=', failedAgain);
+    expect(retried).toEqual(press('2+3x'));
     expect(calculation(press('45=', succeed(retried, 5)))).toEqual({ operation: 'multiply', a: 5, b: 45 });
   });
 
-  it('still ignores numbers if the retry fails too', () => {
-    const failedAgain = fail(press('=', failed), true);
-    expect(press('45', failedAgain)).toMatchObject({ entry: '3', error: { message: 'Oops', ignored: 2 } });
+  it.each([...'45.+-x/^√%±<'])('cannot retry once %s was ignored', (key) => {
+    const state = press(`${key}=`, connection('2+3='));
+    expect(state).toMatchObject({ entry: '3', request: null, error: { retryKey: null, ignored: 2 } });
   });
 
-  it('clears everything', () => {
-    expect(press('C', failed)).toEqual(initialState);
+  it('cannot retry if a key pressed during the retry was lost', () => {
+    const state = press('=', fail(press('=+4', connection('2+3=')), true));
+    expect(state).toMatchObject({ request: null, error: { retryKey: null } });
+  });
+});
+
+describe('many key sequences', () => {
+  /** The right answer, or null for a math error. */
+  function solve({ operation, a, b = 0 }: Calculation): number | null {
+    const value = {
+      add: a + b, subtract: a - b, multiply: a * b, divide: a / b, power: a ** b,
+      sqrt: Math.sqrt(a), percentage: (a * b) / 100,
+    }[operation];
+    return Number.isFinite(value) ? value : null;
+  }
+
+  function answer(state: State): State {
+    if (!state.request) return state;
+    const value = solve(state.request.calculation);
+    return value === null ? fail(state, false) : succeed(state, value);
+  }
+
+  function settle(state: State): State {
+    while (state.request) state = answer(state);
+    return state;
+  }
+
+  /** Repeatable random numbers from 0 to 1, so that a failure can be reproduced. */
+  function randomFrom(seed: number) {
+    return () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  }
+
+  function play(random: () => number, failures: number) {
+    const keys = Array.from({ length: 4 + Math.floor(random() * 14) }, () => {
+      const options = random() < 0.5 ? '0123459' : random() < 0.6 ? '+-x/=' : '=.^±√%<C';
+      return options.charAt(Math.floor(random() * options.length));
+    });
+    let state = initialState; // answers come late, and some never arrive
+    let ideal = initialState; // every answer is right and immediate
+    for (const key of keys) {
+      const { error, pending } = state;
+      // This equals only repeats a square root or percentage inside an operation. It does not close it.
+      const onlyRetries =
+        key === '=' && pending !== null && (error?.retryKey === 'sqrt' || error?.retryKey === 'percentage');
+      state = press(key, state);
+      if (!onlyRetries) ideal = settle(press(key, ideal));
+      if (state.request && random() < 0.5) {
+        state = random() < failures ? fail(state, true) : answer(state);
+      }
+    }
+    return { keys: keys.join(''), state: settle(state), ideal };
+  }
+
+  it.each([0, 0.3])('never end in a wrong number without a message (failure rate: %d)', (failures) => {
+    const random = randomFrom(2026);
+    let finished = 0;
+    for (let i = 0; i < 20_000; i++) {
+      const { keys, state, ideal } = play(random, failures);
+      if (failures === 0) expect(Boolean(state.error), keys).toBe(Boolean(ideal.error));
+      if (state.error) continue;
+      finished++;
+      expect(state, keys).toEqual(ideal);
+    }
+    expect(finished).toBeGreaterThan(5_000); // most runs must reach the comparison
   });
 });
