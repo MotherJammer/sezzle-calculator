@@ -117,3 +117,75 @@ Sigue con la interfaz: el teclado de calculadora en React, según DESIGN.md y CL
 
 Termina con un resumen corto: checks y cobertura, hallazgos, lo que no verificaste, los comandos para probarla y cómo funciona el código.
 ````
+
+## 9. Visual style, message 1 of 2
+
+Messages 9 and 10 came straight from the coordinating Claude's session, not typed here by the human.
+Each one quoted the human's own words, followed by a note. The delivery notices around them are left out.
+
+Words of the human:
+
+````text
+Para el diseño, quiero que siga un estilo sinilar a Sezzle (misma línea de diseño)
+
+Mostrará que prestamos atención a los detalles
+````
+
+Note from the coordinating Claude:
+
+````text
+Cambio de diseño para la interfaz (rama feat/ui). Reemplaza la parte del punto 5 que pedía un diseño propio "sin copiar el de otra marca": Miguel quiere un estilo similar al de Sezzle, en su misma línea de diseño. Lo demás del encargo sigue igual.
+
+Dato confirmado:
+- El color de tema que declara el sitio de Sezzle es #382757, un morado profundo.
+
+Propuesta de partida, no verificada contra su sitio (ajustable):
+- Morado #382757 como color principal, con tintes derivados para superficies y teclas, y blanco como base en modo claro.
+- Aspecto limpio y amable: sans serif legible, esquinas redondeadas y, si aporta, un brillo suave de fondo.
+- La tecla igual y los operadores llevan el acento.
+
+Cómo hacerlo:
+- Deja colores, radios, sombras y tipografía como variables CSS en un solo lugar, porque pueden llegar ajustes cuando Miguel mande capturas de referencia.
+- Es una inspiración: no uses el logotipo, el nombre como marca de la app, ni imágenes o fuentes de Sezzle. No agregues paquetes por esto.
+- Mantén el contraste, el foco visible, el modo claro y oscuro y los 320 px ya pedidos.
+- Anota en DESIGN.md la decisión y su motivo, y distingue lo confirmado de lo supuesto. Registra este mensaje en PROMPTS.md.
+- No esperes las capturas: sigue con esta base.
+````
+
+## 10. Visual style, message 2 of 2
+
+Words of the human (the first message was quoted again, followed by this one, sent with four screenshots):
+
+````text
+aqui van las capturas
+````
+
+Note from the coordinating Claude:
+
+````text
+Referencia visual para la interfaz (feat/ui). Miguel mandó 4 capturas del sitio móvil de Sezzle. No puedo adjuntártelas, así que aquí va lo que muestran. Esto reemplaza la "propuesta de partida" de mi mensaje anterior; las demás condiciones siguen.
+
+Colores muestreados de las capturas (aproximados, son JPEG):
+- Fondo: #1f1631, morado casi negro
+- Morado de barras y botones secundarios: #352854 (el sitio declara #382757)
+- Brillo de fondo: #442a6b, #693e9a, #8553ac; haz de luz: #5c2d9f
+- Acento menta: #b2f2da, con texto oscuro encima
+- Títulos: #f0e7fc, lavanda claro; texto secundario: #bbb3cb
+- Panel translúcido: #5a4a79; tarjeta dentro del panel: #38324c
+
+Formas y estilo observados:
+- El sitio se ve oscuro en las cuatro capturas, con un brillo morado radial detrás del contenido y una cuadrícula de líneas muy tenue.
+- Botón principal: píldora menta plana con texto oscuro. Secundario: píldora con borde menta, o borde tenue.
+- Tarjetas de vidrio con esquinas grandes y borde fino con un degradado sutil, de rosado a azulado.
+- Lo seleccionado lleva un borde menta fino.
+- Sans geométrica, títulos de peso medio, números grandes y livianos.
+
+Propuesta para la calculadora (nuestra, ajustable):
+- Calculadora como tarjeta de vidrio sobre el fondo con brillo; resultado grande en lavanda y operación pendiente en el texto secundario.
+- Teclas numéricas en morado translúcido, operadores con acento, operación activa con borde menta, y "=" como la única tecla menta rellena.
+- Modo oscuro como diseño principal. En modo claro, base lavanda muy clara, y morado en vez de menta para textos y bordes, porque la menta sobre claro no contrasta.
+- Fuentes del sistema con aire geométrico, sin descargar ninguna ni agregar paquetes.
+- Comprueba el contraste sobre el vidrio y el brillo, no solo sobre el fondo plano, y respeta prefers-reduced-motion si animas algo.
+
+Sigue sin logotipo, nombre como marca ni imágenes de Sezzle. En DESIGN.md anota que la paleta sale de capturas de su sitio móvil. Registra este mensaje en PROMPTS.md.
+````
