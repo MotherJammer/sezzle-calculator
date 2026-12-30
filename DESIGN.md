@@ -44,15 +44,16 @@ Requested by the human on 2026-12-30, in several steps: erase keys in the top ri
 ```
 [ messages ] DEL AC     <- bottom strip of the screen
 7   8   9   √   xʸ
-4   5   6   %   ×
-1   2   3   −   ÷
-0   .   ±   +   =
+4   5   6   +   −
+1   2   3   ×   ÷
+0   .   ±   %   =
 ```
 
 - Every key is the same size, including `=` and `+`. An earlier version had a larger equals; the photo has no double keys.
 - DEL and AC sit on the bottom strip of the screen, over the last two columns. Messages use the space on their left, so the row does not look unfinished.
 - Four groups look different: numbers, functions, operations and erasing. Equals stands alone. Labels and position tell them apart too, not only colour.
-- **From the photo:** the five-column grid and the order of the lower rows. The implementing agent received a description of it, not the image.
+- **From the photo:** the five-column grid of equal keys. The implementing agent received a description of it, not the image.
+- The four basic operations form a square, requested by the human on 2026-12-30, in an order that follows the flow of colours in the logo: green, coral, purple, orange. The coordinating Claude proposed the exact places from the image. The keys do not imitate the logo's shape.
 - **Our own choices:** `xʸ` takes the place of the photo's CE key, and there are no memory or power keys. Only the arrangement follows the photo, not the look or brand.
 - **Not confirmed:** the coordinating Claude found no mandatory layout standard for calculators.
 

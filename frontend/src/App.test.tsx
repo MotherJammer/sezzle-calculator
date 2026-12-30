@@ -45,18 +45,18 @@ describe('App', () => {
       '7: 7 (key number)', '8: 8 (key number)', '9: 9 (key number)',
       'Square root: √ (key function)', 'To the power of: xʸ (key function)',
       '4: 4 (key number)', '5: 5 (key number)', '6: 6 (key number)',
-      'Percent: % (key function)', 'Multiply: × (key operator)',
+      'Add: + (key operator)', 'Subtract: − (key operator)',
       '1: 1 (key number)', '2: 2 (key number)', '3: 3 (key number)',
-      'Subtract: − (key operator)', 'Divide: ÷ (key operator)',
+      'Multiply: × (key operator)', 'Divide: ÷ (key operator)',
       '0: 0 (key number)', 'Decimal point: . (key number)', 'Change sign: ± (key function)',
-      'Add: + (key operator)', 'Equals: = (key equals)',
+      'Percent: % (key function)', 'Equals: = (key equals)',
     ]);
   });
 
   it('marks the four basic operations, so that each one gets its own colour', () => {
     render(<App />);
     const operators = [...document.querySelectorAll('.operator')].map((key) => key.getAttribute('data-key'));
-    expect(operators).toEqual(['multiply', 'subtract', 'divide', 'add']);
+    expect(operators).toEqual(['add', 'subtract', 'multiply', 'divide']);
   });
 
   it('calculates with clicks, shows the pending operation and announces the result', async () => {
