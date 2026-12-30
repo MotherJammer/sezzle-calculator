@@ -33,7 +33,7 @@
 - Keys: digits, decimal point, sign change, `+ - x / x^y sqrt %`, backspace, clear, equals.
 - Operations run in the order entered: `2 + 3 x 4 =` gives `20`. The display always shows the pending operation, so the order is visible.
 - Pressing a second operator before a number replaces the first one.
-- All arithmetic happens in the API. While a request is running, input is ignored so results cannot arrive out of order.
+- All arithmetic happens in the API. Only one request runs at a time, so results cannot arrive out of order. Keys pressed meanwhile are kept and applied in order when the answer arrives. If the request fails, they are dropped. (Changed with the human's approval on 2026-12-30. Before, those keys were ignored, and fast typing with a slow API could give a wrong number.)
 - After an error, the message stays visible until the next number or clear. If the API is unreachable, the entered values are kept so the user can retry.
 
 ## Visual style
@@ -61,14 +61,11 @@ Pending human approval:
 - Bodies over 1024 bytes get `400`. Methods other than POST get `405`, with the same JSON error format.
 - JSON follows Go's defaults: field names ignore case, the last duplicate wins, and `"b": null` counts as omitted. Unknown fields are rejected.
 
-## Open decision
-The rule "while a request is running, input is ignored" can drop a digit without warning. If the API takes longer than the gap between two keys, typing `2 + 3 x 45 =` quickly gives `25` instead of `225`.
-Proposed change, waiting for the human: keep the keys pressed during a request and apply them in order when the answer arrives. If the request fails, drop them.
-
 ## Assumptions made while building the interface
 > Added by the implementing agent. Pending human approval.
 
 - `%` takes a percentage of the first number only after `+` or `-`. After `x`, `/` or `x^y`, `10 %` is `0.1`.
+- Clear does not wait for a running request: it cancels it at once, along with the keys waiting for it.
 - After a math error, the next number starts a new calculation. Other keys do nothing until then, except clear.
 - If the API is unreachable, equals repeats the exact request that failed. The message hides while the retry runs. A number continues the entry. Other keys do nothing until then, except clear.
 - A request is given up after 8 seconds and treated as an unreachable API.

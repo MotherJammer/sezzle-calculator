@@ -35,6 +35,8 @@ export interface State {
   pending: { left: string; operator: Operator } | null;
   /** The calculation in progress and the key that asked for it. */
   request: { calculation: Calculation; key: RequestKey } | null;
+  /** Keys pressed while a request runs, applied in order when the answer arrives. */
+  held: Key[];
   /** `retryKey` is set only when the same request could work later. */
   error: { message: string; retryKey: RequestKey | null } | null;
 }
@@ -52,26 +54,41 @@ export const initialState: State = {
   mode: 'typing',
   pending: null,
   request: null,
+  held: [],
   error: null,
 };
 
 export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'pressed':
-      return state.request ? state : press(state, action.key);
+      return pressOrHold(state, action.key);
     case 'succeeded':
-      return applyResult(state, String(action.result));
+      if (!state.request) return state;
+      // If a held key starts another request, the keys after it are held again.
+      return state.held.reduce(
+        pressOrHold,
+        applyResult({ ...state, held: [] }, state.request.key, String(action.result)),
+      );
     case 'failed':
-      // Everything else stays as it was, so the same key can be tried again.
+      if (!state.request) return state;
+      // The held keys counted on a result that never came, so they are dropped.
+      // The entered values stay, so the same key can be tried again.
       return {
         ...state,
         request: null,
+        held: [],
         error: {
           message: action.message,
-          retryKey: action.retryable && state.request ? state.request.key : null,
+          retryKey: action.retryable ? state.request.key : null,
         },
       };
   }
+}
+
+/** Clear never waits: it cancels the running request. */
+function pressOrHold(state: State, key: Key): State {
+  if (state.request && key !== 'clear') return { ...state, held: [...state.held, key] };
+  return press(state, key);
 }
 
 function press(state: State, key: Key): State {
@@ -175,9 +192,7 @@ function ask(state: State, key: RequestKey, calculation: Calculation): State {
   return { ...state, request: { calculation, key } };
 }
 
-function applyResult(state: State, entry: string): State {
-  if (!state.request) return state;
-  const { key } = state.request;
+function applyResult(state: State, key: RequestKey, entry: string): State {
   const done: State = { ...state, entry, mode: 'result', request: null };
   switch (key) {
     case 'sqrt':

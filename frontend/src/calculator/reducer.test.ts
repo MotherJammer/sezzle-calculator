@@ -153,13 +153,36 @@ describe('percentage', () => {
 });
 
 describe('while a request is running', () => {
-  it('ignores every key', () => {
-    const busy = press('2+3=');
-    expect(press('7+.±√%<C=', busy)).toBe(busy);
+  it('holds the keys and applies them in order: 2 + 3 x 45 = 225', () => {
+    const busy = press('2+3x45=');
+    expect(busy).toMatchObject({ entry: '3', held: ['4', '5', 'equals'] });
+    expect(calculation(busy)).toEqual({ operation: 'add', a: 2, b: 3 });
+
+    const next = succeed(busy, 5);
+    expect(calculation(next)).toEqual({ operation: 'multiply', a: 5, b: 45 });
+    expect(next.held).toEqual([]);
+    expect(succeed(next, 225)).toEqual({ ...initialState, entry: '225', mode: 'result' });
   });
 
-  it('ignores an answer nobody asked for', () => {
+  it('holds the remaining keys again when a held key starts another request', () => {
+    const next = succeed(press('2+3x4+6='), 5);
+    expect(calculation(next)).toEqual({ operation: 'multiply', a: 5, b: 4 });
+    expect(next.held).toEqual(['6', 'equals']);
+    expect(calculation(succeed(next, 20))).toEqual({ operation: 'add', a: 20, b: 6 });
+  });
+
+  it.each([true, false])('drops the held keys if the request fails (retryable: %s)', (retryable) => {
+    expect(fail(press('5/0=+7='), retryable)).toEqual(fail(press('5/0='), retryable));
+  });
+
+  it('clears at once, cancelling the request and the held keys', () => {
+    expect(press('2+3x45C')).toEqual(initialState);
+    expect(press('2+3x45C7').entry).toBe('7');
+  });
+
+  it('ignores an answer nobody is waiting for', () => {
     expect(succeed(initialState, 9)).toBe(initialState);
+    expect(fail(initialState, true)).toBe(initialState);
   });
 });
 

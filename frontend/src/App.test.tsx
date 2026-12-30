@@ -164,17 +164,60 @@ describe('App', () => {
     expect(asked[1]).toEqual(asked[0]);
   });
 
-  it('sends one request and ignores input while it runs', async () => {
-    let answer: (response: Response) => void = () => {};
-    const asked = stubApi(new Promise((resolve) => (answer = resolve)));
-    render(<App />);
-    await userEvent.keyboard('2+3==9{Escape}');
-    expect(screen.getByText('Calculating…')).toBeInTheDocument();
-    expect(entry()).toHaveTextContent(/^3$/);
+  describe('with a slow API', () => {
+    /** An answer that arrives only when the test sends it. */
+    function delayed() {
+      let send: (response: Response) => void = () => {};
+      const response = new Promise<Response>((resolve) => (send = resolve));
+      return { response, send };
+    }
 
-    answer(result(5));
-    expect(await screen.findByText('Result: 5')).toBeInTheDocument();
-    expect(screen.queryByText('Calculating…')).not.toBeInTheDocument();
-    expect(asked).toHaveLength(1);
+    it('gives 225 for 2 + 3 x 45 = typed before the first answer', async () => {
+      const first = delayed();
+      const asked = stubApi(first.response, result(225));
+      render(<App />);
+      await userEvent.keyboard('2+3*');
+      await click('4', '5', 'Equals');
+      expect(screen.getByText('Calculating…')).toBeInTheDocument();
+      expect(asked).toHaveLength(1);
+
+      first.send(result(5));
+      expect(await screen.findByText('Result: 225')).toBeInTheDocument();
+      expect(screen.queryByText('Calculating…')).not.toBeInTheDocument();
+      expect(asked).toEqual([
+        { operation: 'add', a: 2, b: 3 },
+        { operation: 'multiply', a: 5, b: 45 },
+      ]);
+    });
+
+    it.each<[string, Response, string]>([
+      ['a math error', mathError('Cannot divide by zero.'), 'Cannot divide by zero.'],
+      ['an unreachable API', new Response('', { status: 502 }), "Can't reach the calculator. Press = to try again."],
+    ])('drops the waiting keys after %s', async (_, answer, message) => {
+      const first = delayed();
+      const asked = stubApi(first.response);
+      render(<App />);
+      await userEvent.keyboard('5/0=+7=');
+      first.send(answer);
+      expect(await screen.findByText(message)).toBeInTheDocument();
+      expect(entry()).toHaveTextContent(/^0$/);
+      expect(pending()).toHaveTextContent('5 ÷');
+      expect(asked).toHaveLength(1);
+    });
+
+    it('ignores the answer to a cancelled calculation, even if another one is running', async () => {
+      const first = delayed();
+      const second = delayed();
+      stubApi(first.response, second.response);
+      render(<App />);
+      await userEvent.keyboard('2+3={Escape}4*5=');
+      first.send(result(5));
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      expect(entry()).toHaveTextContent(/^5$/);
+      expect(pending()).toHaveTextContent('4 ×');
+
+      second.send(result(20));
+      expect(await screen.findByText('Result: 20')).toBeInTheDocument();
+    });
   });
 });

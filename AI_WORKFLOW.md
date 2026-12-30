@@ -34,7 +34,7 @@ Result: no blockers, two "should fix" and two minor findings.
 
 | # | Finding | Severity | Outcome |
 |---|---|---|---|
-| 1 | With a slow API, keys typed during a request are dropped, so fast typing can give a wrong number (`2+3*45=` gave `25` with 100 ms of delay) | Should fix | **Open.** The code follows the approved rule in `DESIGN.md`, so the human decides. The proposal is written there |
+| 1 | With a slow API, keys typed during a request are dropped, so fast typing can give a wrong number (`2+3*45=` gave `25` with 100 ms of delay) | Should fix | Fixed after asking the human, because it changed an approved rule: keys are now kept and applied in order |
 | 2 | 16 of 26 mutations survived the tests: shortcuts, key names, rounding on the display, tidying, status text, `preventDefault`, the Alt key and others | Should fix | Fixed for the ones the reviewer recommended. Not covered: the 8 second default, the `Content-Type` header, the stale-answer guard and the listener cleanup |
 | 3 | After an unreachable API, backspace and operators do nothing, and the design did not say so | Minor | Recorded as an assumption in `DESIGN.md` |
 | 4 | Sign change, backspace and "Calculating…" are not announced to screen readers | Minor | Not fixed: results, operators and errors are announced, as required |
