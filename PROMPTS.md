@@ -1,10 +1,14 @@
 # Prompts
 
 The messages sent to the implementing agent, word for word and in order.
-They were written by another Claude that coordinates the work, and approved by the human before being sent.
+Messages 1 to 8 were written by another Claude that coordinates the work, and approved and sent by the human.
+From message 9 on, each one has the human's own words and a note that the coordinating Claude wrote from them.
 Where a message carried a file, the file is named in brackets instead of repeated.
+The prompts are in Spanish. The line "In short" under each title is a summary in English, added later by the implementing agent.
 
 ## 1. Prepare the machine
+
+**In short:** Check the computer and install only the missing tools, without touching anything else.
 
 ````text
 Prepara este Mac prestado (M1, 8 GB) para programar una calculadora full stack: API en Go y frontend en React con TypeScript. Es la prueba técnica de Sezzle. En este paso no escribas código de la app.
@@ -29,6 +33,8 @@ Después te llegarán las reglas de trabajo (CLAUDE.md), el diseño (DESIGN.md) 
 
 ## 2. Rules and design, part 1 of 5
 
+**In short:** First half of the working rules (`CLAUDE.md`).
+
 ````text
 Parte 1 de 5: reglas de trabajo. No escribas nada todavía: responde solo "recibido". La parte 5 dice qué hacer.
 
@@ -37,6 +43,8 @@ Parte 1 de 5: reglas de trabajo. No escribas nada todavía: responde solo "recib
 ````
 
 ## 3. Rules and design, part 2 of 5
+
+**In short:** Second half of the working rules, and the reviewer agent.
 
 ````text
 Parte 2 de 5. Responde solo "recibido".
@@ -50,6 +58,8 @@ Parte 2 de 5. Responde solo "recibido".
 
 ## 4. Rules and design, part 3 of 5
 
+**In short:** First half of the design (`DESIGN.md`).
+
 ````text
 Parte 3 de 5. No escribas nada todavía: responde solo "recibido".
 
@@ -59,6 +69,8 @@ Parte 3 de 5. No escribas nada todavía: responde solo "recibido".
 
 ## 5. Rules and design, part 4 of 5
 
+**In short:** Second half of the design.
+
 ````text
 Parte 4 de 5. No escribas nada todavía: responde solo "recibido".
 
@@ -67,6 +79,8 @@ Parte 4 de 5. No escribas nada todavía: responde solo "recibido".
 ````
 
 ## 6. Build the API, part 5 of 5
+
+**In short:** Save the rules, then build, test and review the Go API.
 
 ````text
 Parte 5 de 5. Ahora sí, parte con la API en Go en ~/Code/sezzle-calculator.
@@ -89,6 +103,8 @@ Los checks con su salida, la cobertura, los hallazgos del revisor y lo que no ve
 
 ## 7. Git identity (sent while step 6 was in progress)
 
+**In short:** Set the git identity for this repository only, and keep the email out of the files.
+
 The email address is left out on purpose.
 
 ````text
@@ -101,6 +117,8 @@ Con eso ya puedes hacer los commits del paso 3 en adelante. Si ya avanzaste sin 
 ````
 
 ## 8. Build the interface
+
+**In short:** Build the interface with tests, accessibility and a finished look.
 
 ````text
 Sigue con la interfaz: el teclado de calculadora en React, según DESIGN.md y CLAUDE.md.
@@ -119,6 +137,8 @@ Termina con un resumen corto: checks y cobertura, hallazgos, lo que no verificas
 ````
 
 ## 9. Visual style, message 1 of 2
+
+**In short:** Follow a style similar to Sezzle's.
 
 Messages 9 and 10 came straight from the coordinating Claude's session, not typed here by the human.
 Each one quoted the human's own words, followed by a note. The delivery notices around them are left out.
@@ -153,6 +173,8 @@ Cómo hacerlo:
 ````
 
 ## 10. Visual style, message 2 of 2
+
+**In short:** Colours and shapes taken from screenshots of Sezzle's site.
 
 Words of the human (the first message was quoted again, followed by this one, sent with four screenshots):
 
@@ -192,6 +214,8 @@ Sigue sin logotipo, nombre como marca ni imágenes de Sezzle. En DESIGN.md anota
 
 ## 11. Keys pressed during a calculation
 
+**In short:** Keep the keys pressed while the API answers, instead of ignoring them.
+
 Sent the same way as messages 9 and 10. The coordinating Claude had asked the human:
 
 ````text
@@ -221,6 +245,8 @@ Sigue con el estilo de Sezzle ya enviado, en commits separados de este cambio. A
 ````
 
 ## 12. Keypad layout
+
+**In short:** Move the erase keys to the top right, make them distinct, and follow the usual calculator layout.
 
 Sent the same way as messages 9 to 11. Words of the human:
 
@@ -268,6 +294,8 @@ Actualiza DESIGN.md (decisión, motivo y qué no está confirmado) y PROMPTS.md.
 
 ## 13. Two fixes and a smaller equals key
 
+**In short:** Keep the message when keys are lost, make Delete erase one digit, and shrink the equals key.
+
 Sent the same way as messages 9 to 12. An earlier message had carried only "Sí, arréglalo así", without the question it answered.
 The implementing agent changed nothing then and asked for confirmation. The coordinating Claude had then asked the human:
 
@@ -314,6 +342,8 @@ El cambio 3 deja dos espacios libres. Propuesta nuestra para llenarlos sin agreg
 
 ## 14. Every connection failure, clearer message, plus and equals
 
+**In short:** Block numbers after every connection failure, say what happened, and match plus and equals.
+
 Sent the same way as messages 9 to 13. The coordinating Claude had asked the human:
 
 ````text
@@ -354,6 +384,8 @@ Commits separados, con tests. Checks, revisor, capturas nuevas de teléfono y es
 
 ## 15. Plus is one key
 
+**In short:** Make plus a single key.
+
 Sent the same way as messages 9 to 14. It arrived after the work of message 14 was finished. The human's words of message 14 were quoted again, followed by:
 
 ````text
@@ -377,6 +409,8 @@ Si ya hiciste el commit de "+" y "=" lado a lado, corrígelo con un commit nuevo
 ````
 
 ## 16. A physical calculator as the reference
+
+**In short:** Follow a real calculator: equal keys, and zero as a single key.
 
 Sent the same way. The human's earlier words were quoted again, followed by this one, sent with a photo:
 
@@ -413,6 +447,8 @@ Si ya hiciste commit de una distribución anterior, corrígela con un commit nue
 
 ## 17. Logo colours on the basic operations
 
+**In short:** Use the logo's colours on the four basic operations.
+
 Sent the same way. The human's words, sent with an image of the logo:
 
 ````text
@@ -442,6 +478,8 @@ Hazlo en un commit propio, después de la distribución, con los mismos checks y
 ````
 
 ## 18. One rule for every error
+
+**In short:** Keep every error on the screen until AC is pressed.
 
 Sent the same way. The coordinating Claude had asked (an internal session link is shortened to `[session]`):
 
@@ -481,6 +519,8 @@ Commit propio. Siguen vigentes la distribución de 20 teclas de 1x1 y los colore
 ````
 
 ## 19. Ambiguous equals, a square of operations, a notch and the logo
+
+**In short:** Offer only AC when equals is ambiguous, group the operations in a square, notch the screen and add the logo.
 
 Sent the same way. The coordinating Claude had asked:
 
@@ -533,6 +573,8 @@ Checks, revisor, capturas (teléfono y escritorio, claro y oscuro, más el aviso
 
 ## 20. The logo file
 
+**In short:** Use the logo file supplied by the human.
+
 Sent the same way. The human's words, sent with the image:
 
 ````text
@@ -562,6 +604,8 @@ ese es el PNG del logo
 
 ## 21. The logo in black on the light theme
 
+**In short:** Show the logo in black on the light theme.
+
 Sent the same way. The human's words:
 
 ````text
@@ -582,6 +626,8 @@ Commit propio con sus checks. Actualiza el README de brand, DESIGN.md y PROMPTS.
 ````
 
 ## 22. The logo in colour on the light theme
+
+**In short:** Show the logo in colour on the light theme too.
 
 Sent the same way. The human's words:
 
@@ -604,4 +650,67 @@ Interpretación nuestra: el símbolo conserva sus colores originales y solo el n
 - Revisa 320 px, texto al 200 % y contraste forzado. Test que falle si se quita el filtro o el recorte.
 
 Commit propio con checks y el revisor. Actualiza el README de brand, DESIGN.md, AI_WORKFLOW.md y PROMPTS.md. Capturas nuevas del tema claro en teléfono y escritorio. Sin merge ni push.
+````
+
+## 23. Approval, then Docker, CI, coverage and README
+
+**In short:** Approve all assumptions, and continue with Docker, CI, coverage, the README and a check of these prompts.
+
+Sent the same way. The coordinating Claude had listed the main assumptions, and then the one about enlarged text:
+
+````text
+El logo ya se ve negro en el tema claro, sin la placa morada.
+
+Pasan los 157 tests. La revisión del teclado y el logo no encontró nada que bloquee, y solo falta la de este último cambio.
+
+Con el diseño listo, estos son los supuestos que más se notan al usarla:
+
+1. **Porcentaje:** 200 + 10 % suma 20, pero 10 % solo es 0,1.
+2. **Dígitos:** se escriben hasta 12, y los resultados muy grandes usan exponente.
+3. **Espera:** si la API no responde en 8 segundos, aparece el aviso de conexión.
+4. **Raíz y DEL:** la raíz se pulsa después del número, y DEL no borra resultados.
+
+Los demás son detalles técnicos y están en DESIGN.md. Sugiero aprobarlos todos.
+
+¿Los apruebas y sigo con Docker, las pruebas automáticas en GitHub y el README?
+````
+
+Later it asked again:
+
+````text
+Sí, se puede: el símbolo queda a color y solo el nombre pasa a negro.
+
+Así se vería con tu mismo archivo sobre el fondo claro. Las letras no pueden quedar blancas como en el original, porque ahí no se leerían.
+
+Ya lo envié a tu Mac. Te mando la captura real cuando sepa que terminó.
+
+Si con eso el diseño queda listo, ¿apruebas los supuestos para seguir con Docker, las pruebas automáticas en GitHub y el README?
+````
+
+The human answered:
+
+````text
+Apruebo todo, sigue
+````
+
+Note from the coordinating Claude:
+
+````text
+Miguel respondió "Apruebo todo, sigue" a mi pregunta de si aprobaba los supuestos de DESIGN.md y seguíamos con Docker, las pruebas automáticas en GitHub y el README. Eso incluye que, con texto al 200 %, un aviso largo empuje el teclado. Marca los supuestos como aprobados por él el 2026-12-30.
+
+Termina primero el logo a color del tema claro. Después, en una rama nueva sobre feat/ui y con un commit por parte:
+
+1. Dockerfile (opcional en el enunciado: "Dockerfile to run frontend + backend together"). Propuesta: una sola imagen en varias etapas, donde Go sirve la API y el frontend compilado, con usuario sin privilegios. Resuelve el pendiente del 404 en texto plano: las rutas desconocidas bajo /api responden en JSON. Agrega .dockerignore. No instales Docker: si no está en este Mac, dilo, prueba igual el servidor Go con el frontend compilado y deja la construcción de la imagen a cargo del CI.
+
+2. GitHub Actions: lint, tipos, tests con cobertura y build de ambas capas, más construir la imagen y comprobar que responde. Permisos mínimos y versiones de las acciones fijadas. No podrá ejecutarse hasta que Miguel haga push: no lo des por probado.
+
+3. Reporte de cobertura de ambas capas: el enunciado pide "Unit tests and coverage report". Deja los comandos y un resumen con los números reales en el repositorio, y súbelo como artefacto en el CI.
+
+4. README en inglés, corto y fácil de recorrer. El enunciado exige: setup instructions, how to run the frontend and backend, examples of API calls, design decisions or assumptions. Incluye además Docker, tests y cobertura, una captura en claro y otra en oscuro, los límites conocidos y lo que no se verificó, y cómo se usó la IA, con las reglas de los agentes al frente (CLAUDE.md, revisor, AI_WORKFLOW.md) y PROMPTS.md como anexo. Ejecuta cada comando y ejemplo tal como queda escrito, y corrige lo que falle.
+
+5. PROMPTS.md: el enunciado pide compartir los prompts usados. Comprueba que estén los mensajes reales de Miguel, sin cambiarles las palabras, y agrega a cada uno un resumen de una línea en inglés. Revisa que no haya correos, rutas personales, identificadores de sesión ni datos privados en todo el repositorio, y dime qué encontraste. Miguel lo leerá antes de publicar.
+
+6. Repasa el enunciado punto por punto contra el repositorio y dime qué queda sin cubrir.
+
+Sin paquetes nuevos sin preguntar. Checks, revisor y un resumen final con los pasos exactos que le quedan a Miguel para el merge y el push. No hagas merge, push ni crees el repositorio remoto: eso lo hace él.
 ````
