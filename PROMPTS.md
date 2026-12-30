@@ -265,3 +265,49 @@ No cambies la lógica de cálculo. El hallazgo abierto sobre un fallo de la API 
 
 Actualiza DESIGN.md (decisión, motivo y qué no está confirmado) y PROMPTS.md. Commits chicos, checks, revisor, capturas nuevas de teléfono y escritorio en claro y oscuro, míralas tú también, y detente. Sin merge ni push.
 ````
+
+## 13. Two fixes and a smaller equals key
+
+Sent the same way as messages 9 to 12. An earlier message had carried only "Sí, arréglalo así", without the question it answered.
+The implementing agent changed nothing then and asked for confirmation. The coordinating Claude had then asked the human:
+
+````text
+El arreglo del aviso todavía no está hecho. [session] recibió tu "sí" sin la pregunta y prefirió esperar.
+
+También sugiere que la tecla Supr del teclado físico borre un solo dígito, igual que DEL. Hoy borra todo.
+
+¿Hacemos los dos arreglos? Puedes responder "Arregla el aviso y Supr", para que allá se entienda.
+````
+
+Words of the human:
+
+````text
+aplica ambos arreglos y además disminuye el tamaño del botón "=" a 1 tecla horizontal y 2 vertical, alineado a la derecha en la esquina inferior
+
+ahora mismo es gigante 2 x 2 teclas
+````
+
+Note from the coordinating Claude:
+
+````text
+Miguel pide tres cambios en feat/ui. "Ambos arreglos" son los dos que tú propusiste al terminar la distribución:
+
+1. Fallo de la API con teclas en espera: el aviso sigue visible y los dígitos se ignoran hasta pulsar "=" (reintenta si fue un fallo de conexión) o AC. Tal como lo describiste al pedir confirmación.
+2. Supr (Delete) del teclado físico borra un solo dígito, igual que DEL. Escape sigue borrando todo.
+
+Y uno nuevo:
+3. "=" pasa a ocupar 1 columna y 2 filas, en la esquina inferior derecha. Hoy ocupa 2 x 2 y es demasiado grande.
+
+El cambio 3 deja dos espacios libres. Propuesta nuestra para llenarlos sin agregar teclas, como en las calculadoras de escritorio:
+√   xʸ  %   DEL AC
+7   8   9   ×   ÷
+4   5   6   +   −
+1   2   3   +   =
+0   0   .   ±   =
+"0" ocupa 2 columnas y "+" ocupa 2 filas. Si al verlo queda desequilibrado, elige otra forma de llenar el espacio, sin huecos ni teclas nuevas, y explica por qué.
+
+- Mantén los cuatro grupos de color, "=" como única tecla rellena de menta y al menos 44 px por lado a 320 px. Que el texto de cada tecla quede centrado.
+- El orden de tabulación debe seguir el visual, también con las teclas altas.
+- Commits separados por cambio, cada uno con sus tests. Checks, revisor, capturas nuevas de teléfono y escritorio en claro y oscuro, míralas, y detente. Sin merge ni push.
+- Actualiza DESIGN.md, AI_WORKFLOW.md y PROMPTS.md.
+````
