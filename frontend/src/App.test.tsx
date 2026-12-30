@@ -53,6 +53,12 @@ describe('App', () => {
     ]);
   });
 
+  it('marks the four basic operations, so that each one gets its own colour', () => {
+    render(<App />);
+    const operators = [...document.querySelectorAll('.operator')].map((key) => key.getAttribute('data-key'));
+    expect(operators).toEqual(['multiply', 'subtract', 'divide', 'add']);
+  });
+
   it('calculates with clicks, shows the pending operation and announces the result', async () => {
     const asked = stubApi(result(5), result(20));
     render(<App />);

@@ -26,7 +26,7 @@
 | Frontend | Vite, React, strict TypeScript, Vitest, Testing Library | Small and standard. No state library is needed. |
 | UI | Calculator keypad with a display showing the pending operation, plus physical keyboard support | Behaves like a finished product people already know how to use. |
 | Keypad layout | Five columns of equal keys, after a physical calculator, with DEL and AC in the top right corner | The human asked for it: a layout people already know, with erasing kept apart. See "Keypad layout" below. |
-| Visual style | In line with Sezzle's: dark purple, soft glow, glass card, pill keys, mint accent | The human asked for it, to show attention to detail. See "Visual style" below. |
+| Visual style | In line with Sezzle's: dark purple, soft glow, glass card, pill keys, and the logo's colours on the four basic operations | The human asked for it, to show attention to detail. See "Visual style" below. |
 | UI state | One pure reducer (`state + key -> state`), separate from components and API calls | Every key sequence can be tested without a browser or a server. |
 | Docker | One image: Go serves the API and the built frontend | One command to run, and no CORS in production. |
 
@@ -61,7 +61,10 @@ Requested by the human on 2026-12-30: a style similar to Sezzle's. It is inspira
 
 - **Confirmed:** `#382757` is the theme colour Sezzle's site declares, as reported by the coordinating Claude.
 - **Approximate:** the rest of the dark palette was sampled from four JPEG screenshots of Sezzle's mobile site, sent by the human. The implementing agent received the values and a description, not the images.
-- **Our own choices:** the light theme (purple replaces mint for text and borders, which would not be readable), the error colours, a lighter secondary text for contrast, and how the style maps to the keys. The erase keys are coral, a colour used for nothing else. Equals is the only key filled with mint, and the pending operation has a thin border.
+- **Our own choices:** the light theme (purple replaces mint for text and borders, which would not be readable), the error colours, a lighter secondary text for contrast, and how the style maps to the keys. The pending operation has a ring around its key.
+- **Operation colours**, requested by the human on 2026-12-30: `+` green `#1dca95`, `−` coral `#fe6b73`, `×` purple `#a445d0`, `÷` orange `#fea503`. The coordinating Claude measured them in a small JPEG of the logo, so they are approximate. Which colour goes to which operation is our choice. Only the colours are used, not the logo or its shape.
+- The operation keys are flat, like the others, and the same in both themes. Their symbols are nearly black, except on purple, where only white is readable. The symbol identifies the operation; colour is never the only sign.
+- To stay apart from those four, two keys changed colour: DEL and AC went from coral to periwinkle blue, and equals from mint to pale lavender (dark purple in the light theme).
 - Colours, radii, shadows and fonts are CSS variables at the top of `frontend/src/styles.css`.
 
 ## Out of scope

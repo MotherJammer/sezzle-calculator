@@ -29,20 +29,27 @@
   --function: transparent;
   --function-edge: rgb(240 231 252 / 26%);
   --key-hover: rgb(240 231 252 / 18%);
-  --operator: #352854;
-  --operator-text: #b2f2da;
-  --active-edge: #b2f2da;
-  --erase: rgb(255 138 101 / 26%);
-  --erase-edge: rgb(255 160 128 / 75%);
-  --erase-hover: rgb(255 138 101 / 40%);
-  --erase-text: #ffe9e0;
-  --equals: #b2f2da;
-  --equals-edge: #b2f2da;
+  /* One colour per basic operation, the same in both themes. White is readable only on the purple. */
+  --add: #1dca95;
+  --add-hover: #3fd9a9;
+  --subtract: #fe6b73;
+  --subtract-hover: #ff858b;
+  --multiply: #a445d0;
+  --multiply-hover: #9237bd;
+  --divide: #fea503;
+  --divide-hover: #ffb733;
+  --operator-text: #1a1a1a;
+  --multiply-text: #ffffff;
+  --erase: rgb(143 168 238 / 24%);
+  --erase-edge: rgb(143 168 238 / 80%);
+  --erase-hover: rgb(143 168 238 / 40%);
+  --erase-text: #e8eeff;
+  --equals: #f0e7fc;
+  --equals-hover: #ffffff;
   --equals-text: #1f1631;
   --focus: #ffffff;
 }
 
-/* Mint has too little contrast on a light page, so text and borders use purple instead. */
 @media (prefers-color-scheme: light) {
   :root {
     --page: #f3eefb;
@@ -65,14 +72,13 @@
     --function: transparent;
     --function-edge: #b9a6d4;
     --key-hover: #ebe0f9;
-    --operator: #e6daf6;
-    --operator-text: #382757;
-    --active-edge: #5c2d9f;
-    --erase: #ffe2d6;
-    --erase-edge: #d9785a;
-    --erase-hover: #ffd0bd;
-    --erase-text: #74290f;
-    --equals-edge: #382757;
+    --erase: #dfe7ff;
+    --erase-edge: #6f86d6;
+    --erase-hover: #c9d6ff;
+    --erase-text: #24357a;
+    --equals: #382757;
+    --equals-hover: #4f3a78;
+    --equals-text: #ffffff;
     --focus: #5c2d9f;
   }
 }
@@ -261,9 +267,30 @@ h1 {
 }
 
 .operator {
-  background: var(--operator);
+  background: var(--fill);
   color: var(--operator-text);
   font-size: min(1.625rem, 8.25vw);
+}
+
+.operator[data-key='add'] {
+  --fill: var(--add);
+  --fill-hover: var(--add-hover);
+}
+
+.operator[data-key='subtract'] {
+  --fill: var(--subtract);
+  --fill-hover: var(--subtract-hover);
+}
+
+.operator[data-key='multiply'] {
+  --fill: var(--multiply);
+  --fill-hover: var(--multiply-hover);
+  color: var(--multiply-text);
+}
+
+.operator[data-key='divide'] {
+  --fill: var(--divide);
+  --fill-hover: var(--divide-hover);
 }
 
 /* Erasing stands apart from the rest by colour, by its text labels and by its corner. */
@@ -277,13 +304,13 @@ h1 {
 
 .equals {
   background: var(--equals);
-  border-color: var(--equals-edge);
   color: var(--equals-text);
   font-size: min(1.75rem, 8.75vw);
 }
 
+/* The pending operation: a ring that stands out from the card, whatever the key's colour. */
 .key.active {
-  border-color: var(--active-edge);
+  box-shadow: 0 0 0 2.5px var(--text);
 }
 
 @media (hover: hover) {
@@ -296,9 +323,12 @@ h1 {
     background: var(--erase-hover);
   }
 
-  .operator:hover,
+  .operator:hover {
+    background: var(--fill-hover);
+  }
+
   .equals:hover {
-    filter: brightness(1.08);
+    background: var(--equals-hover);
   }
 }
 
