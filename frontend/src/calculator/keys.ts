@@ -8,9 +8,11 @@ export interface KeyInfo {
   /** Values of KeyboardEvent.key that press it. The first one is shown as a hint. */
   shortcuts: string[];
   kind: 'number' | 'function' | 'operator' | 'erase' | 'equals';
+  /** Fills two columns (wide) or two rows (tall). */
+  size?: 'wide' | 'tall';
 }
 
-/** Every key, in the order it appears on the five-column keypad. Equals fills two columns and two rows. */
+/** Every key, in the order it appears on the five-column keypad. */
 export const keys: KeyInfo[] = [
   { key: 'sqrt', label: '√', name: 'Square root', shortcuts: ['r'], kind: 'function' },
   { key: 'power', label: 'xʸ', name: 'To the power of', shortcuts: ['^', 'p'], kind: 'function' },
@@ -27,15 +29,15 @@ export const keys: KeyInfo[] = [
   { key: '4', label: '4', name: '4', shortcuts: ['4'], kind: 'number' },
   { key: '5', label: '5', name: '5', shortcuts: ['5'], kind: 'number' },
   { key: '6', label: '6', name: '6', shortcuts: ['6'], kind: 'number' },
-  { key: 'add', label: '+', name: 'Add', shortcuts: ['+'], kind: 'operator' },
+  { key: 'add', label: '+', name: 'Add', shortcuts: ['+'], kind: 'operator', size: 'tall' },
   { key: 'subtract', label: '−', name: 'Subtract', shortcuts: ['-'], kind: 'operator' },
 
   { key: '1', label: '1', name: '1', shortcuts: ['1'], kind: 'number' },
   { key: '2', label: '2', name: '2', shortcuts: ['2'], kind: 'number' },
   { key: '3', label: '3', name: '3', shortcuts: ['3'], kind: 'number' },
-  { key: 'equals', label: '=', name: 'Equals', shortcuts: ['=', 'Enter'], kind: 'equals' },
+  { key: 'equals', label: '=', name: 'Equals', shortcuts: ['=', 'Enter'], kind: 'equals', size: 'tall' },
 
-  { key: '0', label: '0', name: '0', shortcuts: ['0'], kind: 'number' },
+  { key: '0', label: '0', name: '0', shortcuts: ['0'], kind: 'number', size: 'wide' },
   { key: 'point', label: '.', name: 'Decimal point', shortcuts: ['.', ','], kind: 'number' },
   { key: 'negate', label: '±', name: 'Change sign', shortcuts: ['n'], kind: 'function' },
 ];

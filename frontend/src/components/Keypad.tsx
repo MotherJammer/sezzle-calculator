@@ -10,11 +10,11 @@ interface Props {
 export function Keypad({ active, onPress }: Props) {
   return (
     <div className="keypad" role="group" aria-label="Keypad">
-      {keys.map(({ key, label, name, shortcuts, kind }) => (
+      {keys.map(({ key, label, name, shortcuts, kind, size }) => (
         <button
           key={key}
           type="button"
-          className={`key ${kind}${key === active ? ' active' : ''}`}
+          className={`key ${kind}${size ? ` ${size}` : ''}${key === active ? ' active' : ''}`}
           aria-label={name}
           title={`${name} (${shortcuts.join(' or ')})`}
           // Keeps the focus off a clicked key, so that Enter means equals and not that key again.

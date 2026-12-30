@@ -5,7 +5,6 @@
   --font: 'Avenir Next', Avenir, 'Century Gothic', 'Segoe UI', system-ui, sans-serif;
   --radius-card: 2rem;
   --radius-key: 999px;
-  --radius-equals: 1.75rem;
 
   --page: #1f1631;
   --glow-near: #693e9a;
@@ -204,6 +203,14 @@ h1 {
   transition: transform 0.08s, filter 0.08s;
 }
 
+.wide {
+  grid-column: span 2;
+}
+
+.tall {
+  grid-row: span 2;
+}
+
 .number {
   background: var(--number);
   border-color: var(--number-edge);
@@ -231,13 +238,10 @@ h1 {
 }
 
 .equals {
-  grid-column: span 2;
-  grid-row: span 2;
-  border-radius: var(--radius-equals);
   background: var(--equals);
   border-color: var(--equals-edge);
   color: var(--equals-text);
-  font-size: 2.25rem;
+  font-size: 1.75rem;
 }
 
 .key.active {

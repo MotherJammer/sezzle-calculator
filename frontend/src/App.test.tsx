@@ -38,9 +38,9 @@ describe('App', () => {
       '7: 7 (key number)', '8: 8 (key number)', '9: 9 (key number)',
       'Multiply: × (key operator)', 'Divide: ÷ (key operator)',
       '4: 4 (key number)', '5: 5 (key number)', '6: 6 (key number)',
-      'Add: + (key operator)', 'Subtract: − (key operator)',
-      '1: 1 (key number)', '2: 2 (key number)', '3: 3 (key number)', 'Equals: = (key equals)',
-      '0: 0 (key number)', 'Decimal point: . (key number)', 'Change sign: ± (key function)',
+      'Add: + (key operator tall)', 'Subtract: − (key operator)',
+      '1: 1 (key number)', '2: 2 (key number)', '3: 3 (key number)', 'Equals: = (key equals tall)',
+      '0: 0 (key number wide)', 'Decimal point: . (key number)', 'Change sign: ± (key function)',
     ]);
   });
 

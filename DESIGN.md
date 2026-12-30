@@ -44,10 +44,11 @@ Requested by the human on 2026-12-30: erase keys in the top right corner and eas
 √   xʸ  %   DEL AC
 7   8   9   ×   ÷
 4   5   6   +   −
-1   2   3   [  =  ]
-0   .   ±   [  =  ]
+1   2   3   +   =
+[  0  ] .   ±   =
 ```
 
+- `0` fills two columns; `+` and `=` fill two rows. The human asked for a smaller equals (it filled two columns and two rows before), in the bottom right corner. The wide `0` and the tall `+` are our way to fill the space it left, as on desktop calculators, without gaps or new keys.
 - Four groups look different: numbers, functions, operations and erasing. Equals stands alone. Labels and position tell them apart too, not only colour.
 - **Not confirmed:** the coordinating Claude found no mandatory standard for calculators. ISO/IEC 9995-4 covers numeric keypads, and it could not confirm that it applies here. The Casio layout (`7 8 9 DEL AC` / `4 5 6 × ÷` / `1 2 3 + −` / `0 . =`) comes from a key list and general knowledge, not from a checked photo.
 - **Our own choices:** a row of functions at the top, so DEL and AC sit in that row and the operations move one row down. Only the arrangement follows Casio, not its look, name or logo.
