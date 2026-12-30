@@ -14,7 +14,7 @@ export function Brand({ logo, state: { error, request } }: Props) {
       {logo && (
         <picture>
           <source srcSet={logo.dark} media="(prefers-color-scheme: dark)" />
-          <img src={logo.light} alt="Sezzle" className={logo.needsPlate ? 'plate' : undefined} />
+          <img src={logo.light} alt="Sezzle" className={logo.onlyLightLettering ? 'black-in-light' : undefined} />
         </picture>
       )}{' '}
       <span className={logo && 'visually-hidden'}>Calculator</span>

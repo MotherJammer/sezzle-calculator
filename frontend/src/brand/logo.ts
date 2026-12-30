@@ -1,8 +1,8 @@
 export interface Logo {
   light: string;
   dark: string;
-  /** The only file has light lettering, so the light theme needs a dark plate behind it. */
-  needsPlate: boolean;
+  /** The only file has light lettering, so the light theme shows it in black. */
+  onlyLightLettering: boolean;
 }
 
 /** Chooses the files described in README.md. */
@@ -10,7 +10,7 @@ export function findLogo(files: Record<string, string>): Logo | undefined {
   const light = files['./logo.svg'] ?? files['./logo.png'];
   const dark = files['./logo-dark.svg'] ?? files['./logo-dark.png'];
   const any = light ?? dark;
-  return any ? { light: light ?? any, dark: dark ?? any, needsPlate: !light } : undefined;
+  return any ? { light: light ?? any, dark: dark ?? any, onlyLightLettering: !light } : undefined;
 }
 
 // Resolved when the app is built, so a missing file never causes a request or a broken image.

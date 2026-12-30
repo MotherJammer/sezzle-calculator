@@ -7,9 +7,9 @@ import { Brand } from './Brand';
 describe('findLogo', () => {
   it.each([
     [{}, undefined],
-    [{ './logo.svg': 'l', './logo-dark.png': 'd' }, { light: 'l', dark: 'd', needsPlate: false }],
-    [{ './logo.png': 'l' }, { light: 'l', dark: 'l', needsPlate: false }],
-    [{ './logo-dark.png': 'd' }, { light: 'd', dark: 'd', needsPlate: true }],
+    [{ './logo.svg': 'l', './logo-dark.png': 'd' }, { light: 'l', dark: 'd', onlyLightLettering: false }],
+    [{ './logo.png': 'l' }, { light: 'l', dark: 'l', onlyLightLettering: false }],
+    [{ './logo-dark.png': 'd' }, { light: 'd', dark: 'd', onlyLightLettering: true }],
   ])('%o gives %o', (files, logo) => {
     expect(findLogo(files)).toEqual(logo);
   });
@@ -23,7 +23,7 @@ describe('Brand', () => {
   });
 
   it('shows the logo, with a text alternative and a version for the dark theme', () => {
-    const logo = { light: '/l.svg', dark: '/d.svg', needsPlate: false };
+    const logo = { light: '/l.svg', dark: '/d.svg', onlyLightLettering: false };
     const { container, rerender } = render(<Brand logo={logo} state={initialState} />);
     expect(screen.getByRole('img', { name: 'Sezzle' })).toHaveAttribute('src', '/l.svg');
     expect(container.querySelector('source')).toHaveAttribute('srcset', '/d.svg');
@@ -31,9 +31,9 @@ describe('Brand', () => {
     expect(screen.getByRole('heading')).toHaveAccessibleName('Sezzle Calculator');
     expect(screen.getByText('Calculator')).toHaveClass('visually-hidden');
 
-    expect(screen.getByRole('img')).not.toHaveClass('plate');
-    rerender(<Brand logo={{ ...logo, needsPlate: true }} state={initialState} />);
-    expect(screen.getByRole('img')).toHaveClass('plate');
+    expect(screen.getByRole('img')).not.toHaveClass('black-in-light');
+    rerender(<Brand logo={{ ...logo, onlyLightLettering: true }} state={initialState} />);
+    expect(screen.getByRole('img')).toHaveClass('black-in-light');
   });
 
   it('makes way for messages, and comes back', () => {

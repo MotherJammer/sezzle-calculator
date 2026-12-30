@@ -4,7 +4,7 @@ The calculator shows the logo beside DEL and AC, or the title "Calculator" if th
 
 | File | Use |
 |---|---|
-| `logo-dark.svg` or `logo-dark.png` | Light lettering, for the dark theme. If it is the only file, the light theme shows it on a dark plate |
+| `logo-dark.svg` or `logo-dark.png` | Light lettering, for the dark theme. If it is the only file, the light theme shows it all in black |
 | `logo.svg` or `logo.png` | Dark lettering, for the light theme. If it is the only file, both themes use it |
 
 - Use the official files as they are, with a transparent background. SVG is best; a PNG should be at least 120 px high.
