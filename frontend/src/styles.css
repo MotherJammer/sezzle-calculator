@@ -14,6 +14,8 @@
   --card: rgb(56 50 76 / 62%);
   --card-edge: linear-gradient(150deg, #e3a6d3, rgb(133 83 172 / 45%) 45%, #8fa8ee);
   --card-shadow: 0 32px 80px -24px rgb(10 5 20 / 75%);
+  --screen: rgb(31 22 49 / 42%);
+  --radius-screen: 1.5rem;
 
   --text: #f0e7fc;
   --muted: #cdc5dc;
@@ -49,6 +51,7 @@
     --card: rgb(255 255 255 / 72%);
     --card-edge: linear-gradient(150deg, #e9b3da, rgb(133 83 172 / 30%) 45%, #a3b6ef);
     --card-shadow: 0 32px 80px -32px rgb(56 39 87 / 45%);
+    --screen: rgb(230 218 246 / 45%);
 
     --text: #1f1631;
     --muted: #5a4a79;
@@ -135,9 +138,17 @@ h1 {
   color: var(--muted);
 }
 
+/* The panel is wider than its content by its padding, so DEL and AC line up with the keys below. */
+.screen {
+  margin: 0.625rem -0.5rem 0.75rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-screen);
+  background: var(--screen);
+}
+
 .display {
   container-type: inline-size;
-  padding: 0.75rem 0.25rem 0.5rem;
+  padding: 0 0.5rem 0.25rem;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -158,11 +169,25 @@ h1 {
   white-space: nowrap;
 }
 
-.message {
+/* Messages take three key columns and the erase keys take two, as wide as the keys below. */
+.strip {
   display: grid;
-  min-height: 2.5rem;
-  font-size: 0.9375rem;
-  line-height: 1.25rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.strip .keypad {
+  grid-column: span 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Three lines of text are as tall as a key. */
+.message {
+  grid-column: span 3;
+  align-self: center;
+  padding-left: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.125rem;
 }
 
 .message [role='alert'] {
@@ -197,7 +222,7 @@ h1 {
 
 .keypad {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.5rem;
 }
 
@@ -216,14 +241,6 @@ h1 {
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.08s, filter 0.08s;
-}
-
-.wide {
-  grid-column: span 2;
-}
-
-.tall {
-  grid-row: span 2;
 }
 
 .number {
@@ -314,8 +331,9 @@ h1 {
     padding: 0.875rem;
   }
 
-  .display {
-    padding-block: 0.25rem;
+  .screen {
+    margin: 0.375rem -0.375rem 0.625rem;
+    padding: 0.375rem;
   }
 
   .entry {

@@ -4,7 +4,7 @@ import { operators } from '../calculator/keys';
 import type { State } from '../calculator/reducer';
 
 export function Display({ state }: { state: State }) {
-  const { pending, request, error } = state;
+  const { pending } = state;
   const entry = formatEntry(state);
   // The style sheet uses the length to shrink long numbers instead of cutting them.
   const length = { '--length': entry.length } as CSSProperties;
@@ -17,17 +17,6 @@ export function Display({ state }: { state: State }) {
       <p className="entry" data-testid="entry" style={length}>
         {entry}
       </p>
-      <div className="message">
-        <p role="alert">
-          {/* A new key replaces the text, so it flashes and is announced again when a number is ignored. */}
-          {error && (
-            <span key={error.ignored} className={error.ignored > 0 ? 'reminder' : undefined}>
-              {error.message}
-            </span>
-          )}
-        </p>
-        {request && <p className="busy">Calculating…</p>}
-      </div>
       <p role="status" className="visually-hidden">
         {announcement(state)}
       </p>

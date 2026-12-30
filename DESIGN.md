@@ -25,7 +25,7 @@
 | Go | Standard library only | `net/http` covers one endpoint. |
 | Frontend | Vite, React, strict TypeScript, Vitest, Testing Library | Small and standard. No state library is needed. |
 | UI | Calculator keypad with a display showing the pending operation, plus physical keyboard support | Behaves like a finished product people already know how to use. |
-| Keypad layout | Five columns, like Casio's scientific calculators, with DEL and AC in the top right corner | The human asked for it: a layout people already know, with erasing kept apart. See "Keypad layout" below. |
+| Keypad layout | Five columns of equal keys, after a physical calculator, with DEL and AC in the top right corner | The human asked for it: a layout people already know, with erasing kept apart. See "Keypad layout" below. |
 | Visual style | In line with Sezzle's: dark purple, soft glow, glass card, pill keys, mint accent | The human asked for it, to show attention to detail. See "Visual style" below. |
 | UI state | One pure reducer (`state + key -> state`), separate from components and API calls | Every key sequence can be tested without a browser or a server. |
 | Docker | One image: Go serves the API and the built frontend | One command to run, and no CORS in production. |
@@ -39,20 +39,22 @@
 - After any connection failure, the entered values are kept and numbers are ignored until a retry with equals works or clear is pressed. The message says there is a connection problem. (Approved by the human on 2026-12-30. Before, a number typed quickly could hide the message and give a wrong result.)
 
 ## Keypad layout
-Requested by the human on 2026-12-30: erase keys in the top right corner and easy to tell apart, following a calculator standard if there is one, with Casio as the reference.
+Requested by the human on 2026-12-30, in several steps: erase keys in the top right corner and easy to tell apart, a layout people know, and one-key sizes for `+` and `0`. For the final grid they sent a photo of a physical calculator as the reference.
 
 ```
-√   xʸ  %   DEL AC
-7   8   9   ×   ÷
-4   5   6   −   ±
-1   2   3   +   =
-[  0  ] .   +   =
+[ messages ] DEL AC     <- bottom strip of the screen
+7   8   9   √   xʸ
+4   5   6   %   ×
+1   2   3   −   ÷
+0   .   ±   +   =
 ```
 
-- `0` fills two columns; `+` and `=` fill two rows. The human asked for an equals of one column and two rows in the bottom right corner, and for `+` and `=` to be the same size, so they sit side by side. The wide `0`, and `±` next to `−`, are our way to fill the grid without gaps or new keys.
+- Every key is the same size, including `=` and `+`. An earlier version had a larger equals; the photo has no double keys.
+- DEL and AC sit on the bottom strip of the screen, over the last two columns. Messages use the space on their left, so the row does not look unfinished.
 - Four groups look different: numbers, functions, operations and erasing. Equals stands alone. Labels and position tell them apart too, not only colour.
-- **Not confirmed:** the coordinating Claude found no mandatory standard for calculators. ISO/IEC 9995-4 covers numeric keypads, and it could not confirm that it applies here. The Casio layout (`7 8 9 DEL AC` / `4 5 6 × ÷` / `1 2 3 + −` / `0 . =`) comes from a key list and general knowledge, not from a checked photo.
-- **Our own choices:** a row of functions at the top, so DEL and AC sit in that row and the operations move one row down. Only the arrangement follows Casio, not its look, name or logo.
+- **From the photo:** the five-column grid and the order of the lower rows. The implementing agent received a description of it, not the image.
+- **Our own choices:** `xʸ` takes the place of the photo's CE key, and there are no memory or power keys. Only the arrangement follows the photo, not the look or brand.
+- **Not confirmed:** the coordinating Claude found no mandatory layout standard for calculators.
 
 ## Visual style
 Requested by the human on 2026-12-30: a style similar to Sezzle's. It is inspiration only: no Sezzle logo, name, images or fonts, and no added packages.

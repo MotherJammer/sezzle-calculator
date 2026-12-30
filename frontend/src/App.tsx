@@ -1,9 +1,10 @@
 import { useEffect, useReducer } from 'react';
 import { calculate } from './api/client';
-import { keyFromKeyboard } from './calculator/keys';
-import { initialState, reducer } from './calculator/reducer';
+import { eraseKeys, keyFromKeyboard, mainKeys } from './calculator/keys';
+import { initialState, reducer, type Key } from './calculator/reducer';
 import { Display } from './components/Display';
 import { Keypad } from './components/Keypad';
+import { Message } from './components/Message';
 
 export function App() {
   const [state, dispatch] = useReducer(reducer, initialState);
@@ -39,11 +40,19 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  const onPress = (key: Key) => dispatch({ type: 'pressed', key });
+
   return (
     <main className="calculator">
       <h1>Calculator</h1>
-      <Display state={state} />
-      <Keypad active={state.pending?.operator} onPress={(key) => dispatch({ type: 'pressed', key })} />
+      <div className="screen">
+        <Display state={state} />
+        <div className="strip">
+          <Message state={state} />
+          <Keypad name="Erase" keys={eraseKeys} onPress={onPress} />
+        </div>
+      </div>
+      <Keypad name="Keypad" keys={mainKeys} active={state.pending?.operator} onPress={onPress} />
     </main>
   );
 }
