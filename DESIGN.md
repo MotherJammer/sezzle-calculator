@@ -1,0 +1,39 @@
+# Design
+
+> Status: approved by the human on 2026-12-30, before coding.
+
+## Done means
+- Seven operations work end to end: add, subtract, multiply, divide, power, square root, percentage.
+- Invalid input and undefined results show a clear message, never a crash or a wrong number.
+- The interface is usable on a phone-width screen and with a keyboard.
+- Both layers have unit tests, and a coverage report can be produced with one command each.
+- CI runs all checks and builds the Docker image.
+- The README covers setup, running both parts, API examples and design decisions.
+- `CLAUDE.md`, the reviewer agent and `AI_WORKFLOW.md` show how AI was used, with the real prompts in `PROMPTS.md` as an appendix.
+- The reviewer agent has run, and its findings are fixed or answered.
+
+## Decisions
+| Topic | Choice | Why |
+|---|---|---|
+| API shape | One endpoint: `POST /api/v1/calculate` | Operations share validation and response format. Adding one does not add a route. |
+| Request | `{"operation": "divide", "a": 10, "b": 4}` | Explicit and easy to call with curl. `b` is omitted for square root. |
+| Success | `200 {"result": 2.5}` | |
+| Errors | `{"error": {"code": "division_by_zero", "message": "..."}}` | Stable code for the client, readable message for people. |
+| Status codes | `400` malformed or invalid request, `422` valid request with no real, finite result | Separates a client bug from a math limit. |
+| Numbers | `float64`, shown with up to 12 significant digits | Enough for a general calculator. Not meant for money: that would need decimals. |
+| Percentage | API: `a` percent of `b` (`a * b / 100`). Keypad: `200 + 10 %` becomes `200 + 20`; otherwise `50 %` becomes `0.5` | Matches common calculators, and both cases use the same API operation. |
+| Go | Standard library only | `net/http` covers one endpoint. |
+| Frontend | Vite, React, strict TypeScript, Vitest, Testing Library | Small and standard. No state library is needed. |
+| UI | Calculator keypad with a display showing the pending operation, plus physical keyboard support | Behaves like a finished product people already know how to use. |
+| UI state | One pure reducer (`state + key -> state`), separate from components and API calls | Every key sequence can be tested without a browser or a server. |
+| Docker | One image: Go serves the API and the built frontend | One command to run, and no CORS in production. |
+
+## Keypad behaviour
+- Keys: digits, decimal point, sign change, `+ - x / x^y sqrt %`, backspace, clear, equals.
+- Operations run in the order entered: `2 + 3 x 4 =` gives `20`. The display always shows the pending operation, so the order is visible.
+- Pressing a second operator before a number replaces the first one.
+- All arithmetic happens in the API. While a request is running, input is ignored so results cannot arrive out of order.
+- After an error, the message stays visible until the next number or clear. If the API is unreachable, the entered values are kept so the user can retry.
+
+## Out of scope
+Expression parsing, history, accounts and persistence.
