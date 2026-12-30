@@ -52,12 +52,16 @@ Pending human approval:
 - Bodies over 1024 bytes get `400`. Methods other than POST get `405`, with the same JSON error format.
 - JSON follows Go's defaults: field names ignore case, the last duplicate wins, and `"b": null` counts as omitted. Unknown fields are rejected.
 
+## Open decision
+The rule "while a request is running, input is ignored" can drop a digit without warning. If the API takes longer than the gap between two keys, typing `2 + 3 x 45 =` quickly gives `25` instead of `225`.
+Proposed change, waiting for the human: keep the keys pressed during a request and apply them in order when the answer arrives. If the request fails, drop them.
+
 ## Assumptions made while building the interface
 > Added by the implementing agent. Pending human approval.
 
 - `%` takes a percentage of the first number only after `+` or `-`. After `x`, `/` or `x^y`, `10 %` is `0.1`.
 - After a math error, the next number starts a new calculation. Other keys do nothing until then, except clear.
-- If the API is unreachable, equals repeats the exact request that failed. The message hides while the retry runs. A number continues the entry.
+- If the API is unreachable, equals repeats the exact request that failed. The message hides while the retry runs. A number continues the entry. Other keys do nothing until then, except clear.
 - A request is given up after 8 seconds and treated as an unreachable API.
 - Up to 12 digits can be typed. Results of `1e12` or more, or below `0.000001`, use an exponent.
 - Equals does nothing while the second number is missing. Backspace edits typed numbers only, not results.
