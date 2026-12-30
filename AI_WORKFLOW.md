@@ -100,3 +100,17 @@ Result: the three requests work as worded, but the reviewer would not approve th
 | 2 | After a math error with no key waiting, the next number hides the message (`5/0+45=` ends in `45`) | Should fix | **Open**, for the same reason. One proposal in `DESIGN.md` covers both |
 | 3 | Blocked keys other than numbers do not make the message flash | Minor | Not fixed yet: it depends on the decision above |
 | 4 | The tests did not notice if the message flashed from the start, or if the animation was removed | Minor | First part fixed. The second needs a real browser and was checked in Chrome |
+
+## Review 8: grid of equal keys (`feat/ui`), 2026-12-30
+
+How it ran: as in the earlier reviews. It confirmed that the calculation logic did not change.
+
+Result: no blockers, one "should fix" and two minor findings.
+
+| # | Finding | Severity | Outcome |
+|---|---|---|---|
+| 1 | With text enlarged to 200% on a phone, the DEL and AC labels ran together and a message stretched both keys | Should fix | Fixed: labels, gaps and padding are limited by the screen width, and messages no longer stretch the keys. A long message still moves the grid down at that size |
+| 2 | On a 280 px screen, the connection message stretched DEL and AC | Minor | Fixed by the same change |
+| 3 | With text at 200%, a long first number left the panel | Minor | Fixed: it shrinks to fit, like the main number |
+
+The fixes were measured in Chrome by the implementing agent, not by a second review. The open decision about errors is still pending.
