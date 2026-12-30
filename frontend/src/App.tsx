@@ -1,7 +1,9 @@
 import { useEffect, useReducer } from 'react';
 import { calculate } from './api/client';
+import { logo } from './brand/logo';
 import { eraseKeys, keyFromKeyboard, mainKeys } from './calculator/keys';
 import { initialState, reducer, type Key } from './calculator/reducer';
+import { Brand } from './components/Brand';
 import { Display } from './components/Display';
 import { Keypad } from './components/Keypad';
 import { Message } from './components/Message';
@@ -44,7 +46,6 @@ export function App() {
 
   return (
     <main className="calculator">
-      <h1>Calculator</h1>
       <div className="screen">
         {/* The background, in the shape of an L: two arms and the curve that joins them. */}
         <div className="panel" aria-hidden="true">
@@ -52,6 +53,7 @@ export function App() {
           <span className="bottom" />
           <span className="curve" />
         </div>
+        <Brand logo={logo} state={state} />
         <Display state={state} />
         <Message state={state} />
         <Keypad name="Erase" keys={eraseKeys} onPress={onPress} />

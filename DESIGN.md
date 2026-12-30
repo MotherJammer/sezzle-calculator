@@ -42,7 +42,7 @@
 Requested by the human on 2026-12-30, in several steps: erase keys in the top right corner and easy to tell apart, a layout people know, and one-key sizes for `+` and `0`. For the final grid they sent a photo of a physical calculator as the reference.
 
 ```
-[ messages ] DEL AC     <- bottom strip of the screen
+[ logo     ] DEL AC     <- the logo or title; messages take its place
 7   8   9   √   xʸ
 4   5   6   +   −
 1   2   3   ×   ÷
@@ -50,7 +50,8 @@ Requested by the human on 2026-12-30, in several steps: erase keys in the top ri
 ```
 
 - Every key is the same size, including `=` and `+`. An earlier version had a larger equals; the photo has no double keys.
-- DEL and AC sit on the bottom strip of the screen, over the last two columns. Messages use the space on their left, so the row does not look unfinished.
+- DEL and AC sit over the last two columns. The screen has a notch around them, so it is shaped like an L and the keypad seems to rise into it. (Requested by the human on 2026-12-30.)
+- The space on their left holds the logo. An error replaces it until clear, and "Calculating…" while a slow request runs. Nothing moves, except with text enlarged to about 200%, where a long message can push the keypad down.
 - Four groups look different: numbers, functions, operations and erasing. Equals stands alone. Labels and position tell them apart too, not only colour.
 - **From the photo:** the five-column grid of equal keys. The implementing agent received a description of it, not the image.
 - The four basic operations form a square, requested by the human on 2026-12-30, in an order that follows the flow of colours in the logo: green, coral, purple, orange. The coordinating Claude proposed the exact places from the image. The keys do not imitate the logo's shape.
@@ -58,7 +59,7 @@ Requested by the human on 2026-12-30, in several steps: erase keys in the top ri
 - **Not confirmed:** the coordinating Claude found no mandatory layout standard for calculators.
 
 ## Visual style
-Requested by the human on 2026-12-30: a style similar to Sezzle's. It is inspiration only: no Sezzle logo, name, images or fonts, and no added packages.
+Requested by the human on 2026-12-30: a style similar to Sezzle's. It is inspiration only: no Sezzle images or fonts, and no added packages. The one exception is the logo, below.
 
 - **Confirmed:** `#382757` is the theme colour Sezzle's site declares, as reported by the coordinating Claude.
 - **Approximate:** the rest of the dark palette was sampled from four JPEG screenshots of Sezzle's mobile site, sent by the human. The implementing agent received the values and a description, not the images.
@@ -66,6 +67,7 @@ Requested by the human on 2026-12-30: a style similar to Sezzle's. It is inspira
 - **Operation colours**, requested by the human on 2026-12-30: `+` green `#1dca95`, `−` coral `#fe6b73`, `×` purple `#a445d0`, `÷` orange `#fea503`. The coordinating Claude measured them in a small JPEG of the logo, so they are approximate. Which colour goes to which operation is our choice. Only the colours are used, not the logo or its shape.
 - The operation keys are flat, like the others, and the same in both themes. Their symbols are nearly black, except on purple, where only white is readable. The symbol identifies the operation; colour is never the only sign.
 - To stay apart from those four, two keys changed colour: DEL and AC went from coral to periwinkle blue, and equals from mint to pale lavender (dark purple in the light theme).
+- **Logo**, requested by the human on 2026-12-30: the official file goes in `frontend/src/brand/`, whose README gives the names and formats. The human supplied `logo-dark.png`, which is used unchanged; the agents did not draw, imitate or download it. Its name is white, so the light theme shows it on a dark purple plate until there is a version with dark lettering. Without any file, the title "Calculator" takes its place.
 - Colours, radii, shadows and fonts are CSS variables at the top of `frontend/src/styles.css`.
 
 ## Out of scope
@@ -98,3 +100,4 @@ Pending human approval:
 - Equals does nothing while the second number is missing. Backspace edits typed numbers only, not results.
 - `sqrt` and `%` pressed right after an operator use the number on the display. Sign change there starts a negative second number.
 - Keyboard: `r` square root, `^` or `p` power, `n` sign change, Escape clear, Enter equals. Backspace and Delete both erase one digit, like the DEL key (requested by the human on 2026-12-30). Enter on a key reached with Tab presses that key.
+- The logo's text alternative is "Sezzle". The page heading stays "Calculator" for screen readers, also while a message covers it.

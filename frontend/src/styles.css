@@ -3,7 +3,7 @@
   color-scheme: dark light;
 
   --font: 'Avenir Next', Avenir, 'Century Gothic', 'Segoe UI', system-ui, sans-serif;
-  --radius-card: 2rem;
+  --radius-card: min(2rem, 10vw);
   --radius-key: 999px;
   /* The vw limits in this file only act when the text is enlarged: they keep labels inside the keys. */
   --gap: min(0.5rem, 2.5vw);
@@ -18,7 +18,7 @@
   --card-shadow: 0 32px 80px -24px rgb(10 5 20 / 75%);
   --screen: #1f1631;
   --screen-opacity: 0.42;
-  --radius-screen: 1.5rem;
+  --radius-screen: min(1.5rem, 7.5vw);
 
   --text: #f0e7fc;
   --muted: #cdc5dc;
@@ -142,24 +142,18 @@ body::before {
   pointer-events: none;
 }
 
-h1 {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-
 /* Same columns and gaps as the keypad below, so DEL and AC look like one more row of it. */
 .screen {
   isolation: isolate; /* keeps the panel, which is behind its content, in front of the card */
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--gap);
-  margin: 0.625rem 0 var(--gap);
+  margin: calc(-1 * var(--gap)) 0 var(--gap);
 }
 
 /*
  * The pieces overlap and are opaque. The transparency belongs to the whole group, so no seam shows.
- * They reach 0.5rem beyond the keys on both sides.
+ * They reach one gap beyond the keys on both sides.
  */
 .panel {
   grid-area: 1 / 1 / 3 / -1;
@@ -178,12 +172,12 @@ h1 {
 
 .top {
   grid-area: 1 / 1 / 2 / -1;
-  margin: 0 -0.5rem;
+  margin: 0 calc(-1 * var(--gap));
 }
 
 .bottom {
   grid-area: 2 / 1 / 3 / 4;
-  margin: calc(-2 * var(--radius-screen)) 0 0 -0.5rem;
+  margin: calc(-2 * var(--radius-screen)) 0 0 calc(-1 * var(--gap));
 }
 
 /* A square with a quarter circle cut out of it, 1px over both arms. */
@@ -229,6 +223,42 @@ h1 {
   grid-area: 2 / 4 / 3 / -1;
   align-self: center;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* The heading and the messages share the space beside the erase keys, one at a time. */
+.brand {
+  grid-area: 2 / 1 / 3 / 4;
+  align-self: center;
+  padding: 0 0.5rem;
+  font-size: min(1.25rem, 6.25vw);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.brand img {
+  display: block;
+  width: min(100%, 9.5rem);
+  max-height: 3rem;
+  object-fit: contain;
+  object-position: left;
+}
+
+@media (prefers-color-scheme: light) {
+  .brand .plate {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.875rem;
+    background: var(--equals);
+  }
+}
+
+/* Only out of sight: the page keeps its heading for screen readers. */
+.brand.away {
+  opacity: 0;
+}
+
+/* In step with `.busy`, below. */
+.brand.away-if-slow {
+  animation: appear 0.2s 0.4s reverse both;
 }
 
 /* Three lines of text are as tall as a key. */
@@ -404,10 +434,6 @@ h1 {
 @media (max-height: 620px) {
   .calculator {
     padding: min(0.875rem, 4.375vw);
-  }
-
-  .screen {
-    margin-top: 0.375rem;
   }
 
   .entry {
