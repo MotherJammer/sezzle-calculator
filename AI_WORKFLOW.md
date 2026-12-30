@@ -50,3 +50,14 @@ Result: no blockers and one minor finding. The reviewer's 10 mutations were all 
 | # | Finding | Severity | Outcome |
 |---|---|---|---|
 | 1 | Hovering over number and function keys barely changed them | Minor | Fixed: they have their own hover colour in each theme, measured in Chrome by the implementing agent |
+
+## Review 4: keys pressed during a request (`feat/ui`), 2026-12-30
+
+How it ran: as in the earlier reviews. It covered the hover fix and the new rule for keys pressed during a request.
+
+Result: no blockers, one "should fix" and one minor finding. The reviewer replayed 100,000 random key sequences with late answers. In all those without a math error, the result matched the one with immediate answers. Its 12 mutations were all caught.
+
+| # | Finding | Severity | Outcome |
+|---|---|---|---|
+| 1 | If a request fails in the middle of fast typing, the digits typed after the failure hide the message and can give a wrong number | Should fix | **Open.** Fixing it changes the approved rule "until the next number or clear", so the human decides. The proposal is in `DESIGN.md` |
+| 2 | Waiting keys are not visible, so a user may press one twice | Minor | Recorded as an assumption in `DESIGN.md` |
