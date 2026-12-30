@@ -219,3 +219,49 @@ Miguel aprobó cambiar la regla de las teclas pulsadas durante un cálculo (rama
 
 Sigue con el estilo de Sezzle ya enviado, en commits separados de este cambio. Al terminar ambos: checks, revisor, capturas nuevas de teléfono y escritorio en claro y oscuro, y detente. Sin merge ni push. En el resumen final, lista los supuestos de DESIGN.md que siguen por aprobar, una línea cada uno. Registra este mensaje en PROMPTS.md.
 ````
+
+## 12. Keypad layout
+
+Sent the same way as messages 9 to 11. Words of the human:
+
+````text
+Mover el botón clear y borrar a la esquina superior derecha.
+
+Además, que se distingan esos botones con respecto a los botones de operación y los botones de número.
+
+Por último, si hay un estándar de diseño de calculadoras, aplícalas. Yo de toda mi vida he usado las casio por ser populares y de muy buena calidad.
+````
+
+Note from the coordinating Claude:
+
+````text
+Cambios de Miguel a la distribución del teclado (rama feat/ui).
+
+Lo que pidió:
+1. Borrar todo y borrar un dígito van en la esquina superior derecha.
+2. Esos dos botones deben distinguirse de los de operación y de los de número.
+3. Seguir un estándar de calculadoras si existe, con Casio como referencia.
+
+Lo que encontré:
+- No encontré un estándar obligatorio propio de calculadoras. ISO/IEC 9995-4 cubre la sección numérica de teclados y admite 7-8-9 arriba para oficina y datos. No pude confirmar que se aplique a calculadoras.
+- Las Casio científicas (fx-82 y similares) agrupan las teclas así: 7 8 9 DEL AC / 4 5 6 × ÷ / 1 2 3 + − / 0 . … =. Viene de una lista de teclas y de conocimiento general, no de una foto verificada.
+
+Propuesta nuestra de distribución, 5 columnas y 5 filas:
+√   xʸ  %   DEL AC
+7   8   9   ×   ÷
+4   5   6   +   −
+1   2   3   [ = ]
+0   .   ±   [ = ]
+"=" ocupa 2 columnas y 2 filas.
+
+- Usa las etiquetas DEL y AC, como Casio. Conserva los nombres accesibles actuales y los atajos.
+- DEL y AC llevan un color propio, por ejemplo un coral suave, que no se confunda con el color de los errores. Que tampoco dependan solo del color: la etiqueta y la posición ayudan.
+- Cuatro grupos distinguibles: números, funciones, operaciones y borrado. "=" sigue siendo la única tecla rellena de menta.
+- El orden de tabulación sigue el orden visual.
+- Comprueba 320 px de ancho: teclas de al menos 44 px por lado, sin desplazamiento, y contraste sobre píxeles reales en claro y oscuro.
+- No copies la apariencia, el nombre ni el logotipo de Casio. Solo la distribución.
+
+No cambies la lógica de cálculo. El hallazgo abierto sobre un fallo de la API al teclear rápido sigue esperando la decisión de Miguel: no lo toques todavía.
+
+Actualiza DESIGN.md (decisión, motivo y qué no está confirmado) y PROMPTS.md. Commits chicos, checks, revisor, capturas nuevas de teléfono y escritorio en claro y oscuro, míralas tú también, y detente. Sin merge ni push.
+````
