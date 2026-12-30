@@ -351,3 +351,62 @@ Miguel aprueba la regla que recomendaste para el caso abierto y pide dos cosas m
 
 Commits separados, con tests. Checks, revisor, capturas nuevas de teléfono y escritorio en claro y oscuro, más una del aviso de conexión en teléfono; míralas y detente. Sin merge ni push. Actualiza DESIGN.md, AI_WORKFLOW.md y PROMPTS.md. En el resumen, repite la lista final de supuestos por aprobar, ya actualizada.
 ````
+
+## 15. Plus is one key
+
+Sent the same way as messages 9 to 14. It arrived after the work of message 14 was finished. The human's words of message 14 were quoted again, followed by:
+
+````text
+no quiero que el signo + mida dos teclas arriba, solo 1 tecla
+````
+
+Note from the coordinating Claude (its layout was replaced by message 16 before it was built):
+
+````text
+Corrección de Miguel a la distribución (rama feat/ui). Reemplaza el punto 3 de mi mensaje anterior: "+" ocupa una sola tecla, y solo "=" es de 1 columna x 2 filas, en la esquina inferior derecha. No pongas ninguna otra tecla de dos filas.
+
+Propuesta nuestra para no dejar huecos, sin teclas nuevas:
+√   xʸ  %   DEL AC
+7   8   9   ×   ÷
+4   5   6   +   −
+1   2   3   ±   =
+0   0   0   .   =
+"0" ocupa las 3 columnas de los números. "±" conserva el estilo de función y "." el de número. Las cuatro operaciones miden lo mismo.
+
+Si ya hiciste el commit de "+" y "=" lado a lado, corrígelo con un commit nuevo. Lo demás de ese mensaje sigue igual: la regla para todo fallo de conexión, el texto del aviso, los checks, el revisor, las capturas y la lista de supuestos. Registra este mensaje en PROMPTS.md. Sin merge ni push.
+````
+
+## 16. A physical calculator as the reference
+
+Sent the same way. The human's earlier words were quoted again, followed by this one, sent with a photo:
+
+````text
+para resolver el tema de los espacios, revisa esta calculadora física de referencia
+
+es mala idea el 0 en 3 teclas, debe usar solo 1
+````
+
+Note from the coordinating Claude:
+
+````text
+Nueva corrección de Miguel al teclado (rama feat/ui). Reemplaza las dos distribuciones anteriores que te mandé. El "0" ocupa una sola tecla. Miguel envió la foto de una calculadora física como referencia para resolver los espacios. No puedes verla desde ahí; esto es lo que muestra: cuadrícula de 5 columnas x 5 filas, todas las teclas redondas y del mismo tamaño, sin teclas dobles:
+ON/C OFF MRC M+  M−
+7    8   9   √   CE
+4    5   6   %   ×
+1    2   3   −   ÷
+0    .   +/− +   =
+
+Propuesta nuestra a partir de esa foto:
+            DEL AC
+7   8   9   √   xʸ
+4   5   6   %   ×
+1   2   3   −   ÷
+0   .   ±   +   =
+- Las 20 teclas de abajo miden 1x1, también "=" y "+", así que quedan iguales, que es lo que Miguel prefería. Ninguna tecla ocupa dos filas ni dos columnas.
+- "xʸ" va donde la foto tiene CE. No agregues teclas de memoria ni ninguna otra.
+- DEL y AC siguen arriba a la derecha con su color propio, alineadas con las dos últimas columnas. Para que no parezca que faltan tres teclas a su izquierda, intégralas en la franja inferior del panel de la pantalla en vez de dejarlas como una fila incompleta del teclado.
+- De la foto solo se toma el orden y la cuadrícula. El estilo visual sigue siendo el actual.
+- El orden del foco sigue el orden visual, y cada tecla mide al menos 44 px a 320 px de ancho.
+
+Si ya hiciste commit de una distribución anterior, corrígela con un commit nuevo. Lo demás sigue igual: la regla para todo fallo de conexión con su aviso, los tests, los checks, el revisor, las capturas (teléfono y escritorio, claro y oscuro, más el aviso de conexión) y la lista de supuestos. Actualiza DESIGN.md y registra este mensaje en PROMPTS.md. Sin merge ni push.
+````
