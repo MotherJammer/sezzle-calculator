@@ -410,3 +410,72 @@ Propuesta nuestra a partir de esa foto:
 
 Si ya hiciste commit de una distribución anterior, corrígela con un commit nuevo. Lo demás sigue igual: la regla para todo fallo de conexión con su aviso, los tests, los checks, el revisor, las capturas (teléfono y escritorio, claro y oscuro, más el aviso de conexión) y la lista de supuestos. Actualiza DESIGN.md y registra este mensaje en PROMPTS.md. Sin merge ni push.
 ````
+
+## 17. Logo colours on the basic operations
+
+Sent the same way. The human's words, sent with an image of the logo:
+
+````text
+ocupa los colores del logo de sezzle para asingarlas a los botones de operaciones básicas (suma, resta, división y multiplicación)
+````
+
+Note from the coordinating Claude:
+
+````text
+Miguel pide otro cambio de estilo (rama feat/ui): que las cuatro operaciones básicas usen los colores del logo de Sezzle. Se suma a la distribución de 20 teclas de 1x1 de mi mensaje anterior, que sigue vigente.
+
+Mandó la imagen del logo; no puedes verla desde ahí. Medí estos colores en ella (es un JPEG pequeño, así que son aproximados). El reparto por operación es propuesta nuestra:
+- "+" verde: #1dca95 (el degradado va de #0bbf80 a #74e9c7)
+- "−" coral: #fe6b73 (hasta #fc807e)
+- "×" morado: #a445d0 (hasta #cc5bcc)
+- "÷" naranja: #fea503 (de #ff7401 a #fdc146)
+
+Condiciones:
+- Contraste medido por mí: texto casi negro (#1a1a1a) da entre 6 y 9 sobre verde, coral y naranja; el blanco no alcanza 3 ahí. Sobre el morado #a445d0, el blanco da 4,8 y el negro 3,6. Usa el que pase 4,5:1 en cada tecla y vuelve a medirlo, también en hover, pulsada y foco, en claro y oscuro.
+- Color plano o un degradado suave dentro de cada tono, lo que se vea más limpio y coherente con el resto. Dime cuál elegiste.
+- Miguel pidió antes que DEL y AC se distingan de operaciones y números: si su color actual, o el de "=", se confunde con alguno de estos cuatro, ajústalo y dilo.
+- "√", "xʸ", "%" y "±" conservan su estilo de función; el pedido es solo para las cuatro operaciones básicas.
+- El símbolo sigue identificando la operación; el color nunca es la única señal.
+- Solo se usan los colores: no agregues el logotipo, su forma ni la imagen al repositorio. Los colores van como variables CSS.
+
+Hazlo en un commit propio, después de la distribución, con los mismos checks y revisor. Que las capturas finales incluyan todo junto. Actualiza DESIGN.md y registra este mensaje en PROMPTS.md. Sin merge ni push.
+````
+
+## 18. One rule for every error
+
+Sent the same way. The coordinating Claude had asked (an internal session link is shortened to `[session]`):
+
+````text
+El aviso de conexión ya funciona, pero la revisión encontró otros dos errores al teclear rápido.
+
+Los números quedan bloqueados tras cualquier fallo de conexión, y pasan los 135 tests. Falta resolver esto, según [session]:
+
+- **2 + 3 = + 4 =** puede mostrar 5 en vez de 9, si falla la conexión.
+- **5 ÷ 0 + 45 =** puede mostrar 45 y borrar el aviso de división por cero, incluso con buena conexión.
+
+Sugiero que todo error quede en pantalla hasta pulsar AC. El = solo reintentaría tras un fallo de conexión en que no se perdió ninguna tecla. A cambio, después de dividir por cero siempre habría que pulsar AC.
+
+El teclado de tu foto y los colores del logo vienen a continuación: + verde, − coral, × morado y ÷ naranja.
+
+¿Aplico esa regla a todos los errores?
+````
+
+The human answered:
+
+````text
+Sí, aplica esa regla
+````
+
+Note from the coordinating Claude:
+
+````text
+Miguel responde que sí a la regla única que recomendaste (rama feat/ui): todo error se queda en pantalla hasta pulsar AC. La única excepción es "=" tras un fallo de conexión, y solo si no se perdió ni se ignoró ninguna tecla.
+
+Detalles que se desprenden de la regla (propuesta nuestra):
+- El aviso debe decir lo que de verdad funciona en ese momento. Si "=" todavía puede reintentar: "Connection problem. Press = to retry or AC to clear.". Si ya se perdió o ignoró alguna tecla: "Connection problem. Press AC to clear.". Si el usuario pulsa un número y con eso se pierde el reintento, el aviso cambia en ese momento y se anuncia a lectores de pantalla.
+- Los errores matemáticos también indican que hay que pulsar AC.
+- Tests para "2 + 3 = + 4 =" con fallo de conexión (nunca 5 sin aviso) y "5 ÷ 0 + 45 =" (nunca 45 sin aviso), tecleando rápido y lento, además del reintento normal sin teclas perdidas. Si puedes, agrega un test que pruebe muchas secuencias de teclas y compruebe que nunca aparece un resultado equivocado sin aviso, sin instalar paquetes nuevos.
+- Simplifica los parches anteriores que esta regla vuelva innecesarios.
+
+Commit propio. Siguen vigentes la distribución de 20 teclas de 1x1 y los colores de las operaciones. Al terminar todo: checks, revisor, capturas finales (teléfono y escritorio, claro y oscuro, más el aviso de conexión), DESIGN.md, AI_WORKFLOW.md, PROMPTS.md y la lista de supuestos actualizada. Sin merge ni push.
+````
