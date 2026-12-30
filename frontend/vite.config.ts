@@ -9,6 +9,7 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    css: true, // styles.test.ts reads the real stylesheet
     setupFiles: './src/test-setup.ts',
     coverage: { include: ['src/**/*.{ts,tsx}'], exclude: ['src/test-setup.ts', 'src/**/*.test.*'] },
   },
