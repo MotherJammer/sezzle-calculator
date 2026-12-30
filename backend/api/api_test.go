@@ -60,7 +60,6 @@ func TestCalculateErrors(t *testing.T) {
 		{"number out of range", `{"operation":"add","a":1e999,"b":3}`, 400, "invalid_request"},
 		{"unknown field", `{"operation":"add","a":1,"b":2,"c":3}`, 400, "invalid_request"},
 		{"data after the object", `{"operation":"add","a":1,"b":2}{}`, 400, "invalid_request"},
-		{"body too large", `{"operation":"` + strings.Repeat("x", maxBodyBytes) + `"}`, 400, "body_too_large"},
 		{"missing operation", `{"a":1,"b":2}`, 400, "unknown_operation"},
 		{"unknown operation", `{"operation":"modulo","a":1,"b":2}`, 400, "unknown_operation"},
 		{"missing a", `{"operation":"add","b":2}`, 400, "invalid_operands"},
@@ -75,6 +74,16 @@ func TestCalculateErrors(t *testing.T) {
 			assertError(t, send(http.MethodPost, tt.body), tt.status, tt.code)
 		})
 	}
+}
+
+func TestCalculateBodyLimit(t *testing.T) {
+	const valid = `{"operation":"add","a":1,"b":2}`
+	padded := func(size int) string { return valid + strings.Repeat(" ", size-len(valid)) }
+
+	if rec := send(http.MethodPost, padded(1024)); rec.Code != http.StatusOK {
+		t.Errorf("1024 bytes: got status %d, want 200", rec.Code)
+	}
+	assertError(t, send(http.MethodPost, padded(1025)), http.StatusBadRequest, "body_too_large")
 }
 
 func TestCalculateRejectsOtherMethods(t *testing.T) {

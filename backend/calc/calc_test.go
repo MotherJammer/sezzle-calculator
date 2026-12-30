@@ -21,11 +21,15 @@ func TestCalculate(t *testing.T) {
 		{"power", "power", []float64{2, 10}, 1024},
 		{"negative exponent", "power", []float64{2, -2}, 0.25},
 		{"negative base, whole exponent", "power", []float64{-2, 3}, -8},
+		{"negative base, negative exponent", "power", []float64{-2, -2}, 0.25},
 		{"zero to the zero", "power", []float64{0, 0}, 1},
 		{"square root", "sqrt", []float64{9}, 3},
 		{"square root of zero", "sqrt", []float64{0}, 0},
 		{"percentage", "percentage", []float64{10, 200}, 20},
+		{"percentage without rounding error", "percentage", []float64{7, 100}, 7},
 		{"percentage whose product overflows", "percentage", []float64{50, 1e308}, 5e307},
+		{"percentage whose product overflows below zero", "percentage", []float64{-50, 1e308}, -5e307},
+		{"too small for float64 becomes zero", "multiply", []float64{1e-200, 1e-200}, 0},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
