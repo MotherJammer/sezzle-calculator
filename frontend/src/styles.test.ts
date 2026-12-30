@@ -28,10 +28,17 @@ it.each([
   ['divide', '#fea503', 'operator-text'],
 ])('%s has the agreed colour and a readable symbol at rest, hovered and pressed', (name, hex, text) => {
   expect(css).toContain(`--${name}: ${hex};`);
-  expect(css).toMatch(new RegExp(`\\[data-key='${name}'\\] \\{\\s+--fill: var\\(--${name}\\);`));
+  expect(css).toMatch(new RegExp(`\\[data-key='${name}'\\] \\{\\s+--fill: var\\(--${name}\\);\\s+--fill-hover: var\\(--${name}-hover\\);`));
   for (const fill of [name, `${name}-hover`]) {
     for (const brightness of [1, 0.9]) {
       expect(contrast(colour(fill), colour(text), brightness)).toBeGreaterThanOrEqual(4.5);
     }
   }
+});
+
+it('blackens a logo with light lettering, but only in the light theme', () => {
+  expect(css.match(/filter: brightness\(0\)/g)).toHaveLength(1);
+  expect(css).toMatch(
+    /@media \(prefers-color-scheme: light\) \{\s+\.brand \.black-in-light \{\s+filter: brightness\(0\);/,
+  );
 });
