@@ -219,6 +219,15 @@ describe('after an error', () => {
     expect(state).toMatchObject({ entry: '3', request: null, error: { retryKey: null, ignored: 2 } });
   });
 
+  it.each(['1+9√', '200+10%'])('cannot retry %s, because equals could also mean "calculate"', (keys) => {
+    const state = press('=4=', connection(keys));
+    expect(state).toMatchObject({ request: null, error: { retryKey: null, ignored: 3 } });
+  });
+
+  it.each(['9√', '50%'])('can retry %s, with no operation around it', (keys) => {
+    expect(press('=', connection(keys))).toEqual(press(keys));
+  });
+
   it('cannot retry if a key pressed during the retry was lost', () => {
     const state = press('=', fail(press('=+4', connection('2+3=')), true));
     expect(state).toMatchObject({ request: null, error: { retryKey: null } });
@@ -259,12 +268,8 @@ describe('many key sequences', () => {
     let state = initialState; // answers come late, and some never arrive
     let ideal = initialState; // every answer is right and immediate
     for (const key of keys) {
-      const { error, pending } = state;
-      // This equals only repeats a square root or percentage inside an operation. It does not close it.
-      const onlyRetries =
-        key === '=' && pending !== null && (error?.retryKey === 'sqrt' || error?.retryKey === 'percentage');
       state = press(key, state);
-      if (!onlyRetries) ideal = settle(press(key, ideal));
+      ideal = settle(press(key, ideal));
       if (state.request && random() < 0.5) {
         state = random() < failures ? fail(state, true) : answer(state);
       }

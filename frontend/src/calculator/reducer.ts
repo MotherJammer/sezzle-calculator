@@ -39,7 +39,7 @@ export interface State {
   held: Key[];
   /**
    * An error stays until clear. Equals can repeat the request only while `retryKey` is set:
-   * after a connection failure, and only if no key was lost or ignored.
+   * after a connection failure, if no key was lost or ignored and equals can only mean "retry".
    * `ignored` counts the keys pressed since, so the display can point at the message again.
    */
   error: { message: string; retryKey: RequestKey | null; ignored: number } | null;
@@ -77,14 +77,17 @@ export function reducer(state: State, action: Action): State {
       if (!state.request) return state;
       // The held keys counted on a result that never came, so they are dropped.
       // The entered values stay on the display.
-      const canRetry = action.retryable && state.held.length === 0;
+      // Inside an operation, equals after a square root or percentage could also mean "calculate".
+      const { key } = state.request;
+      const ambiguous = state.pending !== null && (key === 'sqrt' || key === 'percentage');
+      const canRetry = action.retryable && state.held.length === 0 && !ambiguous;
       return {
         ...state,
         request: null,
         held: [],
         error: {
           message: action.message,
-          retryKey: canRetry ? state.request.key : null,
+          retryKey: canRetry ? key : null,
           ignored: 0,
         },
       };

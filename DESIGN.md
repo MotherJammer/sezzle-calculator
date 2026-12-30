@@ -36,7 +36,7 @@
 - Pressing a second operator before a number replaces the first one.
 - All arithmetic happens in the API. Only one request runs at a time, so results cannot arrive out of order. Keys pressed meanwhile are kept and applied in order when the answer arrives. If the request fails, they are dropped. (Changed with the human's approval on 2026-12-30. Before, those keys were ignored, and fast typing with a slow API could give a wrong number.)
 - Every error stays on the display until clear is pressed. The message always says what works at that moment.
-- The only exception is equals after a connection failure: it repeats the request, if no key was lost or ignored. Any other key removes that option, and the message changes to say so. (Approved by the human on 2026-12-30. Before, fast typing could hide a message and show a wrong number: `2 + 3 = + 4 =` could end in `5`, and `5 / 0 + 45 =` in `45`.)
+- The only exception is equals after a connection failure: it repeats the request, if no key was lost or ignored. It is not offered when a square root or percentage fails inside another operation, because there equals could also mean "calculate" (`1 + 9 sqrt = 4 =` could end in `5`). Any other key removes that option, and the message changes to say so. (Approved by the human on 2026-12-30. Before, fast typing could hide a message and show a wrong number: `2 + 3 = + 4 =` could end in `5`, and `5 / 0 + 45 =` in `45`.)
 
 ## Keypad layout
 Requested by the human on 2026-12-30, in several steps: erase keys in the top right corner and easy to tell apart, a layout people know, and one-key sizes for `+` and `0`. For the final grid they sent a photo of a physical calculator as the reference.
@@ -83,11 +83,6 @@ Pending human approval:
 - `0` to a negative power is a division by zero.
 - Bodies over 1024 bytes get `400`. Methods other than POST get `405`, with the same JSON error format.
 - JSON follows Go's defaults: field names ignore case, the last duplicate wins, and `"b": null` counts as omitted. Unknown fields are rejected.
-
-## Known limit
-Equals cannot mean both "retry" and "calculate". If the connection fails exactly between a square root or percentage and the equals that closes the operation, equals only retries: `1 + 9 sqrt =` shows `3` with `1 +` still pending. The display is correct, but a number, `sqrt`, `%` or sign change pressed quickly after that acts on the `3`, with no message: `1 + 9 sqrt = 4 =` can end in `5` instead of `4`.
-
-Possible change, waiting for the human: offer no retry when a square root or percentage fails inside a pending operation, so only clear goes on.
 
 ## Assumptions made while building the interface
 > Added by the implementing agent. Pending human approval.
