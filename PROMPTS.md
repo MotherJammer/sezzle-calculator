@@ -99,3 +99,21 @@ git config user.email "[email omitted]"
 
 Con eso ya puedes hacer los commits del paso 3 en adelante. Si ya avanzaste sin commits, sepáralos en commits chicos: primero las reglas y el diseño en main, y después la API en feat/api. En PROMPTS.md no copies mi correo. Sigue con lo que estabas haciendo.
 ````
+
+## 8. Build the interface
+
+````text
+Sigue con la interfaz: el teclado de calculadora en React, según DESIGN.md y CLAUDE.md.
+
+1. En DESIGN.md marca como aprobados dos supuestos de la API: 0^0 es 1 y los números demasiado pequeños pasan a 0. Los demás siguen pendientes de mi aprobación.
+2. Crea la rama feat/ui desde feat/api. No unas nada a main.
+3. Crea frontend/ con Vite, React y TypeScript estricto. Puedes instalar con npm, solo dentro de frontend/: react, react-dom, vite, su plugin de React, typescript, vitest y su cobertura, jsdom, Testing Library, eslint con sus plugins de TypeScript y React, y los tipos que pidan. Cualquier otro paquete, pregúntamelo antes.
+4. Commits chicos, con checks antes de cada uno: reductor puro con sus tests, cliente de la API con sus tests, y componentes y estilos con los suyos.
+5. Debe verse como un producto terminado: diseño propio y limpio, sin copiar el de otra marca. Modo claro y oscuro, buen contraste, foco visible, botones cómodos en un teléfono de 320 px, y resultados y errores anunciados a lectores de pantalla. Textos en inglés.
+6. En desarrollo, usa el proxy de Vite hacia localhost:8080, sin CORS en Go.
+7. Prueba la app completa con el servidor real: 2 + 3 x 4 = 20, 200 + 10 % = 220, dividir por cero, raíz de un negativo, teclado físico, servidor apagado y reintento. Si tienes con qué, saca capturas en tamaño teléfono y escritorio y dime dónde quedaron, fuera del repositorio. Si no, dilo.
+8. Pasa el agente reviewer sobre el diff de feat/ui, corrige lo confirmado y anótalo en AI_WORKFLOW.md. Agrega este mensaje a PROMPTS.md.
+9. Detente ahí: sin push, sin unir a main, y sin Docker, CI ni README todavía.
+
+Termina con un resumen corto: checks y cobertura, hallazgos, lo que no verificaste, los comandos para probarla y cómo funciona el código.
+````

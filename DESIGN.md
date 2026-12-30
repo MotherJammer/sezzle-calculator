@@ -39,11 +39,15 @@
 Expression parsing, history, accounts and persistence.
 
 ## Assumptions made while building the API
-> Added by the implementing agent. Pending human approval.
+> Added by the implementing agent.
 
+Approved by the human on 2026-12-30:
+- Numbers too small for `float64` become `0`, in the input as well as in the result. So `1 / 1e-400` is a division by zero.
+- `0^0` is `1`.
+
+Pending human approval:
 - Operation names are `add`, `subtract`, `multiply`, `divide`, `power`, `sqrt` and `percentage`.
 - The API returns the full `float64`. Rounding to 12 significant digits is done by the client.
-- Numbers too small for `float64` become `0`, in the input as well as in the result. So `1 / 1e-400` is a division by zero.
-- `0^0` is `1`, and `0` to a negative power is a division by zero.
+- `0` to a negative power is a division by zero.
 - Bodies over 1024 bytes get `400`. Methods other than POST get `405`, with the same JSON error format.
 - JSON follows Go's defaults: field names ignore case, the last duplicate wins, and `"b": null` counts as omitted. Unknown fields are rejected.
