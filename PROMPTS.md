@@ -479,3 +479,83 @@ Detalles que se desprenden de la regla (propuesta nuestra):
 
 Commit propio. Siguen vigentes la distribución de 20 teclas de 1x1 y los colores de las operaciones. Al terminar todo: checks, revisor, capturas finales (teléfono y escritorio, claro y oscuro, más el aviso de conexión), DESIGN.md, AI_WORKFLOW.md, PROMPTS.md y la lista de supuestos actualizada. Sin merge ni push.
 ````
+
+## 19. Ambiguous equals, a square of operations, a notch and the logo
+
+Sent the same way. The coordinating Claude had asked:
+
+````text
+Las cuatro operaciones ya tienen los colores del logo, y todo error queda en pantalla hasta pulsar AC.
+
+- **Otros colores:** DEL y AC pasaron a azul para no confundirse con el −. El = dejó el verde menta, que se parecía al +.
+- **Errores:** los casos que daban 5 y 45 están corregidos. Pasan los 145 tests.
+
+Queda un caso raro: en 1 + 9 √ = 4 =, si la conexión falla justo después de la raíz, puede mostrar 5 en vez de 4. Con % pasa lo mismo.
+
+Sugiero que ahí solo funcione AC, aunque habría que empezar esa cuenta de nuevo. ¿Lo cambio?
+````
+
+Words of the human:
+
+````text
+Sí, aplica el cambio del AC
+
+además, intercambia el % con el + de posición, para que las 4 operaciones queden en un cuadrado y se logre la ilusión de sezzle: de hecho, ponlos en un orden tal que los colores se asemejen al flujo del logo de sezzle
+
+por último, en la sección del display donde estan los botones DEL y AC, realiza una hendidura pareciendo que el tablero se expande a ese espacio de la pantalla, y en esa fila pon el logo de sezzle con su nombre
+````
+
+Note from the coordinating Claude:
+
+````text
+Miguel responde a tu pregunta y pide dos cambios visuales (rama feat/ui). Un commit por cambio.
+
+1. Caso raro: sí, quita el reintento con "=" cuando falla por conexión una raíz o un porcentaje dentro de otra operación. Ahí solo funciona AC y el aviso lo dice. Tests para 1+9√=4= y su equivalente con %, y quita esa excepción del test de 40.000 secuencias.
+
+2. Las cuatro operaciones forman un cuadrado de 2x2, ordenadas para que los colores sigan el flujo del logo. En la imagen que Miguel me mandó, el verde está arriba a la izquierda, el coral a su derecha hacia el centro, el morado abajo a la izquierda hacia el centro y el naranja abajo a la derecha. Propuesta nuestra, conservando el color de cada operación:
+7   8   9   √   xʸ
+4   5   6   +   −
+1   2   3   ×   ÷
+0   .   ±   %   =
+Todas las teclas siguen de 1x1. Son solo teclas redondas con color: no recrees la forma del logotipo.
+
+3. Hendidura: el panel de la pantalla se recorta en su esquina inferior derecha, donde están DEL y AC, para que parezca que el tablero sube y ocupa ese espacio. El panel queda en forma de L, con la esquina interior redondeada con el mismo radio y sin costuras, en claro y oscuro, desde 320 px y con el texto ampliado al 200 %.
+
+4. Logo: Miguel quiere el logo de Sezzle con su nombre en esa misma fila, a la izquierda de DEL y AC. No lo dibujes ni lo imites con SVG, CSS, fuentes o texto, y no lo descargues. Deja el espacio preparado para el archivo oficial, que pondrá Miguel:
+- Un único lugar fijo en el repositorio para el archivo, con variante opcional para tema oscuro. Dime la ruta y los nombres exactos, y qué formato y proporción convienen.
+- Con el archivo, la imagen se ajusta a la altura de la fila sin deformarse y tiene texto alternativo.
+- Sin el archivo, no debe verse una imagen rota ni un hueco: mueve ahí el título "Calculator" que hoy está arriba. No uses un logo de relleno.
+- Los avisos hoy ocupan ese lugar. Propuesta nuestra: el aviso reemplaza temporalmente al logo o título y este vuelve al desaparecer el aviso, sin que cambie la altura de nada. Se sigue anunciando a lectores de pantalla.
+Prueba el espacio con una imagen de prueba neutra (un rectángulo) que no quede en el repositorio.
+
+Checks, revisor, capturas (teléfono y escritorio, claro y oscuro, más el aviso), DESIGN.md, AI_WORKFLOW.md, PROMPTS.md y lista de supuestos. Mira las capturas y detente. Sin merge ni push.
+````
+
+## 20. The logo file
+
+Sent the same way. The human's words, sent with the image:
+
+````text
+ocupa este logo
+````
+
+Note from the coordinating Claude:
+
+````text
+Miguel ya mandó el archivo del logo que quiere usar en la fila de DEL y AC (rama feat/ui, punto 4 de mi mensaje anterior). Yo no puedo pasarte el archivo: le pediré que lo mande en esta sesión o que lo guarde en ~/Downloads de este Mac. No lo busques en internet ni lo recrees.
+
+Datos medidos por mí para reconocerlo: PNG de 800 x 201 px con transparencia, 17.462 bytes, nombre original Sezzle_id46ouXspr_4.png, sha256 1042e250a8dc17c2a49adba7cc9741fc648a02276f1f5b2da4b29d79ff59da5b. Trae el símbolo de color a la izquierda y el nombre en blanco. Si llega con otro hash (el teléfono puede recomprimirlo), confirma que conserva la transparencia y dilo.
+
+Qué implica:
+- Proporción cercana a 4:1. Diseña el espacio para eso, sin deformarlo ni recortarlo. Comprueba que a 320 px cabe junto a DEL y AC con el nombre legible.
+- El nombre es blanco: se lee en el tema oscuro, pero desaparece en el claro. No recolorees el logo. Propuesta nuestra para el tema claro: una placa morado oscuro redondeada detrás, del mismo tono que la tecla "=" en ese tema. Si más adelante Miguel consigue la versión oficial con letras oscuras, el espacio la usa en el tema claro sin placa.
+- Texto alternativo: "Sezzle".
+
+Sigue con todo lo demás sin esperar el archivo. Cuando esté disponible, cópialo a la ruta que definiste, en un commit propio, y haz las capturas con el logo puesto. Si al terminar aún no llegó, dilo en el resumen. Sin merge ni push.
+````
+
+The human then sent the file to the implementing agent directly, with these words:
+
+````text
+ese es el PNG del logo
+````
