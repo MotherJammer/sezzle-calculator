@@ -27,6 +27,7 @@ describe('Brand', () => {
     const { container, rerender } = render(<Brand logo={logo} state={initialState} />);
     expect(screen.getByRole('img', { name: 'Sezzle' })).toHaveAttribute('src', '/l.svg');
     expect(container.querySelector('source')).toHaveAttribute('srcset', '/d.svg');
+    expect(container.querySelector('source')).toHaveAttribute('media', '(prefers-color-scheme: dark)');
     expect(screen.getByRole('heading')).toHaveAccessibleName('Sezzle Calculator');
     expect(screen.getByText('Calculator')).toHaveClass('visually-hidden');
 

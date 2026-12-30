@@ -28,6 +28,7 @@ it.each([
   ['divide', '#fea503', 'operator-text'],
 ])('%s has the agreed colour and a readable symbol at rest, hovered and pressed', (name, hex, text) => {
   expect(css).toContain(`--${name}: ${hex};`);
+  expect(css).toMatch(new RegExp(`\\[data-key='${name}'\\] \\{\\s+--fill: var\\(--${name}\\);`));
   for (const fill of [name, `${name}-hover`]) {
     for (const brightness of [1, 0.9]) {
       expect(contrast(colour(fill), colour(text), brightness)).toBeGreaterThanOrEqual(4.5);

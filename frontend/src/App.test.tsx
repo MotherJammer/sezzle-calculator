@@ -53,6 +53,12 @@ describe('App', () => {
     ]);
   });
 
+  it('has a heading with the logo file', () => {
+    render(<App />);
+    expect(screen.getByRole('heading', { name: 'Sezzle Calculator' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Sezzle' }).getAttribute('src')).toContain('/brand/logo');
+  });
+
   it('marks the four basic operations, so that each one gets its own colour', () => {
     render(<App />);
     const operators = [...document.querySelectorAll('.operator')].map((key) => key.getAttribute('data-key'));
