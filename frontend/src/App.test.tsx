@@ -156,14 +156,14 @@ describe('App', () => {
     const asked = stubApi(new TypeError('Failed to fetch'), result(5));
     render(<App />);
     await userEvent.keyboard('2+3=');
-    expect(screen.getByRole('alert')).toHaveTextContent("Can't reach the calculator.");
+    expect(screen.getByRole('alert')).toHaveTextContent("Connection problem.");
     expect(pending()).toHaveTextContent('2 +');
     expect(entry()).toHaveTextContent(/^3$/);
 
     const before = screen.getByRole('alert').firstChild;
     await userEvent.keyboard('4');
     expect(entry()).toHaveTextContent(/^3$/);
-    expect(screen.getByRole('alert')).toHaveTextContent("Can't reach the calculator.");
+    expect(screen.getByRole('alert')).toHaveTextContent("Connection problem.");
     // The text is a new element, so screen readers announce it again.
     expect(screen.getByRole('alert').firstChild).not.toBe(before);
     expect(screen.getByRole('alert').firstChild).toHaveClass('reminder');
@@ -202,7 +202,7 @@ describe('App', () => {
 
     it.each<[string, Response, string]>([
       ['a math error', mathError('Cannot divide by zero.'), 'Cannot divide by zero. Press AC to continue.'],
-      ['an unreachable API', new Response('', { status: 502 }), "Can't reach the calculator. Press = to try again."],
+      ['an unreachable API', new Response('', { status: 502 }), "Connection problem. Press = to retry or AC to clear."],
     ])('drops the waiting keys after %s', async (_, answer, message) => {
       const first = delayed();
       const asked = stubApi(first.response);

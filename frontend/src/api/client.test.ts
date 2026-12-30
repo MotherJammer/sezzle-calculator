@@ -3,6 +3,12 @@ import { calculate } from './client';
 
 const sum = { operation: 'add', a: 2, b: 3 } as const;
 
+const connectionProblem = {
+  ok: false,
+  message: 'Connection problem. Press = to retry or AC to clear.',
+  retryable: true,
+};
+
 function stubFetch(respond: () => Promise<Response>) {
   const fetchMock = vi.fn<typeof fetch>(respond);
   vi.stubGlobal('fetch', fetchMock);
@@ -48,7 +54,7 @@ describe('calculate', () => {
     ['the body is null', async () => Response.json(null)],
   ])('offers a retry when %s', async (_, respond) => {
     stubFetch(respond);
-    expect(await calculate(sum)).toMatchObject({ ok: false, retryable: true });
+    expect(await calculate(sum)).toEqual(connectionProblem);
   });
 
   it('gives up when the API is too slow', async () => {
@@ -59,6 +65,6 @@ describe('calculate', () => {
           init.signal?.addEventListener('abort', () => reject(new Error('aborted')));
         }),
     );
-    expect(await calculate(sum, 10)).toMatchObject({ ok: false, retryable: true });
+    expect(await calculate(sum, 10)).toEqual(connectionProblem);
   });
 });
