@@ -580,3 +580,28 @@ Ajuste de Miguel sobre el logo (rama feat/ui): en el tema claro no quiere el fon
 
 Commit propio con sus checks. Actualiza el README de brand, DESIGN.md y PROMPTS.md si mencionan la placa. Capturas nuevas del tema claro en teléfono (320 y 390) y escritorio. Inclúyelo en tu revisión en curso. Sin merge ni push.
 ````
+
+## 22. The logo in colour on the light theme
+
+Sent the same way. The human's words:
+
+````text
+Quiero cambiar un último detalle: en el modo claro, quiero que el logo de sezzle siga viéndose de colores
+
+es posible?
+````
+
+Note from the coordinating Claude:
+
+````text
+Último detalle de Miguel sobre el logo (rama feat/ui): en el tema claro quiere que siga viéndose de colores. Reemplaza el logo todo negro.
+
+Interpretación nuestra: el símbolo conserva sus colores originales y solo el nombre, que es blanco en el archivo, se ve negro para que se lea. Sin placa.
+
+- Usa el mismo archivo, sin crear otro ni redibujarlo. Medí el PNG: entre el símbolo y las letras hay una franja transparente de la columna 162 a la 210 (de 800), así que un corte vertical al 23,3 % del ancho los separa limpiamente. Por ejemplo, la misma imagen en dos capas recortadas con clip-path: la izquierda sin filtro y la derecha con brightness(0). Lo probé sobre fondo lavanda y se ve bien, sin costura.
+- Para lectores de pantalla sigue siendo una sola imagen con el texto "Sezzle".
+- Mismo tamaño y posición que en el tema oscuro, que no cambia. Si alguien agrega después el archivo oficial para tema claro, se muestra tal cual, sin capas ni filtro.
+- Revisa 320 px, texto al 200 % y contraste forzado. Test que falle si se quita el filtro o el recorte.
+
+Commit propio con checks y el revisor. Actualiza el README de brand, DESIGN.md, AI_WORKFLOW.md y PROMPTS.md. Capturas nuevas del tema claro en teléfono y escritorio. Sin merge ni push.
+````
