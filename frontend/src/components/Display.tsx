@@ -18,7 +18,14 @@ export function Display({ state }: { state: State }) {
         {entry}
       </p>
       <div className="message">
-        <p role="alert">{error?.message}</p>
+        <p role="alert">
+          {/* A new key replaces the text, so it flashes and is announced again when a number is ignored. */}
+          {error && (
+            <span key={error.ignored} className={error.ignored > 0 ? 'reminder' : undefined}>
+              {error.message}
+            </span>
+          )}
+        </p>
         {request && <p className="busy">Calculating…</p>}
       </div>
       <p role="status" className="visually-hidden">

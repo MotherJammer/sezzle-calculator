@@ -188,36 +188,14 @@ describe('while a request is running', () => {
   });
 });
 
-describe('when a failure drops held keys', () => {
-  const unreachable = fail(press('2+3x4'), true);
-  const mathError = fail(press('5/0=4'), false);
+describe('when a math error drops held keys', () => {
+  const failed = fail(press('5/0=4'), false);
 
-  it('keeps the message and ignores numbers, so 2 + 3 x 45 = cannot become 2 + 35', () => {
-    expect(unreachable.error?.message).toBe('Oops');
-    expect(press('5.+√%±<', unreachable)).toBe(unreachable);
-  });
-
-  it('retries with equals and then accepts numbers again', () => {
-    const retried = press('=', unreachable);
-    expect(calculation(retried)).toEqual({ operation: 'add', a: 2, b: 3 });
-    const multiplied = press('45=', succeed(retried, 5));
-    expect(calculation(multiplied)).toEqual({ operation: 'multiply', a: 5, b: 45 });
-  });
-
-  it('still ignores numbers if the retry fails too', () => {
-    const failedAgain = fail(press('=', unreachable), true);
-    expect(press('45', failedAgain)).toBe(failedAgain);
-    expect(calculation(press('=', failedAgain))).toEqual({ operation: 'add', a: 2, b: 3 });
-  });
-
-  it('says how to continue after a math error, which cannot be retried', () => {
-    expect(mathError.error?.message).toBe('Oops Press AC to continue.');
-    expect(press('5.=', mathError)).toBe(mathError);
-  });
-
-  it('clears everything', () => {
-    expect(press('C', unreachable)).toEqual(initialState);
-    expect(press('C', mathError)).toEqual(initialState);
+  it('says how to continue, and keeps the message until clear', () => {
+    expect(failed.error?.message).toBe('Oops Press AC to continue.');
+    expect(press('+√%±<=', failed)).toBe(failed);
+    expect(press('4.', failed)).toEqual({ ...failed, error: { ...failed.error, ignored: 2 } });
+    expect(press('4C', failed)).toEqual(initialState);
   });
 });
 
@@ -239,24 +217,37 @@ describe('after a math error', () => {
   });
 });
 
-describe('when the API is unreachable', () => {
-  const failed = fail(press('200+10%'), true);
+describe.each([
+  ['with keys waiting', '2+3x4'],
+  ['with no key waiting', '2+3x'],
+])('when the API is unreachable, %s', (_, keys) => {
+  const failed = fail(press(keys), true);
 
   it('keeps the entered values', () => {
-    expect(failed).toMatchObject({ entry: '10', request: null, pending: { left: '200', operator: 'add' } });
+    expect(failed).toMatchObject({ entry: '3', request: null, held: [], pending: { left: '2', operator: 'add' } });
   });
 
-  it('repeats the same request with equals', () => {
-    const retried = press('=', failed);
-    expect(retried.error).toBeNull();
-    expect(retried.request).toEqual(press('200+10%').request);
-  });
-
-  it('lets the user keep typing', () => {
-    expect(press('5', failed)).toMatchObject({ entry: '105', error: null, pending: { left: '200' } });
+  it('ignores numbers, so 2 + 3 x 45 = cannot become 2 + 35 or 2 + 345', () => {
+    expect(press('45.', failed)).toEqual({ ...failed, error: { ...failed.error, ignored: 3 } });
   });
 
   it('ignores other keys', () => {
     expect(press('+√%±<', failed)).toBe(failed);
+  });
+
+  it('repeats the same request with equals, and then accepts numbers again', () => {
+    const retried = press('45=', failed);
+    expect(retried.error).toBeNull();
+    expect(retried.request).toEqual(press('2+3x').request);
+    expect(calculation(press('45=', succeed(retried, 5)))).toEqual({ operation: 'multiply', a: 5, b: 45 });
+  });
+
+  it('still ignores numbers if the retry fails too', () => {
+    const failedAgain = fail(press('=', failed), true);
+    expect(press('45', failedAgain)).toMatchObject({ entry: '3', error: { message: 'Oops', ignored: 2 } });
+  });
+
+  it('clears everything', () => {
+    expect(press('C', failed)).toEqual(initialState);
   });
 });

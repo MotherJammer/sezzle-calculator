@@ -59,7 +59,7 @@ Result: no blockers, one "should fix" and one minor finding. The reviewer replay
 
 | # | Finding | Severity | Outcome |
 |---|---|---|---|
-| 1 | If a request fails in the middle of fast typing, the digits typed after the failure hide the message and can give a wrong number | Should fix | Partly fixed after asking the human, because it changed an approved rule: after dropping keys, numbers are ignored until a retry works or clear. Review 6 found a case it does not cover |
+| 1 | If a request fails in the middle of fast typing, the digits typed after the failure hide the message and can give a wrong number | Should fix | Fixed after asking the human, because it changed an approved rule. Review 6 found a case the first fix did not cover, and it was then extended to every connection failure |
 | 2 | Waiting keys are not visible, so a user may press one twice | Minor | Recorded as an assumption in `DESIGN.md` |
 
 ## Review 5: keypad layout (`feat/ui`), 2026-12-30
@@ -81,7 +81,7 @@ Result: no blockers, one "should fix" with two routes to it, and two minor findi
 
 | # | Finding | Severity | Outcome |
 |---|---|---|---|
-| 1a | If the API fails before the next key, no key was waiting, so the next digit hides the message and can give a wrong number (`347` instead of `225`) | Should fix | **Open.** It follows an approved rule, so the human decides. The proposal is in `DESIGN.md` |
+| 1a | If the API fails before the next key, no key was waiting, so the next digit hides the message and can give a wrong number (`347` instead of `225`) | Should fix | Fixed after asking the human, because it changed an approved rule: numbers are ignored after any connection failure |
 | 1b | If the retry failed too, numbers were accepted again although keys had been lost | Should fix | Fixed, with a test |
 | 2 | An equals typed just after the failure retries at once, and the lost digits must be typed again | Minor | Recorded in `DESIGN.md` as a known limit |
 | 3 | No test in the repository checks the size of the keys or the iOS padding fix | Minor | Not fixed: those need a real browser, and a browser test tool would be a new dependency. They were checked in Chrome with a script kept outside the repository |

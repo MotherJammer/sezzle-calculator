@@ -160,6 +160,14 @@ describe('App', () => {
     expect(pending()).toHaveTextContent('2 +');
     expect(entry()).toHaveTextContent(/^3$/);
 
+    const before = screen.getByRole('alert').firstChild;
+    await userEvent.keyboard('4');
+    expect(entry()).toHaveTextContent(/^3$/);
+    expect(screen.getByRole('alert')).toHaveTextContent("Can't reach the calculator.");
+    // The text is a new element, so screen readers announce it again.
+    expect(screen.getByRole('alert').firstChild).not.toBe(before);
+    expect(screen.getByRole('alert').firstChild).toHaveClass('reminder');
+
     await userEvent.keyboard('=');
     expect(entry()).toHaveTextContent(/^5$/);
     expect(screen.getByRole('alert')).toBeEmptyDOMElement();
