@@ -61,3 +61,14 @@ Result: no blockers, one "should fix" and one minor finding. The reviewer replay
 |---|---|---|---|
 | 1 | If a request fails in the middle of fast typing, the digits typed after the failure hide the message and can give a wrong number | Should fix | **Open.** Fixing it changes the approved rule "until the next number or clear", so the human decides. The proposal is in `DESIGN.md` |
 | 2 | Waiting keys are not visible, so a user may press one twice | Minor | Recorded as an assumption in `DESIGN.md` |
+
+## Review 5: keypad layout (`feat/ui`), 2026-12-30
+
+How it ran: as in the earlier reviews. It confirmed that the calculation logic did not change.
+
+Result: no blockers, one "should fix" and one minor finding.
+
+| # | Finding | Severity | Outcome |
+|---|---|---|---|
+| 1 | Older iOS versions add side padding to buttons, which would push DEL and AC off a narrow screen | Should fix | Fixed: the keys set their own padding. Checked by simulating that padding in Chrome, not on an iPhone |
+| 2 | No unit test noticed when a key changed group, such as DEL losing its colour | Minor | Fixed: the keypad test now checks the group of every key |
