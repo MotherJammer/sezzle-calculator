@@ -86,3 +86,16 @@ PASOS
 RESUMEN FINAL
 Los checks con su salida, la cobertura, los hallazgos del revisor y lo que no verificaste. Explica además el código en pocas líneas, para que yo pueda defenderlo aunque Go sea nuevo para mí.
 ````
+
+## 7. Git identity (sent while step 6 was in progress)
+
+The email address is left out on purpose.
+
+````text
+Configura mi identidad de git solo en ~/Code/sezzle-calculator, sin --global:
+
+git config user.name "Miguel Villalobos"
+git config user.email "[email omitted]"
+
+Con eso ya puedes hacer los commits del paso 3 en adelante. Si ya avanzaste sin commits, sepáralos en commits chicos: primero las reglas y el diseño en main, y después la API en feat/api. En PROMPTS.md no copies mi correo. Sigue con lo que estabas haciendo.
+````
