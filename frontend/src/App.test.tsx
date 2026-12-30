@@ -1,0 +1,132 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { App } from './App';
+import type { Calculation } from './calculator/reducer';
+
+/** Answers each request in turn and records what was asked. */
+function stubApi(...answers: (Response | Error | Promise<Response>)[]) {
+  const asked: Calculation[] = [];
+  vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => {
+    asked.push(JSON.parse(String(init.body)) as Calculation);
+    const answer = answers.shift();
+    if (!answer || answer instanceof Error) throw answer ?? new Error('Unexpected request');
+    return answer;
+  });
+  return asked;
+}
+
+const result = (value: number) => Response.json({ result: value });
+const mathError = (message: string) =>
+  Response.json({ error: { code: 'x', message } }, { status: 422 });
+
+const button = (name: string) => screen.getByRole('button', { name });
+const entry = () => screen.getByTestId('entry');
+const pending = () => screen.getByTestId('pending');
+
+async function click(...names: string[]) {
+  for (const name of names) await userEvent.click(button(name));
+}
+
+describe('App', () => {
+  it('has a key for everything in the design', () => {
+    render(<App />);
+    expect(within(screen.getByRole('group', { name: 'Keypad' })).getAllByRole('button')).toHaveLength(22);
+  });
+
+  it('calculates with clicks, shows the pending operation and announces the result', async () => {
+    const asked = stubApi(result(5), result(20));
+    render(<App />);
+
+    await click('2', 'Add', '3', 'Multiply');
+    expect(entry()).toHaveTextContent(/^5$/);
+    expect(pending()).toHaveTextContent('5 ×');
+    expect(screen.getByRole('status')).toHaveTextContent('5 times');
+
+    await click('4', 'Equals');
+    expect(entry()).toHaveTextContent(/^20$/);
+    expect(pending()).toBeEmptyDOMElement();
+    expect(screen.getByRole('status')).toHaveTextContent('Result: 20');
+    expect(asked).toEqual([
+      { operation: 'add', a: 2, b: 3 },
+      { operation: 'multiply', a: 5, b: 4 },
+    ]);
+  });
+
+  it('works with the physical keyboard', async () => {
+    const asked = stubApi(result(20), result(220));
+    render(<App />);
+
+    await userEvent.keyboard('200+10%');
+    expect(entry()).toHaveTextContent(/^20$/);
+    await userEvent.keyboard('{Enter}');
+    expect(entry()).toHaveTextContent(/^220$/);
+    expect(asked).toEqual([
+      { operation: 'percentage', a: 10, b: 200 },
+      { operation: 'add', a: 200, b: 20 },
+    ]);
+
+    await userEvent.keyboard('{Escape}1,59{Backspace}N');
+    expect(entry()).toHaveTextContent(/^-1.5$/);
+  });
+
+  it('treats Enter as equals after clicking a key', async () => {
+    const asked = stubApi(result(5));
+    render(<App />);
+    await click('2', 'Add', '3');
+    await userEvent.keyboard('{Enter}');
+    expect(asked).toEqual([{ operation: 'add', a: 2, b: 3 }]);
+  });
+
+  it('presses a key reached with Tab once, with Enter or Space', async () => {
+    render(<App />);
+    button('7').focus();
+    await userEvent.keyboard('{Enter}[Space]');
+    expect(entry()).toHaveTextContent(/^77$/);
+  });
+
+  it('leaves browser shortcuts alone', async () => {
+    render(<App />);
+    await userEvent.keyboard('{Meta>}5{/Meta}{Control>}5{/Control}q');
+    expect(entry()).toHaveTextContent(/^0$/);
+  });
+
+  it('announces a math error and starts over with the next number', async () => {
+    stubApi(mathError('Cannot divide by zero.'));
+    render(<App />);
+    await userEvent.keyboard('5/0=');
+    expect(screen.getByRole('alert')).toHaveTextContent('Cannot divide by zero.');
+    await userEvent.keyboard('7');
+    expect(screen.getByRole('alert')).toBeEmptyDOMElement();
+    expect(pending()).toBeEmptyDOMElement();
+    expect(entry()).toHaveTextContent(/^7$/);
+  });
+
+  it('keeps the values when the API is unreachable, and retries with equals', async () => {
+    const asked = stubApi(new TypeError('Failed to fetch'), result(5));
+    render(<App />);
+    await userEvent.keyboard('2+3=');
+    expect(screen.getByRole('alert')).toHaveTextContent("Can't reach the calculator.");
+    expect(pending()).toHaveTextContent('2 +');
+    expect(entry()).toHaveTextContent(/^3$/);
+
+    await userEvent.keyboard('=');
+    expect(entry()).toHaveTextContent(/^5$/);
+    expect(screen.getByRole('alert')).toBeEmptyDOMElement();
+    expect(asked[1]).toEqual(asked[0]);
+  });
+
+  it('sends one request and ignores input while it runs', async () => {
+    let answer: (response: Response) => void = () => {};
+    const asked = stubApi(new Promise((resolve) => (answer = resolve)));
+    render(<App />);
+    await userEvent.keyboard('2+3==9{Escape}');
+    expect(screen.getByText('Calculating…')).toBeInTheDocument();
+    expect(entry()).toHaveTextContent(/^3$/);
+
+    answer(result(5));
+    expect(await screen.findByText('Result: 5')).toBeInTheDocument();
+    expect(screen.queryByText('Calculating…')).not.toBeInTheDocument();
+    expect(asked).toHaveLength(1);
+  });
+});

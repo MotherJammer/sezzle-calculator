@@ -1,0 +1,200 @@
+:root {
+  color-scheme: light dark;
+  --page: #e8ece6;
+  --surface: #fafbf7;
+  --text: #16211b;
+  --muted: #55635b;
+  --number: #ffffff;
+  --number-edge: #d5dcd4;
+  --function: #e3e9e1;
+  --operator: #cfe3d6;
+  --operator-text: #10442f;
+  --accent: #17573f;
+  --accent-text: #ffffff;
+  --error: #a3271c;
+  --focus: #b4460a;
+  --shadow: 0 1px 2px rgb(22 33 27 / 8%), 0 24px 60px -24px rgb(22 33 27 / 30%);
+
+  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e1411;
+    --surface: #18201c;
+    --text: #edf2ee;
+    --muted: #a3b1a8;
+    --number: #252f2a;
+    --number-edge: #323e38;
+    --function: #1f2824;
+    --operator: #234536;
+    --operator-text: #c3ecd5;
+    --accent: #8fdab4;
+    --accent-text: #0c2419;
+    --error: #ffaa9e;
+    --focus: #ffb870;
+    --shadow: 0 24px 60px -24px rgb(0 0 0 / 70%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(0.5rem, env(safe-area-inset-top)) 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+}
+
+#root {
+  width: 100%;
+  max-width: 23.5rem;
+}
+
+.calculator {
+  padding: 1.125rem;
+  border-radius: 1.75rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+h1 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.display {
+  container-type: inline-size;
+  padding: 0.75rem 0.25rem 0.5rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pending {
+  min-height: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+  color: var(--muted);
+}
+
+.entry {
+  height: 4rem;
+  /* A digit is about 0.62em wide, so this is the largest size that fits on one line. */
+  font-size: min(3.5rem, calc(100cqi / (var(--length) * 0.64)));
+  font-weight: 500;
+  line-height: 4rem;
+  white-space: nowrap;
+}
+
+.message {
+  display: grid;
+  min-height: 2.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+
+.message [role='alert'] {
+  color: var(--error);
+  font-weight: 500;
+}
+
+.busy {
+  color: var(--muted);
+  /* Quick answers never show it, so the display does not flicker. */
+  animation: appear 0.2s 0.4s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.key {
+  min-height: 3.375rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  font: inherit;
+  font-size: 1.375rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s, filter 0.08s;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.number {
+  background: var(--number);
+  border-color: var(--number-edge);
+}
+
+.function {
+  background: var(--function);
+  font-size: 1.125rem;
+}
+
+.operator {
+  background: var(--operator);
+  color: var(--operator-text);
+  font-size: 1.625rem;
+}
+
+.equals {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 1.75rem;
+}
+
+@media (hover: hover) {
+  .key:hover {
+    filter: brightness(0.96);
+  }
+}
+
+.key:active {
+  filter: brightness(0.9);
+  transform: scale(0.97);
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key {
+    transition: none;
+  }
+
+  .key:active {
+    transform: none;
+  }
+}
