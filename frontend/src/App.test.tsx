@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { App } from './App';
@@ -31,7 +31,15 @@ async function click(...names: string[]) {
 describe('App', () => {
   it('has a key for everything in the design', () => {
     render(<App />);
-    expect(within(screen.getByRole('group', { name: 'Keypad' })).getAllByRole('button')).toHaveLength(22);
+    const buttons = within(screen.getByRole('group', { name: 'Keypad' })).getAllByRole('button');
+    expect(buttons.map((key) => `${key.getAttribute('aria-label')}: ${key.textContent}`)).toEqual([
+      'Square root: √', 'To the power of: xʸ', 'Change sign: ±', 'Percent: %',
+      'Clear: Clear', 'Backspace: ⌫', 'Divide: ÷',
+      '7: 7', '8: 8', '9: 9', 'Multiply: ×',
+      '4: 4', '5: 5', '6: 6', 'Subtract: −',
+      '1: 1', '2: 2', '3: 3', 'Add: +',
+      '0: 0', 'Decimal point: .', 'Equals: =',
+    ]);
   });
 
   it('calculates with clicks, shows the pending operation and announces the result', async () => {
@@ -87,8 +95,36 @@ describe('App', () => {
 
   it('leaves browser shortcuts alone', async () => {
     render(<App />);
-    await userEvent.keyboard('{Meta>}5{/Meta}{Control>}5{/Control}q');
+    await userEvent.keyboard('{Meta>}5{/Meta}{Control>}5{/Control}{Alt>}5{/Alt}q');
     expect(entry()).toHaveTextContent(/^0$/);
+  });
+
+  it('stops the browser from also using a calculator key', () => {
+    render(<App />);
+    const slash = createEvent.keyDown(window, { key: '/' });
+    fireEvent(window, slash);
+    expect(slash.defaultPrevented).toBe(true);
+  });
+
+  it('rounds the result and the pending number on the display', async () => {
+    stubApi(result(0.1 + 0.2));
+    render(<App />);
+    await userEvent.keyboard('.1+.2+');
+    expect(entry()).toHaveTextContent(/^0.3$/);
+    expect(pending()).toHaveTextContent(/^0.3 \+$/);
+  });
+
+  it('does not repeat an old result during a request or beside an error', async () => {
+    let answer: (response: Response) => void = () => {};
+    stubApi(new Promise((resolve) => (answer = resolve)));
+    render(<App />);
+    await userEvent.keyboard('5=');
+    expect(screen.getByRole('status')).toHaveTextContent('Result: 5');
+    await userEvent.keyboard('r');
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    answer(mathError('Nope.'));
+    expect(await screen.findByText('Nope.')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
   it('announces a math error and starts over with the next number', async () => {

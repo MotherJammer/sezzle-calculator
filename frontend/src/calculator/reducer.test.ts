@@ -73,6 +73,11 @@ describe('binary operations', () => {
     expect(state.pending).toEqual({ left: '2', operator: 'multiply' });
   });
 
+  it('tidies the first number', () => {
+    expect(press('5.+')).toMatchObject({ entry: '5', pending: { left: '5' } });
+    expect(press('0±+')).toMatchObject({ entry: '0', pending: { left: '0' } });
+  });
+
   it('keeps the pending operation while the second number is typed', () => {
     expect(press('2+34')).toMatchObject({ entry: '34', pending: { left: '2', operator: 'add' } });
   });
