@@ -1,0 +1,27 @@
+# How AI was used
+
+## Process
+1. The human approved the scope and decisions in `DESIGN.md` before any code was written.
+2. A coordinating Claude drafted the prompts and the human approved them. They are in `PROMPTS.md`.
+3. An implementing agent wrote the code and tests, following `CLAUDE.md`.
+4. A reviewer with fresh context looked for reasons to reject the change, following `.claude/agents/reviewer.md`.
+5. The human tests, approves, merges and pushes.
+
+## Review 1: Go API (`feat/api`), 2026-12-30
+
+How it ran: the `reviewer` agent file was created in the same session, so the tool had not registered it yet.
+A general-purpose agent with fresh context was told to read that file and follow it. The working tree was unchanged afterwards.
+
+Result: no blockers, one "should fix" and six minor findings.
+
+| # | Finding | Severity | Outcome |
+|---|---|---|---|
+| 1 | Results too small for `float64` silently become 0, and the design did not say so | Should fix | Recorded as an assumption in `DESIGN.md`, plus a test |
+| 2 | Four mutations survived the tests: zero-base check in `power`, both parts of the overflow fallback in `percentage`, and the body limit | Minor | Fixed: tests added. The mutations were repeated and all are now caught |
+| 3 | `main.go` has no tests | Minor | Not fixed: it only reads `PORT` and starts the server. The reviewer checked `PORT` and the read timeout by hand |
+| 4 | The `405` status is not in the design | Minor | Recorded as an assumption in `DESIGN.md` |
+| 5 | Unknown paths return a plain-text 404 | Minor | Not fixed: the client uses one path. Revisit when Go also serves the frontend |
+| 6 | JSON field names ignore case, the last duplicate wins, and `"b": null` counts as omitted | Minor | Recorded as an assumption in `DESIGN.md`: Go's defaults, harmless here |
+| 7 | A body of just `null` is answered with `"a" is required` | Minor | Not fixed: it is still a 400 with a usable message |
+
+The fixes were checked by the implementing agent, not by a second review.
