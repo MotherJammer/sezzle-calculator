@@ -44,4 +44,5 @@ it('blackens only the name of a logo with light lettering, and only in the light
   );
   expect(css.match(/brightness\(0\)/g)).toHaveLength(1);
   expect(css).toMatch(/\.logo \.name \{\s+display: none;/);
+  expect(css).toMatch(/\.logo img \{\s+grid-area: 1 \/ 1;/); // both copies in the same place
 });
