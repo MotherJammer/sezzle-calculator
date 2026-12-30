@@ -189,6 +189,7 @@ h1 {
 
 .key {
   min-height: 3.5rem;
+  padding: 0; /* older iOS adds side padding, which would push the last column off screen */
   border: 1.5px solid transparent;
   border-radius: var(--radius-key);
   font: inherit;

@@ -29,15 +29,18 @@ async function click(...names: string[]) {
 }
 
 describe('App', () => {
-  it('has every key in the design, in the agreed order', () => {
+  it('has every key in the design, in the agreed order and group', () => {
     render(<App />);
     const buttons = within(screen.getByRole('group', { name: 'Keypad' })).getAllByRole('button');
-    expect(buttons.map((key) => `${key.getAttribute('aria-label')}: ${key.textContent}`)).toEqual([
-      'Square root: √', 'To the power of: xʸ', 'Percent: %', 'Backspace: DEL', 'Clear: AC',
-      '7: 7', '8: 8', '9: 9', 'Multiply: ×', 'Divide: ÷',
-      '4: 4', '5: 5', '6: 6', 'Add: +', 'Subtract: −',
-      '1: 1', '2: 2', '3: 3', 'Equals: =',
-      '0: 0', 'Decimal point: .', 'Change sign: ±',
+    expect(buttons.map((key) => `${key.getAttribute('aria-label')}: ${key.textContent} (${key.className})`)).toEqual([
+      'Square root: √ (key function)', 'To the power of: xʸ (key function)', 'Percent: % (key function)',
+      'Backspace: DEL (key erase)', 'Clear: AC (key erase)',
+      '7: 7 (key number)', '8: 8 (key number)', '9: 9 (key number)',
+      'Multiply: × (key operator)', 'Divide: ÷ (key operator)',
+      '4: 4 (key number)', '5: 5 (key number)', '6: 6 (key number)',
+      'Add: + (key operator)', 'Subtract: − (key operator)',
+      '1: 1 (key number)', '2: 2 (key number)', '3: 3 (key number)', 'Equals: = (key equals)',
+      '0: 0 (key number)', 'Decimal point: . (key number)', 'Change sign: ± (key function)',
     ]);
   });
 
