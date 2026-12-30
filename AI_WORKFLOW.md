@@ -83,7 +83,20 @@ Result: no blockers, one "should fix" with two routes to it, and two minor findi
 |---|---|---|---|
 | 1a | If the API fails before the next key, no key was waiting, so the next digit hides the message and can give a wrong number (`347` instead of `225`) | Should fix | Fixed after asking the human, because it changed an approved rule: numbers are ignored after any connection failure |
 | 1b | If the retry failed too, numbers were accepted again although keys had been lost | Should fix | Fixed, with a test |
-| 2 | An equals typed just after the failure retries at once, and the lost digits must be typed again | Minor | Recorded in `DESIGN.md` as a known limit |
+| 2 | An equals typed just after the failure retries at once, and the lost digits must be typed again | Minor | First recorded in `DESIGN.md` as a known limit. Review 7 showed it was worse than described, so it is now an open decision |
 | 3 | No test in the repository checks the size of the keys or the iOS padding fix | Minor | Not fixed: those need a real browser, and a browser test tool would be a new dependency. They were checked in Chrome with a script kept outside the repository |
 
 The fix for 1b was checked by the implementing agent, not by a second review.
+
+## Review 7: every connection failure, new message, plus and equals (`feat/ui`), 2026-12-30
+
+How it ran: as in the earlier reviews.
+
+Result: the three requests work as worded, but the reviewer would not approve the branch until finding 1 is resolved.
+
+| # | Finding | Severity | Outcome |
+|---|---|---|---|
+| 1 | An equals typed right after a connection failure retries, and its result hides that other keys were lost (`2+3=+4=` shows `5`, not `9`). `DESIGN.md` wrongly said the display always showed it | Should fix | **Open.** The text in `DESIGN.md` is corrected. The fix changes an approved rule, so the human decides |
+| 2 | After a math error with no key waiting, the next number hides the message (`5/0+45=` ends in `45`) | Should fix | **Open**, for the same reason. One proposal in `DESIGN.md` covers both |
+| 3 | Blocked keys other than numbers do not make the message flash | Minor | Not fixed yet: it depends on the decision above |
+| 4 | The tests did not notice if the message flashed from the start, or if the animation was removed | Minor | First part fixed. The second needs a real browser and was checked in Chrome |

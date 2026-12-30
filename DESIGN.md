@@ -79,6 +79,14 @@ Pending human approval:
 - Bodies over 1024 bytes get `400`. Methods other than POST get `405`, with the same JSON error format.
 - JSON follows Go's defaults: field names ignore case, the last duplicate wins, and `"b": null` counts as omitted. Unknown fields are rejected.
 
+## Open decision
+Two ways to get a wrong number with no message remain, both only when typing fast:
+
+- **An equals typed right after a connection failure retries at once.** The keys lost before it are not mentioned: `2 + 3 = + 4 =` can end in `5` instead of `9`.
+- **A math error with no key waiting is hidden by the next number.** `5 / 0 + 45 =` can end in `45`. This needs no connection failure.
+
+Proposed change, waiting for the human: every error stays until clear. Equals retries a connection failure only if no key was lost or ignored after it.
+
 ## Assumptions made while building the interface
 > Added by the implementing agent. Pending human approval.
 
@@ -88,7 +96,6 @@ Pending human approval:
 - When a math error drops waiting keys, the message adds "Press AC to continue."
 - After a math error, the next number starts a new calculation. Other keys do nothing until then, except clear.
 - If the API is unreachable, equals repeats the exact request that failed. The message hides while the retry runs. Clear is the only other key that works. Pressing a number makes the message flash softly and be announced again.
-- Known limit: if the failure arrives just before a quickly typed equals, that equals retries at once. The digits lost before it must be typed again; the pending operation on the display shows it.
 - A request is given up after 8 seconds and treated as an unreachable API.
 - Up to 12 digits can be typed. Results of `1e12` or more, or below `0.000001`, use an exponent.
 - Equals does nothing while the second number is missing. Backspace edits typed numbers only, not results.
