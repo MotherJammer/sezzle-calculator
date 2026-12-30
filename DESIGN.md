@@ -35,7 +35,7 @@
 - Operations run in the order entered: `2 + 3 x 4 =` gives `20`. The display always shows the pending operation, so the order is visible.
 - Pressing a second operator before a number replaces the first one.
 - All arithmetic happens in the API. Only one request runs at a time, so results cannot arrive out of order. Keys pressed meanwhile are kept and applied in order when the answer arrives. If the request fails, they are dropped. (Changed with the human's approval on 2026-12-30. Before, those keys were ignored, and fast typing with a slow API could give a wrong number.)
-- After an error, the message stays visible until the next number or clear. If the failure dropped waiting keys, numbers are ignored too, until equals (to retry an unreachable API) or clear. (Approved by the human on 2026-12-30, so that the message cannot be missed while typing fast.) If the API is unreachable, the entered values are kept so the user can retry.
+- After an error, the message stays visible until the next number or clear. If the failure dropped waiting keys, numbers are ignored too, until a retry with equals works or clear is pressed. (Approved by the human on 2026-12-30, so that the message cannot be missed while typing fast.) If the API is unreachable, the entered values are kept so the user can retry.
 
 ## Keypad layout
 Requested by the human on 2026-12-30: erase keys in the top right corner and easy to tell apart, following a calculator standard if there is one, with Casio as the reference.
@@ -78,6 +78,10 @@ Pending human approval:
 - Bodies over 1024 bytes get `400`. Methods other than POST get `405`, with the same JSON error format.
 - JSON follows Go's defaults: field names ignore case, the last duplicate wins, and `"b": null` counts as omitted. Unknown fields are rejected.
 
+## Open decision
+The rule above only helps when keys were already waiting. If the API fails faster than the next key, nothing was waiting, so the next digit clears the message and joins the old number: `2 + 3 x 45 =` can still end in `347`.
+Proposed change, waiting for the human: after any unreachable-API failure, ignore numbers until a retry with equals works or clear is pressed. It would replace "A number continues the entry" below.
+
 ## Assumptions made while building the interface
 > Added by the implementing agent. Pending human approval.
 
@@ -86,7 +90,8 @@ Pending human approval:
 - Waiting keys are not shown until they are applied. After 0.4 seconds, the display says "Calculating…".
 - When a math error drops waiting keys, the message adds "Press AC to continue."
 - After a math error, the next number starts a new calculation. Other keys do nothing until then, except clear.
-- If the API is unreachable, equals repeats the exact request that failed. The message hides while the retry runs. A number continues the entry. Other keys do nothing until then, except clear.
+- If the API is unreachable, equals repeats the exact request that failed. The message hides while the retry runs. A number continues the entry, unless waiting keys were dropped. Other keys do nothing until then, except clear.
+- Known limit: if the failure arrives just before a quickly typed equals, that equals retries at once. The digits lost before it must be typed again; the pending operation on the display shows it.
 - A request is given up after 8 seconds and treated as an unreachable API.
 - Up to 12 digits can be typed. Results of `1e12` or more, or below `0.000001`, use an exponent.
 - Equals does nothing while the second number is missing. Backspace edits typed numbers only, not results.
