@@ -18,9 +18,9 @@ Result: no blockers, one "should fix" and six minor findings.
 |---|---|---|---|
 | 1 | Results too small for `float64` silently become 0, and the design did not say so | Should fix | Recorded as an assumption in `DESIGN.md`, plus a test |
 | 2 | Four mutations survived the tests: zero-base check in `power`, both parts of the overflow fallback in `percentage`, and the body limit | Minor | Fixed: tests added. The mutations were repeated and all are now caught |
-| 3 | `main.go` has no tests | Minor | Not fixed: it only reads `PORT` and starts the server. The reviewer checked `PORT` and the read timeout by hand |
+| 3 | `main.go` has no tests | Minor | Not fixed then: it only read `PORT` and started the server. Its routing has tests since `feat/delivery` |
 | 4 | The `405` status is not in the design | Minor | Recorded as an assumption in `DESIGN.md` |
-| 5 | Unknown paths return a plain-text 404 | Minor | Not fixed: the client uses one path. Revisit when Go also serves the frontend |
+| 5 | Unknown paths return a plain-text 404 | Minor | Fixed in `feat/delivery`: they answer in JSON |
 | 6 | JSON field names ignore case, the last duplicate wins, and `"b": null` counts as omitted | Minor | Recorded as an assumption in `DESIGN.md`: Go's defaults, harmless here |
 | 7 | A body of just `null` is answered with `"a" is required` | Minor | Not fixed: it is still a 400 with a usable message |
 
@@ -147,3 +147,22 @@ Before the review, the implementing agent's own browser script found that the ne
 **Follow-up:** the same reviewer checked the fixes and the black logo for the light theme. It found no blockers and two small gaps: no test protected the black filter, without which the logo is nearly invisible there, and this file did not mention the follow-up. Both are fixed, and those last fixes were checked by the implementing agent only.
 
 **Second follow-up:** the human then asked for the logo in colour on the light theme too. The same reviewer checked it: no blockers and two minor findings, both fixed. It decoded the PNG itself and confirmed that the cut between the symbol and the name touches neither.
+
+## Review 11: Docker, CI, coverage and README (`feat/delivery`), 2026-12-30
+
+How it ran: a new agent with fresh context followed `reviewer.md`. It checked the README's API examples and figures, compared the pinned actions with their tags, and searched every commit for personal data. It could not build the image or run the workflow: the computer has no Docker, and nothing had been pushed.
+
+Result: no blockers, one "should fix" and seven minor findings. Of its 14 mutations, 10 were caught; the other four are in `main()`.
+
+| # | Finding | Severity | Outcome |
+|---|---|---|---|
+| 1 | The README overstated how many random sequences have connection failures | Should fix | Fixed |
+| 2 | The first request to the new container in CI could fail at random | Minor | Fixed: it retries after any error |
+| 3 | `/api`, without a final slash, redirected instead of answering in JSON | Minor | Fixed, with a test |
+| 4 | `/assets/` lists the built files | Minor | Not fixed: they are all public already |
+| 5 | `COVERAGE.md` said that `main()` only starts the program | Minor | Fixed |
+| 6 | Two outcomes of review 1 were out of date | Minor | Fixed |
+| 7 | A failed coverage summary would not have failed its CI step | Minor | Fixed |
+| 8 | `PROMPTS.md` has the human's name, and says that the computer was borrowed | Minor | Left for the human to decide before publishing |
+
+The fixes were checked by the implementing agent, not by a second review.

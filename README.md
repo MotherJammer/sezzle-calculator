@@ -80,14 +80,14 @@ npm run lint
 npm run typecheck
 ```
 
-Coverage is 83.3% of statements in the backend (100% of the arithmetic) and 96.8% in the frontend. [COVERAGE.md](COVERAGE.md) has the details and the commands for HTML reports. [CI](.github/workflows/ci.yml) runs all of this and also builds and tries the Docker image.
+Coverage is 83.7% of statements in the backend (100% of the arithmetic) and 96.8% in the frontend. [COVERAGE.md](COVERAGE.md) has the details and the commands for HTML reports. [CI](.github/workflows/ci.yml) runs all of this and also builds and tries the Docker image.
 
 ## Design decisions
 [DESIGN.md](DESIGN.md) has all of them, with every assumption. The main ones:
 
 - **All arithmetic is in Go.** The interface never calculates, so there is one source of truth. Arithmetic (`backend/calc`) is separate from HTTP (`backend/api`).
 - **One endpoint.** The operations share validation, errors and response format.
-- **The keypad is one pure function**, `state + key -> state`, in [`reducer.ts`](frontend/src/calculator/reducer.ts). One test plays 40,000 random key sequences, half of them with connection failures, and checks that none ends in a wrong number without a message.
+- **The keypad is one pure function**, `state + key -> state`, in [`reducer.ts`](frontend/src/calculator/reducer.ts). One test plays 40,000 random key sequences, thousands of them with connection failures, and checks that none ends in a wrong number without a message.
 - **Fast typing is safe.** Keys pressed while the API answers wait their turn. An error stays until AC, so it cannot be missed.
 - **Operations run in the order entered:** `2 + 3 × 4 =` is `20`, as on a simple calculator. `200 + 10 %` adds 10 percent of 200.
 - **Few dependencies.** The Go code uses only the standard library, and React is the only library in the interface.
