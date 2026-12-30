@@ -51,3 +51,15 @@ Pending human approval:
 - `0` to a negative power is a division by zero.
 - Bodies over 1024 bytes get `400`. Methods other than POST get `405`, with the same JSON error format.
 - JSON follows Go's defaults: field names ignore case, the last duplicate wins, and `"b": null` counts as omitted. Unknown fields are rejected.
+
+## Assumptions made while building the interface
+> Added by the implementing agent. Pending human approval.
+
+- `%` takes a percentage of the first number only after `+` or `-`. After `x`, `/` or `x^y`, `10 %` is `0.1`.
+- After a math error, the next number starts a new calculation. Other keys do nothing until then, except clear.
+- If the API is unreachable, equals repeats the exact request that failed. The message hides while the retry runs. A number continues the entry.
+- A request is given up after 8 seconds and treated as an unreachable API.
+- Up to 12 digits can be typed. Results of `1e12` or more, or below `0.000001`, use an exponent.
+- Equals does nothing while the second number is missing. Backspace edits typed numbers only, not results.
+- `sqrt` and `%` pressed right after an operator use the number on the display. Sign change there starts a negative second number.
+- Keyboard: `r` square root, `^` or `p` power, `n` sign change, Escape clear, Enter equals. Enter on a key reached with Tab presses that key.

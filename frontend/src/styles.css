@@ -198,3 +198,23 @@ h1 {
     transform: none;
   }
 }
+
+/* Short phones: tighter spacing, so the whole keypad fits without scrolling. */
+@media (max-height: 620px) {
+  .calculator {
+    padding: 0.875rem;
+  }
+
+  .display {
+    padding-block: 0.25rem;
+  }
+
+  .entry {
+    height: 3.5rem;
+    line-height: 3.5rem;
+  }
+
+  .key {
+    min-height: 3rem;
+  }
+}
