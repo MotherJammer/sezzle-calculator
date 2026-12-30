@@ -204,6 +204,12 @@ describe('when a failure drops held keys', () => {
     expect(calculation(multiplied)).toEqual({ operation: 'multiply', a: 5, b: 45 });
   });
 
+  it('still ignores numbers if the retry fails too', () => {
+    const failedAgain = fail(press('=', unreachable), true);
+    expect(press('45', failedAgain)).toBe(failedAgain);
+    expect(calculation(press('=', failedAgain))).toEqual({ operation: 'add', a: 2, b: 3 });
+  });
+
   it('says how to continue after a math error, which cannot be retried', () => {
     expect(mathError.error?.message).toBe('Oops Press AC to continue.');
     expect(press('5.=', mathError)).toBe(mathError);

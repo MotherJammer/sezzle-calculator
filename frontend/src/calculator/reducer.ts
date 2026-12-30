@@ -33,8 +33,8 @@ export interface State {
    */
   mode: 'typing' | 'operator' | 'result';
   pending: { left: string; operator: Operator } | null;
-  /** The calculation in progress and the key that asked for it. */
-  request: { calculation: Calculation; key: RequestKey } | null;
+  /** The calculation in progress and the key that asked for it. `keysLost` is kept from a failed try. */
+  request: { calculation: Calculation; key: RequestKey; keysLost: boolean } | null;
   /** Keys pressed while a request runs, applied in order when the answer arrives. */
   held: Key[];
   /**
@@ -74,7 +74,7 @@ export function reducer(state: State, action: Action): State {
       );
     case 'failed': {
       if (!state.request) return state;
-      const keysLost = state.held.length > 0;
+      const keysLost = state.held.length > 0 || state.request.keysLost;
       // The held keys counted on a result that never came, so they are dropped.
       // The entered values stay, so the same key can be tried again.
       return {
@@ -134,7 +134,10 @@ function press(state: State, key: Key): State {
  */
 function pressAfterError(state: State, error: NonNullable<State['error']>, key: Key): State {
   const { retryKey, keysLost } = error;
-  if (key === 'equals' && retryKey) return press({ ...state, error: null }, retryKey);
+  if (key === 'equals' && retryKey) {
+    const retried = press({ ...state, error: null }, retryKey);
+    return { ...retried, request: retried.request && { ...retried.request, keysLost } };
+  }
   if (keysLost || (key !== 'point' && !isDigit(key))) return state;
   // An unreachable API keeps the entered values. A math error starts over.
   return press(retryKey ? { ...state, error: null } : initialState, key);
@@ -202,7 +205,7 @@ function pendingCalculation(pending: NonNullable<State['pending']>, right: strin
 }
 
 function ask(state: State, key: RequestKey, calculation: Calculation): State {
-  return { ...state, request: { calculation, key } };
+  return { ...state, request: { calculation, key, keysLost: false } };
 }
 
 function applyResult(state: State, key: RequestKey, entry: string): State {
