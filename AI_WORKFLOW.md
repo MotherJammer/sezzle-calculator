@@ -59,7 +59,7 @@ Result: no blockers, one "should fix" and one minor finding. The reviewer replay
 
 | # | Finding | Severity | Outcome |
 |---|---|---|---|
-| 1 | If a request fails in the middle of fast typing, the digits typed after the failure hide the message and can give a wrong number | Should fix | **Open.** Fixing it changes the approved rule "until the next number or clear", so the human decides. The proposal is in `DESIGN.md` |
+| 1 | If a request fails in the middle of fast typing, the digits typed after the failure hide the message and can give a wrong number | Should fix | Fixed after asking the human, because it changed an approved rule: after dropping keys, numbers are ignored until equals or clear |
 | 2 | Waiting keys are not visible, so a user may press one twice | Minor | Recorded as an assumption in `DESIGN.md` |
 
 ## Review 5: keypad layout (`feat/ui`), 2026-12-30

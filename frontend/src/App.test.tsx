@@ -193,7 +193,7 @@ describe('App', () => {
     });
 
     it.each<[string, Response, string]>([
-      ['a math error', mathError('Cannot divide by zero.'), 'Cannot divide by zero.'],
+      ['a math error', mathError('Cannot divide by zero.'), 'Cannot divide by zero. Press AC to continue.'],
       ['an unreachable API', new Response('', { status: 502 }), "Can't reach the calculator. Press = to try again."],
     ])('drops the waiting keys after %s', async (_, answer, message) => {
       const first = delayed();
@@ -204,7 +204,15 @@ describe('App', () => {
       expect(await screen.findByText(message)).toBeInTheDocument();
       expect(entry()).toHaveTextContent(/^0$/);
       expect(pending()).toHaveTextContent('5 ÷');
+
+      await userEvent.keyboard('45');
+      expect(screen.getByRole('alert')).toHaveTextContent(message);
+      expect(entry()).toHaveTextContent(/^0$/);
       expect(asked).toHaveLength(1);
+
+      await click('Clear');
+      expect(screen.getByRole('alert')).toBeEmptyDOMElement();
+      expect(pending()).toBeEmptyDOMElement();
     });
 
     it('ignores the answer to a cancelled calculation, even if another one is running', async () => {

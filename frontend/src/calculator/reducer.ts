@@ -37,8 +37,11 @@ export interface State {
   request: { calculation: Calculation; key: RequestKey } | null;
   /** Keys pressed while a request runs, applied in order when the answer arrives. */
   held: Key[];
-  /** `retryKey` is set only when the same request could work later. */
-  error: { message: string; retryKey: RequestKey | null } | null;
+  /**
+   * `retryKey` is set only when the same request could work later.
+   * `keysLost` means that held keys were dropped, so the user must react before typing on.
+   */
+  error: { message: string; retryKey: RequestKey | null; keysLost: boolean } | null;
 }
 
 export type Action =
@@ -69,8 +72,9 @@ export function reducer(state: State, action: Action): State {
         pressOrHold,
         applyResult({ ...state, held: [] }, state.request.key, String(action.result)),
       );
-    case 'failed':
+    case 'failed': {
       if (!state.request) return state;
+      const keysLost = state.held.length > 0;
       // The held keys counted on a result that never came, so they are dropped.
       // The entered values stay, so the same key can be tried again.
       return {
@@ -78,10 +82,15 @@ export function reducer(state: State, action: Action): State {
         request: null,
         held: [],
         error: {
-          message: action.message,
+          message:
+            keysLost && !action.retryable
+              ? `${action.message} Press AC to continue.`
+              : action.message,
           retryKey: action.retryable ? state.request.key : null,
+          keysLost,
         },
       };
+    }
   }
 }
 
@@ -93,7 +102,7 @@ function pressOrHold(state: State, key: Key): State {
 
 function press(state: State, key: Key): State {
   if (key === 'clear') return initialState;
-  if (state.error) return pressAfterError(state, state.error.retryKey, key);
+  if (state.error) return pressAfterError(state, state.error, key);
 
   switch (key) {
     case 'point':
@@ -119,10 +128,14 @@ function press(state: State, key: Key): State {
   }
 }
 
-/** The message stays until the next number or clear. Equals repeats a request that can be retried. */
-function pressAfterError(state: State, retryKey: RequestKey | null, key: Key): State {
+/**
+ * The message stays until the next number or clear. Equals repeats a request that can be retried.
+ * If keys were lost, numbers are ignored too: they belong to a calculation that is now incomplete.
+ */
+function pressAfterError(state: State, error: NonNullable<State['error']>, key: Key): State {
+  const { retryKey, keysLost } = error;
   if (key === 'equals' && retryKey) return press({ ...state, error: null }, retryKey);
-  if (key !== 'point' && !isDigit(key)) return state;
+  if (keysLost || (key !== 'point' && !isDigit(key))) return state;
   // An unreachable API keeps the entered values. A math error starts over.
   return press(retryKey ? { ...state, error: null } : initialState, key);
 }
