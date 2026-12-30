@@ -61,6 +61,18 @@ describe('App', () => {
     ]);
   });
 
+  it('highlights the pending operation until it is done', async () => {
+    stubApi(result(5));
+    render(<App />);
+    await userEvent.keyboard('2+');
+    expect(button('Add')).toHaveClass('active');
+    await userEvent.keyboard('*3');
+    expect(button('Add')).not.toHaveClass('active');
+    expect(button('Multiply')).toHaveClass('active');
+    await userEvent.keyboard('=');
+    expect(button('Multiply')).not.toHaveClass('active');
+  });
+
   it('works with the physical keyboard', async () => {
     const asked = stubApi(result(20), result(220));
     render(<App />);

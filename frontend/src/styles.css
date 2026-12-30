@@ -1,47 +1,74 @@
+/* Every colour, radius, shadow and font is set here. Dark is the main design. */
 :root {
-  color-scheme: light dark;
-  --page: #e8ece6;
-  --surface: #fafbf7;
-  --text: #16211b;
-  --muted: #55635b;
-  --number: #ffffff;
-  --number-edge: #d5dcd4;
-  --function: #e3e9e1;
-  --operator: #cfe3d6;
-  --operator-text: #10442f;
-  --accent: #17573f;
-  --accent-text: #ffffff;
-  --error: #a3271c;
-  --focus: #b4460a;
-  --shadow: 0 1px 2px rgb(22 33 27 / 8%), 0 24px 60px -24px rgb(22 33 27 / 30%);
+  color-scheme: dark light;
 
-  font-family: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
-  background: var(--page);
-  color: var(--text);
+  --font: 'Avenir Next', Avenir, 'Century Gothic', 'Segoe UI', system-ui, sans-serif;
+  --radius-card: 2rem;
+  --radius-key: 999px;
+
+  --page: #1f1631;
+  --glow-near: #693e9a;
+  --glow-far: #442a6b;
+  --grid-line: rgb(240 231 252 / 4%);
+
+  --card: rgb(56 50 76 / 62%);
+  --card-edge: linear-gradient(150deg, #e3a6d3, rgb(133 83 172 / 45%) 45%, #8fa8ee);
+  --card-shadow: 0 32px 80px -24px rgb(10 5 20 / 75%);
+
+  --text: #f0e7fc;
+  --muted: #cdc5dc;
+  --error: #ffb9c6;
+
+  --number: rgb(240 231 252 / 9%);
+  --number-edge: rgb(240 231 252 / 14%);
+  --function: transparent;
+  --function-edge: rgb(240 231 252 / 26%);
+  --operator: #352854;
+  --operator-text: #b2f2da;
+  --active-edge: #b2f2da;
+  --equals: #b2f2da;
+  --equals-edge: #b2f2da;
+  --equals-text: #1f1631;
+  --focus: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Mint has too little contrast on a light page, so text and borders use purple instead. */
+@media (prefers-color-scheme: light) {
   :root {
-    --page: #0e1411;
-    --surface: #18201c;
-    --text: #edf2ee;
-    --muted: #a3b1a8;
-    --number: #252f2a;
-    --number-edge: #323e38;
-    --function: #1f2824;
-    --operator: #234536;
-    --operator-text: #c3ecd5;
-    --accent: #8fdab4;
-    --accent-text: #0c2419;
-    --error: #ffaa9e;
-    --focus: #ffb870;
-    --shadow: 0 24px 60px -24px rgb(0 0 0 / 70%);
+    --page: #f3eefb;
+    --glow-near: #d9c5f3;
+    --glow-far: #e8dcf8;
+    --grid-line: rgb(56 39 87 / 4%);
+
+    --card: rgb(255 255 255 / 72%);
+    --card-edge: linear-gradient(150deg, #e9b3da, rgb(133 83 172 / 30%) 45%, #a3b6ef);
+    --card-shadow: 0 32px 80px -32px rgb(56 39 87 / 45%);
+
+    --text: #1f1631;
+    --muted: #5a4a79;
+    --error: #a3173a;
+
+    --number: #ffffff;
+    --number-edge: #d8cbea;
+    --function: transparent;
+    --function-edge: #b9a6d4;
+    --operator: #e6daf6;
+    --operator-text: #382757;
+    --active-edge: #5c2d9f;
+    --equals-edge: #382757;
+    --focus: #5c2d9f;
   }
 }
 
 * {
   box-sizing: border-box;
   margin: 0;
+}
+
+html {
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font);
 }
 
 body {
@@ -51,21 +78,48 @@ body {
   padding: max(0.5rem, env(safe-area-inset-top)) 0.5rem max(0.5rem, env(safe-area-inset-bottom));
 }
 
+/* A soft glow behind the card, under a very faint grid. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    radial-gradient(circle at 50% 38%, var(--glow-near), var(--glow-far) 14rem, transparent 34rem);
+}
+
 #root {
   width: 100%;
   max-width: 23.5rem;
 }
 
 .calculator {
-  padding: 1.125rem;
-  border-radius: 1.75rem;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  position: relative;
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+
+/* A gradient border: the gradient fills the box and the mask keeps only its 1px edge. */
+.calculator::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--card-edge);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
 }
 
 h1 {
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 500;
   color: var(--muted);
 }
 
@@ -87,7 +141,7 @@ h1 {
   height: 4rem;
   /* A digit is about 0.62em wide, so this is the largest size that fits on one line. */
   font-size: min(3.5rem, calc(100cqi / (var(--length) * 0.64)));
-  font-weight: 500;
+  font-weight: 400;
   line-height: 4rem;
   white-space: nowrap;
 }
@@ -124,8 +178,8 @@ h1 {
 
 .key {
   min-height: 3.375rem;
-  border: 1px solid transparent;
-  border-radius: 1rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-key);
   font: inherit;
   font-size: 1.375rem;
   font-weight: 500;
@@ -149,6 +203,7 @@ h1 {
 
 .function {
   background: var(--function);
+  border-color: var(--function-edge);
   font-size: 1.125rem;
 }
 
@@ -159,14 +214,19 @@ h1 {
 }
 
 .equals {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--equals);
+  border-color: var(--equals-edge);
+  color: var(--equals-text);
   font-size: 1.75rem;
+}
+
+.key.active {
+  border-color: var(--active-edge);
 }
 
 @media (hover: hover) {
   .key:hover {
-    filter: brightness(0.96);
+    filter: brightness(1.08);
   }
 }
 

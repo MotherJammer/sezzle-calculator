@@ -25,6 +25,7 @@
 | Go | Standard library only | `net/http` covers one endpoint. |
 | Frontend | Vite, React, strict TypeScript, Vitest, Testing Library | Small and standard. No state library is needed. |
 | UI | Calculator keypad with a display showing the pending operation, plus physical keyboard support | Behaves like a finished product people already know how to use. |
+| Visual style | In line with Sezzle's: dark purple, soft glow, glass card, pill keys, mint accent | The human asked for it, to show attention to detail. See "Visual style" below. |
 | UI state | One pure reducer (`state + key -> state`), separate from components and API calls | Every key sequence can be tested without a browser or a server. |
 | Docker | One image: Go serves the API and the built frontend | One command to run, and no CORS in production. |
 
@@ -34,6 +35,14 @@
 - Pressing a second operator before a number replaces the first one.
 - All arithmetic happens in the API. While a request is running, input is ignored so results cannot arrive out of order.
 - After an error, the message stays visible until the next number or clear. If the API is unreachable, the entered values are kept so the user can retry.
+
+## Visual style
+Requested by the human on 2026-12-30: a style similar to Sezzle's. It is inspiration only: no Sezzle logo, name, images or fonts, and no added packages.
+
+- **Confirmed:** `#382757` is the theme colour Sezzle's site declares, as reported by the coordinating Claude.
+- **Approximate:** the rest of the dark palette was sampled from four JPEG screenshots of Sezzle's mobile site, sent by the human. The implementing agent received the values and a description, not the images.
+- **Our own choices:** the light theme (purple replaces mint for text and borders, which would not be readable), the error colours, a lighter secondary text for contrast, and how the style maps to the keys. Equals is the only key filled with mint, and the pending operation has a thin border.
+- Colours, radii, shadows and fonts are CSS variables at the top of `frontend/src/styles.css`.
 
 ## Out of scope
 Expression parsing, history, accounts and persistence.

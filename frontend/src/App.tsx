@@ -43,7 +43,7 @@ export function App() {
     <main className="calculator">
       <h1>Calculator</h1>
       <Display state={state} />
-      <Keypad onPress={(key) => dispatch({ type: 'pressed', key })} />
+      <Keypad active={state.pending?.operator} onPress={(key) => dispatch({ type: 'pressed', key })} />
     </main>
   );
 }
