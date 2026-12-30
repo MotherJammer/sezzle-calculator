@@ -15,8 +15,8 @@ export const keys: KeyInfo[] = [
   { key: 'sqrt', label: '√', name: 'Square root', shortcuts: ['r'], kind: 'function' },
   { key: 'power', label: 'xʸ', name: 'To the power of', shortcuts: ['^', 'p'], kind: 'function' },
   { key: 'percentage', label: '%', name: 'Percent', shortcuts: ['%'], kind: 'function' },
-  { key: 'backspace', label: 'DEL', name: 'Backspace', shortcuts: ['Backspace'], kind: 'erase' },
-  { key: 'clear', label: 'AC', name: 'Clear', shortcuts: ['Escape', 'Delete'], kind: 'erase' },
+  { key: 'backspace', label: 'DEL', name: 'Backspace', shortcuts: ['Backspace', 'Delete'], kind: 'erase' },
+  { key: 'clear', label: 'AC', name: 'Clear', shortcuts: ['Escape'], kind: 'erase' },
 
   { key: '7', label: '7', name: '7', shortcuts: ['7'], kind: 'number' },
   { key: '8', label: '8', name: '8', shortcuts: ['8'], kind: 'number' },

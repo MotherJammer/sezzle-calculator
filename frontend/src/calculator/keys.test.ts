@@ -8,7 +8,7 @@ describe('keyFromKeyboard', () => {
     ['.', 'point'], [',', 'point'],
     ['+', 'add'], ['-', 'subtract'], ['*', 'multiply'], ['x', 'multiply'], ['/', 'divide'],
     ['^', 'power'], ['p', 'power'], ['r', 'sqrt'], ['R', 'sqrt'], ['n', 'negate'], ['%', 'percentage'],
-    ['Backspace', 'backspace'], ['Escape', 'clear'], ['Delete', 'clear'],
+    ['Backspace', 'backspace'], ['Escape', 'clear'], ['Delete', 'backspace'],
     ['=', 'equals'], ['Enter', 'equals'],
     ['q', undefined], ['Shift', undefined],
   ])('%s presses %s', (eventKey, key) => {

@@ -93,4 +93,4 @@ Proposed change, waiting for the human: when waiting keys were dropped, ignore d
 - Up to 12 digits can be typed. Results of `1e12` or more, or below `0.000001`, use an exponent.
 - Equals does nothing while the second number is missing. Backspace edits typed numbers only, not results.
 - `sqrt` and `%` pressed right after an operator use the number on the display. Sign change there starts a negative second number.
-- Keyboard: `r` square root, `^` or `p` power, `n` sign change, Escape clear, Enter equals. Enter on a key reached with Tab presses that key.
+- Keyboard: `r` square root, `^` or `p` power, `n` sign change, Escape clear, Enter equals. Backspace and Delete both erase one digit, like the DEL key (requested by the human on 2026-12-30). Enter on a key reached with Tab presses that key.
