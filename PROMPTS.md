@@ -189,3 +189,33 @@ Propuesta para la calculadora (nuestra, ajustable):
 
 Sigue sin logotipo, nombre como marca ni imágenes de Sezzle. En DESIGN.md anota que la paleta sale de capturas de su sitio móvil. Registra este mensaje en PROMPTS.md.
 ````
+
+## 11. Keys pressed during a calculation
+
+Sent the same way as messages 9 and 10. The coordinating Claude had asked the human:
+
+````text
+El error: si la API tarda 100 ms o más y escribes rápido 2 + 3 × 45 =, muestra 25 en vez de 225. Pasa porque el diseño que aprobaste ignora las teclas durante un cálculo. Sugiero guardarlas y aplicarlas en orden cuando llegue la respuesta.
+
+¿Lo cambiamos así?
+````
+
+Words of the human:
+
+````text
+Sí, cámbialo así
+````
+
+Note from the coordinating Claude:
+
+````text
+Miguel aprobó cambiar la regla de las teclas pulsadas durante un cálculo (rama feat/ui). Reemplaza la línea de DESIGN.md que dice que se ignoran.
+
+- Mientras se espera a la API, guarda las teclas y aplícalas en orden cuando llegue la respuesta. Vale para el teclado en pantalla y el físico.
+- Si la respuesta es un error, descarta las teclas guardadas. Es lo que recomendaste.
+- "2 + 3 x 45 =" escrito rápido debe dar 225 también con una API lenta. Agrega ese caso como test, con la respuesta demorada, y los de error y fallo de conexión con teclas guardadas.
+- Mantén esa lógica en el reductor puro.
+- Miguel no ha definido qué hace la tecla de borrar todo durante la espera. Elige lo más seguro para el usuario y anótalo en DESIGN.md como supuesto por aprobar.
+
+Sigue con el estilo de Sezzle ya enviado, en commits separados de este cambio. Al terminar ambos: checks, revisor, capturas nuevas de teléfono y escritorio en claro y oscuro, y detente. Sin merge ni push. En el resumen final, lista los supuestos de DESIGN.md que siguen por aprobar, una línea cada uno. Registra este mensaje en PROMPTS.md.
+````
