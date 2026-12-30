@@ -28,7 +28,7 @@
 | Keypad layout | Five columns of equal keys, after a physical calculator, with DEL and AC in the top right corner | The human asked for it: a layout people already know, with erasing kept apart. See "Keypad layout" below. |
 | Visual style | In line with Sezzle's: dark purple, soft glow, glass card, pill keys, and the logo's colours on the four basic operations | The human asked for it, to show attention to detail. See "Visual style" below. |
 | UI state | One pure reducer (`state + key -> state`), separate from components and API calls | Every key sequence can be tested without a browser or a server. |
-| Docker | One image: Go serves the API and the built frontend | One command to run, and no CORS in production. |
+| Docker | One image: Go serves the API and the built frontend, when `STATIC_DIR` says where it is | One command to run, and no CORS in production. The image has only the program and the files, and runs without root. |
 
 ## Keypad behaviour
 - Keys: digits, decimal point, sign change, `+ - x / x^y sqrt %`, backspace, clear, equals.
@@ -82,7 +82,7 @@ All approved by the human on 2026-12-30:
 - Operation names are `add`, `subtract`, `multiply`, `divide`, `power`, `sqrt` and `percentage`.
 - The API returns the full `float64`. Rounding to 12 significant digits is done by the client.
 - `0` to a negative power is a division by zero.
-- Bodies over 1024 bytes get `400`. Methods other than POST get `405`, with the same JSON error format.
+- Bodies over 1024 bytes get `400`. Methods other than POST get `405` and unknown paths `404`, with the same JSON error format.
 - JSON follows Go's defaults: field names ignore case, the last duplicate wins, and `"b": null` counts as omitted. Unknown fields are rejected.
 
 ## Assumptions made while building the interface

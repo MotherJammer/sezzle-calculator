@@ -38,10 +38,13 @@ type errorResponse struct {
 func NewHandler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /api/v1/calculate", calculate)
-	// Without this, other methods would get Go's plain-text 405 instead of JSON.
+	// Without these two, Go would answer in plain text instead of JSON.
 	mux.HandleFunc("/api/v1/calculate", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Allow", http.MethodPost)
 		writeError(w, http.StatusMethodNotAllowed, "method_not_allowed", "Use POST.")
+	})
+	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
+		writeError(w, http.StatusNotFound, "not_found", "There is nothing at this address. Use /api/v1/calculate.")
 	})
 	return mux
 }

@@ -1,0 +1,8 @@
+# Only the two source folders are needed.
+*
+!backend
+!frontend
+**/node_modules
+**/dist
+**/coverage
+**/coverage.out

@@ -94,6 +94,12 @@ func TestCalculateRejectsOtherMethods(t *testing.T) {
 	}
 }
 
+func TestUnknownPath(t *testing.T) {
+	rec := httptest.NewRecorder()
+	NewHandler().ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/api/v1/unknown", nil))
+	assertError(t, rec, http.StatusNotFound, "not_found")
+}
+
 func assertError(t *testing.T, rec *httptest.ResponseRecorder, status int, code string) {
 	t.Helper()
 	if rec.Code != status {
