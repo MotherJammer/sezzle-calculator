@@ -83,7 +83,7 @@ Result: no blockers, one "should fix" with two routes to it, and two minor findi
 |---|---|---|---|
 | 1a | If the API fails before the next key, no key was waiting, so the next digit hides the message and can give a wrong number (`347` instead of `225`) | Should fix | Fixed after asking the human, because it changed an approved rule: numbers are ignored after any connection failure |
 | 1b | If the retry failed too, numbers were accepted again although keys had been lost | Should fix | Fixed, with a test |
-| 2 | An equals typed just after the failure retries at once, and the lost digits must be typed again | Minor | First recorded in `DESIGN.md` as a known limit. Review 7 showed it was worse than described, so it is now an open decision |
+| 2 | An equals typed just after the failure retries at once, and the lost digits must be typed again | Minor | First recorded in `DESIGN.md` as a known limit. Review 7 showed it was worse than described, so the rule was changed |
 | 3 | No test in the repository checks the size of the keys or the iOS padding fix | Minor | Not fixed: those need a real browser, and a browser test tool would be a new dependency. They were checked in Chrome with a script kept outside the repository |
 
 The fix for 1b was checked by the implementing agent, not by a second review.
@@ -96,9 +96,9 @@ Result: the three requests work as worded, but the reviewer would not approve th
 
 | # | Finding | Severity | Outcome |
 |---|---|---|---|
-| 1 | An equals typed right after a connection failure retries, and its result hides that other keys were lost (`2+3=+4=` shows `5`, not `9`). `DESIGN.md` wrongly said the display always showed it | Should fix | **Open.** The text in `DESIGN.md` is corrected. The fix changes an approved rule, so the human decides |
-| 2 | After a math error with no key waiting, the next number hides the message (`5/0+45=` ends in `45`) | Should fix | **Open**, for the same reason. One proposal in `DESIGN.md` covers both |
-| 3 | Blocked keys other than numbers do not make the message flash | Minor | Not fixed yet: it depends on the decision above |
+| 1 | An equals typed right after a connection failure retries, and its result hides that other keys were lost (`2+3=+4=` shows `5`, not `9`). `DESIGN.md` wrongly said the display always showed it | Should fix | Fixed after asking the human, because it changed an approved rule: every error stays until clear, and equals retries only if no key was lost or ignored |
+| 2 | After a math error with no key waiting, the next number hides the message (`5/0+45=` ends in `45`) | Should fix | Fixed by the same rule |
+| 3 | Blocked keys other than numbers do not make the message flash | Minor | Fixed by the same rule: any ignored key makes it flash |
 | 4 | The tests did not notice if the message flashed from the start, or if the animation was removed | Minor | First part fixed. The second needs a real browser and was checked in Chrome |
 
 ## Review 8: grid of equal keys (`feat/ui`), 2026-12-30
@@ -113,4 +113,18 @@ Result: no blockers, one "should fix" and two minor findings.
 | 2 | On a 280 px screen, the connection message stretched DEL and AC | Minor | Fixed by the same change |
 | 3 | With text at 200%, a long first number left the panel | Minor | Fixed: it shrinks to fit, like the main number |
 
-The fixes were measured in Chrome by the implementing agent, not by a second review. The open decision about errors is still pending.
+The fixes were measured in Chrome by the implementing agent, not by a second review.
+
+## Review 9: one rule for errors, operation colours (`feat/ui`), 2026-12-30
+
+How it ran: as in the earlier reviews. The reviewer compared 600,000 random key sequences, with late answers and failures, with an ideal calculator. About 363,000 ended without an error. Of those, 1,899 were wrong, all because of the known limit in finding 1.
+
+Result: no blockers, one "should fix" and two minor findings. Of its 13 mutations, 11 were caught; the other two are finding 3.
+
+| # | Finding | Severity | Outcome |
+|---|---|---|---|
+| 1 | The known limit in `DESIGN.md` was described too narrowly: other keys, not only numbers, can also act on the wrong value | Should fix | Text corrected. The limit itself is **open**: removing it narrows the approved retry, so the human decides |
+| 2 | This file still listed the findings of review 7 as open | Minor | Fixed |
+| 3 | No test protected the operation colours, their contrast or the focus outline | Minor | Colours and contrast: fixed with a test that reads the CSS. Focus outline: not fixed, it needs a real browser and was checked in Chrome |
+
+The fixes were checked by the implementing agent, not by a second review.

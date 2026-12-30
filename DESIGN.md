@@ -85,7 +85,9 @@ Pending human approval:
 - JSON follows Go's defaults: field names ignore case, the last duplicate wins, and `"b": null` counts as omitted. Unknown fields are rejected.
 
 ## Known limit
-Equals cannot mean both "retry" and "calculate". If the connection fails exactly between a square root or percentage and the equals that closes the operation, equals only retries: `1 + 9 sqrt =` shows `3` with `1 +` still pending. The display is correct, but a number typed quickly after that replaces the `3` with no message.
+Equals cannot mean both "retry" and "calculate". If the connection fails exactly between a square root or percentage and the equals that closes the operation, equals only retries: `1 + 9 sqrt =` shows `3` with `1 +` still pending. The display is correct, but a number, `sqrt`, `%` or sign change pressed quickly after that acts on the `3`, with no message: `1 + 9 sqrt = 4 =` can end in `5` instead of `4`.
+
+Possible change, waiting for the human: offer no retry when a square root or percentage fails inside a pending operation, so only clear goes on.
 
 ## Assumptions made while building the interface
 > Added by the implementing agent. Pending human approval.
