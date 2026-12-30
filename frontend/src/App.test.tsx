@@ -29,16 +29,15 @@ async function click(...names: string[]) {
 }
 
 describe('App', () => {
-  it('has a key for everything in the design', () => {
+  it('has every key in the design, in the agreed order', () => {
     render(<App />);
     const buttons = within(screen.getByRole('group', { name: 'Keypad' })).getAllByRole('button');
     expect(buttons.map((key) => `${key.getAttribute('aria-label')}: ${key.textContent}`)).toEqual([
-      'Square root: √', 'To the power of: xʸ', 'Change sign: ±', 'Percent: %',
-      'Clear: Clear', 'Backspace: ⌫', 'Divide: ÷',
-      '7: 7', '8: 8', '9: 9', 'Multiply: ×',
-      '4: 4', '5: 5', '6: 6', 'Subtract: −',
-      '1: 1', '2: 2', '3: 3', 'Add: +',
-      '0: 0', 'Decimal point: .', 'Equals: =',
+      'Square root: √', 'To the power of: xʸ', 'Percent: %', 'Backspace: DEL', 'Clear: AC',
+      '7: 7', '8: 8', '9: 9', 'Multiply: ×', 'Divide: ÷',
+      '4: 4', '5: 5', '6: 6', 'Add: +', 'Subtract: −',
+      '1: 1', '2: 2', '3: 3', 'Equals: =',
+      '0: 0', 'Decimal point: .', 'Change sign: ±',
     ]);
   });
 

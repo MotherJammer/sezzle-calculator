@@ -7,39 +7,37 @@ export interface KeyInfo {
   name: string;
   /** Values of KeyboardEvent.key that press it. The first one is shown as a hint. */
   shortcuts: string[];
-  kind: 'number' | 'function' | 'operator' | 'equals';
-  wide?: boolean;
+  kind: 'number' | 'function' | 'operator' | 'erase' | 'equals';
 }
 
-/** Every key, in the order it appears on the four-column keypad. */
+/** Every key, in the order it appears on the five-column keypad. Equals fills two columns and two rows. */
 export const keys: KeyInfo[] = [
   { key: 'sqrt', label: '√', name: 'Square root', shortcuts: ['r'], kind: 'function' },
   { key: 'power', label: 'xʸ', name: 'To the power of', shortcuts: ['^', 'p'], kind: 'function' },
-  { key: 'negate', label: '±', name: 'Change sign', shortcuts: ['n'], kind: 'function' },
   { key: 'percentage', label: '%', name: 'Percent', shortcuts: ['%'], kind: 'function' },
-
-  { key: 'clear', label: 'Clear', name: 'Clear', shortcuts: ['Escape', 'Delete'], kind: 'function', wide: true },
-  { key: 'backspace', label: '⌫', name: 'Backspace', shortcuts: ['Backspace'], kind: 'function' },
-  { key: 'divide', label: '÷', name: 'Divide', shortcuts: ['/'], kind: 'operator' },
+  { key: 'backspace', label: 'DEL', name: 'Backspace', shortcuts: ['Backspace'], kind: 'erase' },
+  { key: 'clear', label: 'AC', name: 'Clear', shortcuts: ['Escape', 'Delete'], kind: 'erase' },
 
   { key: '7', label: '7', name: '7', shortcuts: ['7'], kind: 'number' },
   { key: '8', label: '8', name: '8', shortcuts: ['8'], kind: 'number' },
   { key: '9', label: '9', name: '9', shortcuts: ['9'], kind: 'number' },
   { key: 'multiply', label: '×', name: 'Multiply', shortcuts: ['*', 'x'], kind: 'operator' },
+  { key: 'divide', label: '÷', name: 'Divide', shortcuts: ['/'], kind: 'operator' },
 
   { key: '4', label: '4', name: '4', shortcuts: ['4'], kind: 'number' },
   { key: '5', label: '5', name: '5', shortcuts: ['5'], kind: 'number' },
   { key: '6', label: '6', name: '6', shortcuts: ['6'], kind: 'number' },
+  { key: 'add', label: '+', name: 'Add', shortcuts: ['+'], kind: 'operator' },
   { key: 'subtract', label: '−', name: 'Subtract', shortcuts: ['-'], kind: 'operator' },
 
   { key: '1', label: '1', name: '1', shortcuts: ['1'], kind: 'number' },
   { key: '2', label: '2', name: '2', shortcuts: ['2'], kind: 'number' },
   { key: '3', label: '3', name: '3', shortcuts: ['3'], kind: 'number' },
-  { key: 'add', label: '+', name: 'Add', shortcuts: ['+'], kind: 'operator' },
+  { key: 'equals', label: '=', name: 'Equals', shortcuts: ['=', 'Enter'], kind: 'equals' },
 
   { key: '0', label: '0', name: '0', shortcuts: ['0'], kind: 'number' },
   { key: 'point', label: '.', name: 'Decimal point', shortcuts: ['.', ','], kind: 'number' },
-  { key: 'equals', label: '=', name: 'Equals', shortcuts: ['=', 'Enter'], kind: 'equals', wide: true },
+  { key: 'negate', label: '±', name: 'Change sign', shortcuts: ['n'], kind: 'function' },
 ];
 
 /** How the pending operation is written, and how it is spoken. */

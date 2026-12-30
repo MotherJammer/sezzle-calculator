@@ -5,6 +5,7 @@
   --font: 'Avenir Next', Avenir, 'Century Gothic', 'Segoe UI', system-ui, sans-serif;
   --radius-card: 2rem;
   --radius-key: 999px;
+  --radius-equals: 1.75rem;
 
   --page: #1f1631;
   --glow-near: #693e9a;
@@ -27,6 +28,10 @@
   --operator: #352854;
   --operator-text: #b2f2da;
   --active-edge: #b2f2da;
+  --erase: rgb(255 138 101 / 26%);
+  --erase-edge: rgb(255 160 128 / 75%);
+  --erase-hover: rgb(255 138 101 / 40%);
+  --erase-text: #ffe9e0;
   --equals: #b2f2da;
   --equals-edge: #b2f2da;
   --equals-text: #1f1631;
@@ -57,6 +62,10 @@
     --operator: #e6daf6;
     --operator-text: #382757;
     --active-edge: #5c2d9f;
+    --erase: #ffe2d6;
+    --erase-edge: #d9785a;
+    --erase-hover: #ffd0bd;
+    --erase-text: #74290f;
     --equals-edge: #382757;
     --focus: #5c2d9f;
   }
@@ -174,12 +183,12 @@ h1 {
 
 .keypad {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 0.5rem;
 }
 
 .key {
-  min-height: 3.375rem;
+  min-height: 3.5rem;
   border: 1.5px solid transparent;
   border-radius: var(--radius-key);
   font: inherit;
@@ -192,10 +201,6 @@ h1 {
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.08s, filter 0.08s;
-}
-
-.wide {
-  grid-column: span 2;
 }
 
 .number {
@@ -215,11 +220,23 @@ h1 {
   font-size: 1.625rem;
 }
 
+/* Erasing stands apart from the rest by colour, by its text labels and by its corner. */
+.erase {
+  background: var(--erase);
+  border-color: var(--erase-edge);
+  color: var(--erase-text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
 .equals {
+  grid-column: span 2;
+  grid-row: span 2;
+  border-radius: var(--radius-equals);
   background: var(--equals);
   border-color: var(--equals-edge);
   color: var(--equals-text);
-  font-size: 1.75rem;
+  font-size: 2.25rem;
 }
 
 .key.active {
@@ -230,6 +247,10 @@ h1 {
   .number:hover,
   .function:hover {
     background: var(--key-hover);
+  }
+
+  .erase:hover {
+    background: var(--erase-hover);
   }
 
   .operator:hover,
@@ -283,6 +304,6 @@ h1 {
   }
 
   .key {
-    min-height: 3rem;
+    min-height: 3.375rem;
   }
 }
