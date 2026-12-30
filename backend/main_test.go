@@ -25,6 +25,7 @@ func TestNewHandler(t *testing.T) {
 		{"missing file", withFiles, http.MethodGet, "/missing.js", "", 404, "not found"},
 		{"API beside the interface", withFiles, http.MethodPost, "/api/v1/calculate", sum, 200, `{"result":5}`},
 		{"unknown API path beside the interface", withFiles, http.MethodGet, "/api/v2", "", 404, `"code":"not_found"`},
+		{"API path without a slash", withFiles, http.MethodGet, "/api", "", 404, `"code":"not_found"`},
 		{"API alone", "", http.MethodPost, "/api/v1/calculate", sum, 200, `{"result":5}`},
 		{"no interface", "", http.MethodGet, "/", "", 404, `"code":"not_found"`},
 	}

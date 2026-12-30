@@ -33,13 +33,15 @@ func main() {
 	log.Fatal(server.ListenAndServe())
 }
 
-// newHandler sends /api/ to the API and everything else to the files in staticDir, if there is one.
+// newHandler sends /api to the API and everything else to the files in staticDir, if there is one.
 func newHandler(staticDir string) http.Handler {
 	if staticDir == "" {
 		return api.NewHandler()
 	}
 	mux := http.NewServeMux()
-	mux.Handle("/api/", api.NewHandler())
+	apiHandler := api.NewHandler()
+	mux.Handle("/api", apiHandler)
+	mux.Handle("/api/", apiHandler)
 	mux.Handle("/", http.FileServer(http.Dir(staticDir)))
 	return mux
 }
