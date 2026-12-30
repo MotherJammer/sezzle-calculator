@@ -311,3 +311,43 @@ El cambio 3 deja dos espacios libres. Propuesta nuestra para llenarlos sin agreg
 - Commits separados por cambio, cada uno con sus tests. Checks, revisor, capturas nuevas de teléfono y escritorio en claro y oscuro, míralas, y detente. Sin merge ni push.
 - Actualiza DESIGN.md, AI_WORKFLOW.md y PROMPTS.md.
 ````
+
+## 14. Every connection failure, clearer message, plus and equals
+
+Sent the same way as messages 9 to 13. The coordinating Claude had asked the human:
+
+````text
+El arreglo del aviso funciona, pero el revisor encontró otro caso en [session]. Si la API falla justo antes de que toques el siguiente número, 2 + 3 × 45 = puede dar 347 en vez de 225.
+
+Sugiero ignorar los números después de cualquier fallo de conexión, hasta que toques = para reintentar o AC. A cambio, ya no podrías seguir escribiendo el número después de un fallo.
+
+¿Aplico esa regla a todos los fallos de conexión?
+````
+
+Words of the human:
+
+````text
+Aplícala a todo fallo, indicando problema en la conexión (para retroalimentar al usuario)
+
+Además, prefiero que el botón = y + tengan el mismo tamaño, o que en su defecto solo el = sea 1x2 teclas
+````
+
+Note from the coordinating Claude:
+
+````text
+Miguel aprueba la regla que recomendaste para el caso abierto y pide dos cosas más (rama feat/ui).
+
+1. Tras cualquier fallo de conexión, los números se ignoran hasta que "=" reintente con éxito o se pulse AC, hubiera o no teclas en espera. "2 + 3 x 45 =" ya no puede dar 347 ni 37 sin aviso.
+
+2. El aviso debe decir que hay un problema de conexión, para orientar al usuario. Hoy dice "Can't reach the calculator. Press = to try again.". Propuesta de texto: "Connection problem. Press = to retry or AC to clear.". Debe caber a 320 px, seguir anunciándose a lectores de pantalla y no usarse para errores matemáticos. Incluye el caso de los 8 segundos sin respuesta. Si el usuario pulsa un número mientras está bloqueado, procura que se note que el aviso sigue ahí, sin agregar una animación molesta.
+
+3. Miguel prefiere que "=" y "+" tengan el mismo tamaño o, en su defecto, que solo "=" ocupe 1x2. Hoy miden lo mismo, pero están desfasados una fila y no se ven parejos. Propuesta nuestra: mismo tamaño y lado a lado, sin huecos ni teclas nuevas:
+√   xʸ  %   DEL AC
+7   8   9   ×   ÷
+4   5   6   −   ±
+1   2   3   +   =
+0   0   .   +   =
+"±" conserva el estilo de función. Comprueba que "+" y "=" miden exactamente lo mismo y están alineados arriba y abajo.
+
+Commits separados, con tests. Checks, revisor, capturas nuevas de teléfono y escritorio en claro y oscuro, más una del aviso de conexión en teléfono; míralas y detente. Sin merge ni push. Actualiza DESIGN.md, AI_WORKFLOW.md y PROMPTS.md. En el resumen, repite la lista final de supuestos por aprobar, ya actualizada.
+````
