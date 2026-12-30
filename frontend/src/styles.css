@@ -5,6 +5,8 @@
   --font: 'Avenir Next', Avenir, 'Century Gothic', 'Segoe UI', system-ui, sans-serif;
   --radius-card: 2rem;
   --radius-key: 999px;
+  /* The vw limits in this file only act when the text is enlarged: they keep labels inside the keys. */
+  --gap: min(0.5rem, 2.5vw);
 
   --page: #1f1631;
   --glow-near: #693e9a;
@@ -90,7 +92,7 @@ body {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: max(0.5rem, env(safe-area-inset-top)) 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+  padding: max(0.5rem, env(safe-area-inset-top)) var(--gap) max(0.5rem, env(safe-area-inset-bottom));
 }
 
 /* A soft glow behind the card, under a very faint grid. */
@@ -112,7 +114,7 @@ body::before {
 
 .calculator {
   position: relative;
-  padding: 1.25rem;
+  padding: min(1.25rem, 6.25vw);
   border-radius: var(--radius-card);
   background: var(--card);
   box-shadow: var(--card-shadow);
@@ -155,7 +157,8 @@ h1 {
 
 .pending {
   min-height: 1.5rem;
-  font-size: 1.125rem;
+  font-size: min(1.125rem, calc(100cqi / (var(--length) * 0.64)));
+  white-space: nowrap;
   line-height: 1.5rem;
   color: var(--muted);
 }
@@ -173,10 +176,12 @@ h1 {
 .strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: var(--gap);
 }
 
+/* Centred, so a long message does not stretch the keys. */
 .strip .keypad {
+  align-self: center;
   grid-column: span 2;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -186,6 +191,7 @@ h1 {
   grid-column: span 3;
   align-self: center;
   padding-left: 0.5rem;
+  overflow-wrap: anywhere;
   font-size: 0.875rem;
   line-height: 1.125rem;
 }
@@ -223,7 +229,7 @@ h1 {
 .keypad {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: var(--gap);
 }
 
 .key {
@@ -232,7 +238,7 @@ h1 {
   border: 1.5px solid transparent;
   border-radius: var(--radius-key);
   font: inherit;
-  font-size: 1.375rem;
+  font-size: min(1.375rem, 7vw);
   font-weight: 500;
   color: var(--text);
   cursor: pointer;
@@ -251,13 +257,13 @@ h1 {
 .function {
   background: var(--function);
   border-color: var(--function-edge);
-  font-size: 1.125rem;
+  font-size: min(1.125rem, 5.75vw);
 }
 
 .operator {
   background: var(--operator);
   color: var(--operator-text);
-  font-size: 1.625rem;
+  font-size: min(1.625rem, 8.25vw);
 }
 
 /* Erasing stands apart from the rest by colour, by its text labels and by its corner. */
@@ -265,7 +271,7 @@ h1 {
   background: var(--erase);
   border-color: var(--erase-edge);
   color: var(--erase-text);
-  font-size: 1rem;
+  font-size: min(1rem, 5vw);
   font-weight: 600;
 }
 
@@ -273,7 +279,7 @@ h1 {
   background: var(--equals);
   border-color: var(--equals-edge);
   color: var(--equals-text);
-  font-size: 1.75rem;
+  font-size: min(1.75rem, 8.75vw);
 }
 
 .key.active {
@@ -328,7 +334,7 @@ h1 {
 /* Short phones: tighter spacing, so the whole keypad fits without scrolling. */
 @media (max-height: 620px) {
   .calculator {
-    padding: 0.875rem;
+    padding: min(0.875rem, 4.375vw);
   }
 
   .screen {

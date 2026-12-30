@@ -6,15 +6,14 @@ import type { State } from '../calculator/reducer';
 export function Display({ state }: { state: State }) {
   const { pending } = state;
   const entry = formatEntry(state);
-  // The style sheet uses the length to shrink long numbers instead of cutting them.
-  const length = { '--length': entry.length } as CSSProperties;
+  const left = pending ? `${formatNumber(pending.left)} ${operators[pending.operator].symbol}` : '';
 
   return (
     <div className="display">
-      <p className="pending" data-testid="pending">
-        {pending && `${formatNumber(pending.left)} ${operators[pending.operator].symbol}`}
+      <p className="pending" data-testid="pending" style={lengthOf(left)}>
+        {left}
       </p>
-      <p className="entry" data-testid="entry" style={length}>
+      <p className="entry" data-testid="entry" style={lengthOf(entry)}>
         {entry}
       </p>
       <p role="status" className="visually-hidden">
@@ -22,6 +21,11 @@ export function Display({ state }: { state: State }) {
       </p>
     </div>
   );
+}
+
+/** The style sheet uses the length to shrink long numbers instead of cutting them. */
+function lengthOf(text: string) {
+  return { '--length': Math.max(text.length, 1) } as CSSProperties;
 }
 
 /** Results and operators are spoken. Typed digits are not: the pressed key already was. */
