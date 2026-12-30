@@ -145,3 +145,5 @@ Result: no blockers, one "should fix" and three minor findings. Of its 14 mutati
 Before the review, the implementing agent's own browser script found that the new panel covered the AC key and blocked its clicks. The unit tests did not notice, because they have no layout.
 
 **Follow-up:** the same reviewer checked the fixes and the black logo for the light theme. It found no blockers and two small gaps: no test protected the black filter, without which the logo is nearly invisible there, and this file did not mention the follow-up. Both are fixed, and those last fixes were checked by the implementing agent only.
+
+**Second follow-up:** the human then asked for the logo in colour on the light theme too. The same reviewer checked it: no blockers and two minor findings, both fixed. It decoded the PNG itself and confirmed that the cut between the symbol and the name touches neither.

@@ -67,7 +67,7 @@ Requested by the human on 2026-12-30: a style similar to Sezzle's. It is inspira
 - **Operation colours**, requested by the human on 2026-12-30: `+` green `#1dca95`, `−` coral `#fe6b73`, `×` purple `#a445d0`, `÷` orange `#fea503`. The coordinating Claude measured them in a small JPEG of the logo, so they are approximate. Which colour goes to which operation is our choice. Only the colours are used, not the logo or its shape.
 - The operation keys are flat, like the others, and the same in both themes. Their symbols are nearly black, except on purple, where only white is readable. The symbol identifies the operation; colour is never the only sign.
 - To stay apart from those four, two keys changed colour: DEL and AC went from coral to periwinkle blue, and equals from mint to pale lavender (dark purple in the light theme).
-- **Logo**, requested by the human on 2026-12-30: the official file goes in `frontend/src/brand/`, whose README gives the names and formats. The human supplied `logo-dark.png`, which is used unchanged; the agents did not draw, imitate or download it. Its name is white, so the light theme shows the name in black and the symbol in its colours. It is the same file, shown twice and cut with CSS between the symbol and the name. (Requested by the human on 2026-12-30: "in colour" also in the light theme, after trying a dark plate and an all-black logo. Turning only the name black is our reading.) If a version with dark lettering is added, it is shown as it is. Without any file, the title "Calculator" takes its place.
+- **Logo**, requested by the human on 2026-12-30: the official file goes in `frontend/src/brand/`, whose README gives the names and formats. The human supplied `logo-dark.png`, which is used unchanged; the agents did not draw, imitate or download it. Its name is white, so the light theme shows the name in black and the symbol in its colours. It is the same file, shown twice and cut with CSS between the symbol and the name. (Requested by the human on 2026-12-30: "in colour" also in the light theme, after trying a dark plate and an all-black logo.) If a version with dark lettering is added, it is shown as it is. Without any file, the title "Calculator" takes its place.
 - Colours, radii, shadows and fonts are CSS variables at the top of `frontend/src/styles.css`.
 
 ## Out of scope
@@ -76,11 +76,9 @@ Expression parsing, history, accounts and persistence.
 ## Assumptions made while building the API
 > Added by the implementing agent.
 
-Approved by the human on 2026-12-30:
+All approved by the human on 2026-12-30:
 - Numbers too small for `float64` become `0`, in the input as well as in the result. So `1 / 1e-400` is a division by zero.
 - `0^0` is `1`.
-
-Pending human approval:
 - Operation names are `add`, `subtract`, `multiply`, `divide`, `power`, `sqrt` and `percentage`.
 - The API returns the full `float64`. Rounding to 12 significant digits is done by the client.
 - `0` to a negative power is a division by zero.
@@ -88,7 +86,7 @@ Pending human approval:
 - JSON follows Go's defaults: field names ignore case, the last duplicate wins, and `"b": null` counts as omitted. Unknown fields are rejected.
 
 ## Assumptions made while building the interface
-> Added by the implementing agent. Pending human approval.
+> Added by the implementing agent. All approved by the human on 2026-12-30.
 
 - `%` takes a percentage of the first number only after `+` or `-`. After `x`, `/` or `x^y`, `10 %` is `0.1`.
 - Clear does not wait for a running request: it cancels it at once, along with the keys waiting for it.
@@ -101,3 +99,4 @@ Pending human approval:
 - `sqrt` and `%` pressed right after an operator use the number on the display. Sign change there starts a negative second number.
 - Keyboard: `r` square root, `^` or `p` power, `n` sign change, Escape clear, Enter equals. Backspace and Delete both erase one digit, like the DEL key (requested by the human on 2026-12-30). Enter on a key reached with Tab presses that key.
 - The logo's text alternative is "Sezzle". The page heading stays "Calculator" for screen readers, also while a message covers it.
+- With text enlarged to about 200%, a long message can push the keypad down. The alternative was to shrink the message for the people who enlarged it.
