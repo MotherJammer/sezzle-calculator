@@ -16,7 +16,8 @@
   --card: rgb(56 50 76 / 62%);
   --card-edge: linear-gradient(150deg, #e3a6d3, rgb(133 83 172 / 45%) 45%, #8fa8ee);
   --card-shadow: 0 32px 80px -24px rgb(10 5 20 / 75%);
-  --screen: rgb(31 22 49 / 42%);
+  --screen: #1f1631;
+  --screen-opacity: 0.42;
   --radius-screen: 1.5rem;
 
   --text: #f0e7fc;
@@ -42,8 +43,8 @@
   --multiply-text: #ffffff;
   --erase: rgb(143 168 238 / 24%);
   --erase-edge: rgb(143 168 238 / 80%);
-  --erase-hover: rgb(143 168 238 / 40%);
-  --erase-text: #e8eeff;
+  --erase-hover: rgb(143 168 238 / 34%);
+  --erase-text: #f3f6ff;
   --equals: #f0e7fc;
   --equals-hover: #ffffff;
   --equals-text: #1f1631;
@@ -60,7 +61,8 @@
     --card: rgb(255 255 255 / 72%);
     --card-edge: linear-gradient(150deg, #e9b3da, rgb(133 83 172 / 30%) 45%, #a3b6ef);
     --card-shadow: 0 32px 80px -32px rgb(56 39 87 / 45%);
-    --screen: rgb(230 218 246 / 45%);
+    --screen: #e6daf6;
+    --screen-opacity: 0.45;
 
     --text: #1f1631;
     --muted: #5a4a79;
@@ -146,17 +148,61 @@ h1 {
   color: var(--muted);
 }
 
-/* The panel is wider than its content by its padding, so DEL and AC line up with the keys below. */
+/* Same columns and gaps as the keypad below, so DEL and AC look like one more row of it. */
 .screen {
-  margin: 0.625rem -0.5rem 0.75rem;
-  padding: 0.5rem;
+  isolation: isolate; /* keeps the panel, which is behind its content, in front of the card */
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0.625rem 0 var(--gap);
+}
+
+/*
+ * The pieces overlap and are opaque. The transparency belongs to the whole group, so no seam shows.
+ * They reach 0.5rem beyond the keys on both sides.
+ */
+.panel {
+  grid-area: 1 / 1 / 3 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  z-index: -1; /* its transparency would otherwise put it over the keys, blocking clicks */
+  opacity: var(--screen-opacity);
+}
+
+.top,
+.bottom {
   border-radius: var(--radius-screen);
   background: var(--screen);
 }
 
+.top {
+  grid-area: 1 / 1 / 2 / -1;
+  margin: 0 -0.5rem;
+}
+
+.bottom {
+  grid-area: 2 / 1 / 3 / 4;
+  margin: calc(-2 * var(--radius-screen)) 0 0 -0.5rem;
+}
+
+/* A square with a quarter circle cut out of it, 1px over both arms. */
+.curve {
+  grid-area: 2 / 4;
+  width: calc(var(--radius-screen) + 1px);
+  height: calc(var(--radius-screen) + 1px);
+  margin: calc(-1px - var(--gap)) 0 0 calc(-1px - var(--gap));
+  background: radial-gradient(
+    circle at 100% 100%,
+    transparent calc(var(--radius-screen) - 0.5px),
+    var(--screen) calc(var(--radius-screen) + 0.5px)
+  );
+}
+
 .display {
+  grid-area: 1 / 1 / 2 / -1;
   container-type: inline-size;
-  padding: 0 0.5rem 0.25rem;
+  padding: 0.5rem 0.5rem 0.25rem;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -178,25 +224,18 @@ h1 {
   white-space: nowrap;
 }
 
-/* Messages take three key columns and the erase keys take two, as wide as the keys below. */
-.strip {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--gap);
-}
-
 /* Centred, so a long message does not stretch the keys. */
-.strip .keypad {
+.screen .keypad {
+  grid-area: 2 / 4 / 3 / -1;
   align-self: center;
-  grid-column: span 2;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* Three lines of text are as tall as a key. */
 .message {
-  grid-column: span 3;
+  grid-area: 2 / 1 / 3 / 4;
   align-self: center;
-  padding-left: 0.5rem;
+  padding: 0 0.5rem;
   overflow-wrap: anywhere;
   font-size: 0.875rem;
   line-height: 1.125rem;
@@ -368,8 +407,7 @@ h1 {
   }
 
   .screen {
-    margin: 0.375rem -0.375rem 0.625rem;
-    padding: 0.375rem;
+    margin-top: 0.375rem;
   }
 
   .entry {

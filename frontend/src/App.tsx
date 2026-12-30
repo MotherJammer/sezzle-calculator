@@ -46,11 +46,15 @@ export function App() {
     <main className="calculator">
       <h1>Calculator</h1>
       <div className="screen">
-        <Display state={state} />
-        <div className="strip">
-          <Message state={state} />
-          <Keypad name="Erase" keys={eraseKeys} onPress={onPress} />
+        {/* The background, in the shape of an L: two arms and the curve that joins them. */}
+        <div className="panel" aria-hidden="true">
+          <span className="top" />
+          <span className="bottom" />
+          <span className="curve" />
         </div>
+        <Display state={state} />
+        <Message state={state} />
+        <Keypad name="Erase" keys={eraseKeys} onPress={onPress} />
       </div>
       <Keypad name="Keypad" keys={mainKeys} active={state.pending?.operator} onPress={onPress} />
     </main>
