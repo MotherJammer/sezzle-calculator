@@ -714,3 +714,15 @@ Termina primero el logo a color del tema claro. Después, en una rama nueva sobr
 
 Sin paquetes nuevos sin preguntar. Checks, revisor y un resumen final con los pasos exactos que le quedan a Miguel para el merge y el push. No hagas merge, push ni crees el repositorio remoto: eso lo hace él.
 ````
+
+## 24. The Docker image, verified by CI
+
+**In short:** Update the README, now that CI has built and tried the Docker image.
+
+Written here by the human, after the first push, when CI had passed. It answers a proposal from the implementing agent:
+
+````text
+Sí, haz el cambio del README que propusiste sobre la imagen de Docker: "The Docker image is built and tried by CI on every push, not on the computer used for development, which had no Docker."
+
+Un solo commit de documentación en la rama nueva docs/ci-verified, creada desde main. Conserva lo que sigue sin verificar: teléfonos reales, Safari, Firefox y lectores de pantalla. No reescribas el registro de revisiones en AI_WORKFLOW.md. Sin merge ni push.
+````

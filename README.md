@@ -96,7 +96,7 @@ Coverage is 83.7% of statements in the backend (100% of the arithmetic) and 96.8
 - Numbers are `float64`, shown with 12 significant digits. This is not meant for exact money calculations.
 - There are no parentheses, operator precedence, history or memory.
 - With text enlarged to about 200%, a long message can push the keypad down.
-- **Not verified:** real phones, Safari, Firefox and real screen readers. The interface was checked in Chrome, at phone and desktop sizes. The Docker image had not been built when this was written, because the computer used had no Docker: CI builds it.
+- **Not verified:** real phones, Safari, Firefox and real screen readers. The interface was checked in Chrome, at phone and desktop sizes. The Docker image is built and tried by CI on every push, not on the computer used for development, which had no Docker.
 
 ## How AI was used
 Claude wrote the code. A person set the scope, made the decisions and approved each change. The rules came first:
