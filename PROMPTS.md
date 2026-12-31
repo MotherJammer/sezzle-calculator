@@ -1,10 +1,51 @@
 # Prompts
 
-The messages sent to the implementing agent, word for word and in order.
+The numbered messages are those sent to the implementing agent, word for word and in order, except for the omissions marked in brackets in messages 25 to 27. The planning messages come first.
+The human asked for those omissions: one planning message, and the names of two personal projects.
 Messages 1 to 8 were written by another Claude that coordinates the work, and approved and sent by the human.
-From message 9 on, each one has the human's own words and a note that the coordinating Claude wrote from them.
+Messages 9 to 23 and 25 to 27 have the human's own words and a note that the coordinating Claude wrote from them.
+Message 24 was written by the coordinating Claude, and the human authorised sending it.
 Where a message carried a file, the file is named in brackets instead of repeated.
 The prompts are in Spanish. The line "In short" under each title is a summary in English, added later by the implementing agent.
+
+## Planning messages
+
+Messages from the human to the coordinating Claude, before the first message to the implementing agent, copied word for word except for two project names, marked in brackets.
+This is a selection. The email with the assignment is left out, and so is one message that the human asked to omit.
+
+### P1. How to work
+
+**In short:** Build it with AI, using the good practices from the human's own projects, on a borrowed computer.
+
+2026-12-30, 10:29.
+
+````text
+Programemos con IA! y usemos las mismas buenas prácticas que hemos estado trabajando en mis proyectos independientes ([project name omitted], [project name omitted]) que sean aplicables a este contexto.
+
+Como ya hemos estado trabajando de antes en esta modalidad juntos, sigamos de este modo por la experiencia práctica que ya cuento. Ahora mismo no tengo mi computador disponible, usaré un computador prestado (macbook pro M1 igualmente, solo que 8GB) el cual contará con mi propio usuario separado del sistema.
+````
+
+### P2. Prompts as an appendix
+
+**In short:** Keep the prompts, as an appendix.
+
+2026-12-30, 11:03. It answers a question from the coordinating Claude, "¿Dejamos los prompts como anexo?":
+
+````text
+Sí, como anexo
+````
+
+### P3. A calculator keypad
+
+**In short:** Build a calculator keypad, because it looks like a finished product.
+
+2026-12-30, 11:09. It answers whether the interface should have two fields and a selector, or a calculator keypad:
+
+````text
+Mientras cumplamos con las instrucciones entregadas, podemos decidir nosotros
+
+A mi me gustaría que fuera un teclado de calculadora porque genera un resultado más parecido a lo que vemos en producción o en productos finales. Los campos y un selector son muy básicos, casi de tarea a intro a la progamación, somos más que eso.
+````
 
 ## 1. Prepare the machine
 
@@ -719,10 +760,132 @@ Sin paquetes nuevos sin preguntar. Checks, revisor y un resumen final con los pa
 
 **In short:** Update the README, now that CI has built and tried the Docker image.
 
-Written here by the human, after the first push, when CI had passed. It answers a proposal from the implementing agent:
+Written by the coordinating Claude and authorised by the human, after the first push, when CI had passed. It answers a proposal from the implementing agent:
 
 ````text
 Sí, haz el cambio del README que propusiste sobre la imagen de Docker: "The Docker image is built and tried by CI on every push, not on the computer used for development, which had no Docker."
 
 Un solo commit de documentación en la rama nueva docs/ci-verified, creada desde main. Conserva lo que sigue sin verificar: teléfonos reales, Safari, Firefox y lectores de pantalla. No reescribas el registro de revisiones en AI_WORKFLOW.md. Sin merge ni push.
+````
+
+## 25. Who wrote message 24, and the planning messages
+
+**In short:** Correct the authorship of message 24, and add a selection of the planning messages.
+
+Sent in the same way as messages 9 to 23. The coordinating Claude had asked:
+
+````text
+[session] ya corrigió el README, en un commit (`2684710`) de la rama `docs/ci-verified`, sin merge ni push.
+
+Ese commit también suma el mensaje 24 a PROMPTS.md, pero dice que lo escribiste tú. Lo redacté yo y tú lo autorizaste, así que recomiendo corregirlo antes de unir la rama.
+
+¿Le pido que corrija esa autoría y que agregue, de paso, tus mensajes de planificación?
+````
+
+The human answered:
+
+````text
+Sí, ambas cosas
+````
+
+Note from the coordinating Claude:
+
+`````text
+Miguel responde "Sí, ambas cosas" a mi pregunta de si corregir la autoría del mensaje 24 de PROMPTS.md y agregar sus mensajes de planificación. Todo en la rama docs/ci-verified, un commit pequeño de documentación, sin merge ni push.
+
+1. Mensaje 24: no lo escribió Miguel. Lo redactó el Claude que coordina y Miguel autorizó enviarlo. Corrige la frase que dice "Written here by the human". Revisa que la introducción del archivo también sea cierta para el 24 y para este mensaje, que va como 25 según tu regla de registrar cada uno.
+
+2. Agrega antes del mensaje 1 una sección "Planning messages", con una línea en inglés que diga que son mensajes del humano al Claude que coordina, anteriores al primer mensaje al agente que implementa, copiados palabra por palabra. Di también que es una selección y que se omite el correo con el enunciado. No renumeres los demás: usa P1 a P4, cada uno con su resumen "In short" en inglés. Conserva la ortografía original, sin corregirla.
+
+P1 (2026-12-30, 10:29):
+````text
+Programemos con IA! y usemos las mismas buenas prácticas que hemos estado trabajando en mis proyectos independientes ([project name omitted], [project name omitted]) que sean aplicables a este contexto.
+
+Como ya hemos estado trabajando de antes en esta modalidad juntos, sigamos de este modo por la experiencia práctica que ya cuento. Ahora mismo no tengo mi computador disponible, usaré un computador prestado (macbook pro M1 igualmente, solo que 8GB) el cual contará con mi propio usuario separado del sistema.
+````
+
+P2 (11:02):
+````text
+[A planning message, omitted at the human's request.]
+````
+
+P3 (11:03), respuesta a la pregunta del Claude que coordina "¿Dejamos los prompts como anexo?":
+````text
+Sí, como anexo
+````
+
+P4 (11:09), respuesta a la pregunta de si la interfaz va con dos campos y un selector o con teclado de calculadora:
+````text
+Mientras cumplamos con las instrucciones entregadas, podemos decidir nosotros
+
+A mi me gustaría que fuera un teclado de calculadora porque genera un resultado más parecido a lo que vemos en producción o en productos finales. Los campos y un selector son muy básicos, casi de tarea a intro a la progamación, somos más que eso.
+````
+
+3. Si el README describe PROMPTS.md de un modo que ya no calza, ajústalo. Repite la búsqueda de correos, rutas personales e identificadores de sesión en los archivos cambiados.
+
+Termina con el hash del commit y el diff de lo que no sea texto copiado.
+`````
+
+## 26. One planning message left out
+
+**In short:** Leave one planning message out of this file and out of the branch's history.
+
+Sent in the same way as messages 9 to 23. The coordinating Claude had recommended leaving out the message of 11:02. Its reasons quoted and described that message, so they are omitted too. The human answered:
+
+````text
+Saca el de las 11:02
+````
+
+Note from the coordinating Claude. The planning messages are numbered here, and in message 25, as they were before the omission:
+
+````text
+Miguel decide no publicar su mensaje de planificación de las 11:02 (el P2 de mi mensaje anterior). Todo en la rama docs/ci-verified, que no se ha subido.
+
+1. Quita P2 de "Planning messages" y renumera los que quedan de P1 a P3.
+2. Su texto tampoco debe quedar en el registro de mi mensaje anterior (el 25) ni en el de este (el 26), incluidas las frases citadas en los mensajes adjuntos. Pon en su lugar, entre corchetes, una nota breve en inglés: un mensaje de planificación omitido a pedido del humano.
+3. Ajusta la introducción para que siga siendo cierta: esos registros son palabra por palabra, salvo esa omisión señalada.
+4. Que el texto no quede en el historial: si ya hiciste un commit que lo contiene, rehaz solo los commits de docs/ci-verified que no están en main. Antes comprueba con git que esa rama no está en origin y que main no los incluye. Si alguno ya se subió o se unió a main, detente y dilo. No toques main.
+5. Comprueba con git log -S, o equivalente, que ninguna rama contiene la frase inicial de P2 ni [words from a planning message, omitted at the human's request].
+
+Sin merge ni push. Termina con el estado de la rama, los hashes y los comandos para que Miguel la una y la suba.
+````
+
+## 27. Two project names left out
+
+**In short:** Leave the names of two personal projects out of this file and out of the branch's history.
+
+Sent in the same way as messages 9 to 23. The human's own words:
+
+````text
+Quita los nombres
+````
+
+Note from the coordinating Claude:
+
+````text
+Miguel pide quitar de lo que se publica los nombres de sus dos proyectos personales, los que aparecen en P1 y en el mensaje 25. Mismo procedimiento que con la omisión anterior, en la rama docs/ci-verified.
+
+1. Comprueba de nuevo que la rama no está en origin y que main no incluye sus commits. Si ya se subió o se unió, detente y dilo.
+2. En PROMPTS.md, reemplaza cada nombre por "[project name omitted]", en P1, en el mensaje 25 y en el registro de este pedido (el 27). El resto queda palabra por palabra.
+3. Ajusta la introducción para que mencione también esta omisión, y que no diga qué nombres eran.
+4. Rehaz solo el commit de esta rama que los contiene, para que no queden en su historial. No toques main.
+5. Busca ambos nombres, con y sin guiones y sin distinguir mayúsculas, en todos los archivos, ramas y mensajes de commit, también en main y origin/main. Si aparecen en algo ya subido, no lo cambies: dime dónde.
+
+Sin merge ni push. Termina con el hash final, el resultado de la búsqueda y los comandos para que Miguel una y suba la rama.
+````
+
+The implementing agent only searched, and asked for a confirmation before rewriting the commit:
+
+````text
+¿Quito `[project name omitted]` y `[project name omitted]` de `PROMPTS.md` y rehago el commit `b53629d` para que tampoco queden en el historial de la rama?
+````
+
+The answer, sent directly to the implementing agent:
+
+````text
+Sí, quita los nombres de mis dos proyectos personales de PROMPTS.md y rehaz el commit b53629d para que tampoco queden en el historial de la rama docs/ci-verified.
+
+Pon "[project name omitted]" en lugar de cada nombre, en P1, en el mensaje 25 y en el registro de este pedido (el 27). Que la introducción avise de la omisión sin decir cuáles eran. No toques main. Sin merge ni push.
+
+Al final, busca otra vez ambos nombres en todas las ramas y mensajes de commit, y muestra el hash final y los comandos para unir y subir la rama.
 ````
